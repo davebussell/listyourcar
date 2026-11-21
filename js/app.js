@@ -171,7 +171,7 @@ function initDemoForms() {
     } else if (r.ok) {
       alert("Thanks! Your message has been sent.");
     } else {
-      alert("Sorry, something went wrong sending your message. Please email hello@listyourcar.ca.");
+      alert("Sorry, something went wrong sending your message. Please email contact@listyourcar.ca.");
       return;
     }
     f.reset();

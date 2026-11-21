@@ -29,7 +29,7 @@ const DIR = path.join(__dirname, "data");
 const RAW = path.join(DIR, "dealers-raw.json");
 const OUT = path.join(DIR, "postal-coords.json");
 
-const UA = { "User-Agent": "listyourcar.ca/1.0 (https://listyourcar.ca; hello@listyourcar.ca) build-postal" };
+const UA = { "User-Agent": "listyourcar.ca/1.0 (https://listyourcar.ca; contact@listyourcar.ca) build-postal" };
 const PAUSE_MS = 1100;            // the service asks for at most one request a second
 
 const norm = (s) => String(s || "").replace(/\s+/g, "").toUpperCase();
