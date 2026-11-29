@@ -43,10 +43,10 @@ The GA4 tag is in the page source; Netlify's snippet injection adds Clarity only
   `/what-is-my-car-worth/`, `/sell-my-car/`, `/compare/`, `/used-car-dealers/toronto/` and `/car-auctions/`
   (each confirmed "Indexing requested"). The inspection box at the top of the property is the way in; a
   guessed inspection address answers 404.
-- **Waiting on branch `favicon-and-crawl`** (not live: a push to `main` deploys, so it needs Dave's OK):
+- **Shipped on 2026-11-28** (Dave: "Push listyourcar"; it had waited on branch `favicon-and-crawl`):
   `favicon.ico`, `favicon.svg` and `apple-touch-icon.png` with their link tags on the home page, and 95
   broken accented characters repaired in `data/evidence/*.json` and five `/compare/` pages (dealer quotes
-  saved in the wrong encoding: "v?hicule", "d'?change"). To ship it: merge the branch into `main` and push.
+  saved in the wrong encoding: "v?hicule", "d'?change").
 - **Words each page has that no sibling has** (a rough run of the publishing gate from the new-site skill:
   the page's own names blanked, numbers kept): `/compare/` 118 pages, median 548 of 1,207 words, lowest
   372; `/used-car-dealers/` 41 pages, median 1,568; `/what-is-my-car-worth/` 31 pages, median 214, four
