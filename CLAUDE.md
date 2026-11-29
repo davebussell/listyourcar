@@ -31,3 +31,29 @@ The GA4 tag is in the page source; Netlify's snippet injection adds Clarity only
 ## Standards
 - Check every change at 375px and at 1280px+ before saying done.
 - Keep the SEO basics (title, description, canonical, Open Graph, `sitemap.xml`, `robots.txt`) intact.
+
+## Search visibility (read 2026-11-28)
+- **Google has barely crawled this domain.** Search Console (`sc-domain:listyourcar.ca`): the sitemap was
+  submitted on September 11 and last read on November 27 (223 addresses found), yet the hub pages sit at
+  "Discovered – currently not indexed" with no crawl date. Crawl stats for 90 days: 59 requests in all,
+  every one a "refresh", about 7% of them HTML. 19% answered 404, and every 404 example is `/favicon.ico`
+  (the site had no favicon). The pages themselves are not the problem: 228 pages, 500 to 2,200 words on
+  most, canonicals in place, no orphan pages, the home page links to every hub.
+- **Done on 2026-11-28:** indexing requested by hand in Search Console for `/used-car-dealers/`,
+  `/what-is-my-car-worth/`, `/sell-my-car/`, `/compare/`, `/used-car-dealers/toronto/` and `/car-auctions/`
+  (each confirmed "Indexing requested"). The inspection box at the top of the property is the way in; a
+  guessed inspection address answers 404.
+- **Waiting on branch `favicon-and-crawl`** (not live: a push to `main` deploys, so it needs Dave's OK):
+  `favicon.ico`, `favicon.svg` and `apple-touch-icon.png` with their link tags on the home page, and 95
+  broken accented characters repaired in `data/evidence/*.json` and five `/compare/` pages (dealer quotes
+  saved in the wrong encoding: "v?hicule", "d'?change"). To ship it: merge the branch into `main` and push.
+- **Words each page has that no sibling has** (a rough run of the publishing gate from the new-site skill:
+  the page's own names blanked, numbers kept): `/compare/` 118 pages, median 548 of 1,207 words, lowest
+  372; `/used-car-dealers/` 41 pages, median 1,568; `/what-is-my-car-worth/` 31 pages, median 214, four
+  under 150; `/sell-my-car/` 8 pages, median 167, one under 150; `/car-auctions/` 8 pages, median 146 of
+  233 words, four under 150. So the two big sets clear the 150-word floor; the city pages for auctions and
+  a few valuation pages are the thin ones. Changing what the sitemap lists is Dave's call.
+- **Next levers, in order:** links from Dave's sites that Google already crawls (the portfolio page on
+  b2bhighlights.com, clickshift.ca, the "Network" link on listyourspace.ca is already there); a few more
+  indexing requests each day (the tool allows about ten); read crawl stats weekly and expect "discovery"
+  requests to appear before any page is indexed; only then judge the thin sets.
