@@ -53,7 +53,9 @@ The GA4 tag is in the page source; Netlify's snippet injection adds Clarity only
   under 150; `/sell-my-car/` 8 pages, median 167, one under 150; `/car-auctions/` 8 pages, median 146 of
   233 words, four under 150. So the two big sets clear the 150-word floor; the city pages for auctions and
   a few valuation pages are the thin ones. Changing what the sitemap lists is Dave's call.
-- **Next levers, in order:** links from Dave's sites that Google already crawls (the portfolio page on
-  b2bhighlights.com, clickshift.ca, the "Network" link on listyourspace.ca is already there); a few more
+- **Next levers, in order:** links from sites of Dave's that Google already crawls. Not
+  b2bhighlights.com: it is private on purpose (noindex, robots.txt disallows everything), so its link to
+  this site passes nothing. listyourspace.ca links here from its footer but is barely indexed itself.
+  Candidates: a profile on proudtowork.ca (a Canadian business directory) and clickshift.ca; a few more
   indexing requests each day (the tool allows about ten); read crawl stats weekly and expect "discovery"
   requests to appear before any page is indexed; only then judge the thin sets.
