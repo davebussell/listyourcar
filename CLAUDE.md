@@ -59,3 +59,12 @@ The GA4 tag is in the page source; Netlify's snippet injection adds Clarity only
   Candidates: a profile on proudtowork.ca (a Canadian business directory) and clickshift.ca; a few more
   indexing requests each day (the tool allows about ten); read crawl stats weekly and expect "discovery"
   requests to appear before any page is indexed; only then judge the thin sets.
+
+## Crawlers (2026-12-04)
+- `robots.txt` asks **Baiduspider** to stay out; every other crawler is welcome. In the seven days to
+  December 3, 2026 it made about 31,600 requests (about 1.3 GB of transfer) on a 228-page site, and Baidu
+  sends no Canadian buyers or sellers. Web requests and bandwidth are what this site spends Netlify
+  credits on.
+- **Check a week after the deploy** (Netlify → Observability, filter on the user agent): if requests under
+  that name continue, a scraper is borrowing it and ignores `robots.txt`. The block then has to move to
+  the edge (a Netlify edge function or a firewall rule), which is Dave's call.
