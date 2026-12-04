@@ -40,6 +40,7 @@
     X-Frame-Options = "SAMEORIGIN"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), payment=()"
 
 # CSS/JS change often in this prototype — revalidate each load (cheap 304
 # via ETag) so updates go live immediately instead of being cached for a day.

@@ -941,7 +941,7 @@ p{margin:0 0 1rem;max-width:66ch;}
   text-transform:uppercase;color:var(--ink-3);
 }
 .dp-brands{max-height:7.5rem;overflow-y:auto;}
-.fchip em{font-style:normal;opacity:.55;margin-left:.3rem;font-variant-numeric:tabular-nums;}
+.fchip em{font-style:normal;opacity:.8;margin-left:.3rem;font-variant-numeric:tabular-nums;}
 .fchip.dp-clear{border-color:var(--signal);color:var(--signal-ink);}
 
 .dp-head{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;padding:1rem 0 .25rem;}
@@ -1241,7 +1241,7 @@ p{margin:0 0 1rem;max-width:66ch;}
 .loc-kinds .dp-label{display:block;margin-bottom:.5rem;}
 .loc-car-hint{margin:.6rem 0 0;max-width:44ch;}
 .loc-aud{margin:.75rem 0 .25rem;}
-.fchip em{font-style:normal;opacity:.55;margin-left:.3rem;font-variant-numeric:tabular-nums;}
+.fchip em{font-style:normal;opacity:.8;margin-left:.3rem;font-variant-numeric:tabular-nums;}
 
 .dp-car{align-items:baseline;gap:.5rem;}
 .dp-car strong{font-weight:600;}
@@ -1300,7 +1300,7 @@ p{margin:0 0 1rem;max-width:66ch;}
 .ud-table tbody th{white-space:normal;font-weight:500;}
 .ud-table td,.ud-table tbody th{padding-top:.7rem;padding-bottom:.7rem;}
 .ud-table .num a{color:var(--ink);text-decoration:none;}
-.ud-web{font-family:var(--f-mono);font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin-left:.45rem;text-decoration:none;}
+.ud-web{font-family:var(--f-mono);font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin-left:.45rem;text-decoration:none;display:inline-block;min-height:24px;line-height:24px;}
 .ud-web:hover{color:var(--signal-ink);}
 .ud-jump{margin:1.25rem 0 .5rem;}
 .ud-jump .fchip{text-decoration:none;}
@@ -1595,3 +1595,8 @@ p{margin:0 0 1rem;max-width:66ch;}
   .h2h-tally{justify-self:start;}
   .h2h-table{min-width:30rem;}
 }
+
+/* 2026-12-03 audit: skip link (WCAG 2.4.1) and 24px targets for links that sit alone (WCAG 2.5.8) */
+.skip{position:absolute;left:12px;top:-48px;z-index:100;background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:8px;font-weight:700;text-decoration:none;}
+.skip:focus{top:10px;}
+.cta-row a,.seo-block p > a:only-child{display:inline-block;min-height:24px;line-height:24px;}

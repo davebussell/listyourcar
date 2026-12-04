@@ -68,6 +68,7 @@ function shell({ file, title, desc, canonical, dataPage, body, dataAttrs = "", j
 ${jsonld.map((j) => `<script type="application/ld+json">${j}</script>`).join("\n")}
 </head>
 <body data-page="${dataPage}"${dataAttrs}>
+  <a class="skip" href="#main">Skip to the content</a>
 <header class="site-header">
   <div class="container nav">
     <div class="nav-brand"><a href="/index.html" class="logo">List<span>Your</span>Car<span class="tld">.ca</span></a><span class="now-casting"><span class="live-dot"></span>Live bidding</span></div>
@@ -185,7 +186,7 @@ CITIES_LOOP: for (const c of D.CITIES) {
   const others = D.CITIES.filter((x) => x.slug !== c.slug)
     .map((x) => `<a href="/sell-my-car/${x.slug}/">Sell your car in ${esc(x.name)}</a>`).join("");
 
-  const body = `<main class="container section">
+  const body = `<main class="container section" id="main">
   <nav class="crumbs"><a href="/index.html">Home</a> / <a href="/sell-my-car/">Sell my car</a> / ${esc(c.name)}</nav>
 
   <div class="page-head">
@@ -203,7 +204,7 @@ CITIES_LOOP: for (const c of D.CITIES) {
     <div>
       <h2>What cars fetch in ${esc(c.name)}</h2>
       <p class="muted">${esc(c.market)}</p>
-      <div class="table-scroll">
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Table, scrolls sideways">
         <table class="valtable">
           <thead><tr><th>Vehicle</th><th class="num">Distance</th><th class="num">Trade-in</th><th class="num">At auction</th><th class="num">Difference</th></tr></thead>
           <tbody>${rows}</tbody>
@@ -278,7 +279,7 @@ for (const c of D.CITIES) {
   const others = D.CITIES.filter((x) => x.slug !== c.slug)
     .map((x) => `<a href="/car-auctions/${x.slug}/">Car auctions in ${esc(x.name)}</a>`).join("");
 
-  const body = `<main class="container section">
+  const body = `<main class="container section" id="main">
   <nav class="crumbs"><a href="/index.html">Home</a> / <a href="/car-auctions/">Car auctions</a> / ${esc(c.name)}</nav>
 
   <div class="page-head">
@@ -394,7 +395,7 @@ for (const [make, model] of MODELS) {
     .map(([mk, md]) => `<a href="/what-is-my-car-worth/${slugify(mk + "-" + md)}/">${esc(mk)} ${esc(md)} value</a>`).join("");
   const cityLinks = D.CITIES.map((c) => `<a href="/sell-my-car/${c.slug}/">Sell a ${esc(make)} ${esc(model)} in ${esc(c.name)}</a>`).join("");
 
-  const body = `<main class="container section">
+  const body = `<main class="container section" id="main">
   <nav class="crumbs"><a href="/index.html">Home</a> / <a href="/what-is-my-car-worth/">Car values</a> / ${esc(make)} ${esc(model)}</nav>
 
   <div class="page-head">
@@ -412,7 +413,7 @@ for (const [make, model] of MODELS) {
     <div>
       <h2>${esc(make)} ${esc(model)} value by year</h2>
       <p class="muted">Good condition, at the distance typical for each model year (about 18,000 km a year, the Canadian average).</p>
-      <div class="table-scroll">
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Table, scrolls sideways">
         <table class="valtable">
           <thead><tr><th>Year</th><th class="num">Distance</th><th class="num">Trade-in</th><th class="num">At auction</th><th class="num">Private sale</th></tr></thead>
           <tbody>${yearRows}</tbody>
@@ -426,7 +427,7 @@ for (const [make, model] of MODELS) {
     <div>
       <h2>How distance changes it</h2>
       <p class="muted">A ${refYear} ${esc(make)} ${esc(model)} in good condition, at different odometer readings.</p>
-      <div class="table-scroll">
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Table, scrolls sideways">
         <table class="valtable">
           <thead><tr><th>Distance</th><th class="num">Trade-in</th><th class="num">At auction</th></tr></thead>
           <tbody>${kmRows}</tbody>
@@ -439,7 +440,7 @@ for (const [make, model] of MODELS) {
     <span class="index">03</span>
     <div>
       <h2>How condition changes it</h2>
-      <div class="table-scroll">
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Table, scrolls sideways">
         <table class="valtable">
           <thead><tr><th>Condition</th><th class="num">At auction</th></tr></thead>
           <tbody>${condRows}</tbody>
@@ -494,7 +495,7 @@ for (const [make, model] of MODELS) {
    4. Index pages
    ============================================================ */
 function indexPage({ file, title, desc, canonical, h1, lead, eyebrow, items, extra = "" }) {
-  const body = `<main class="container section">
+  const body = `<main class="container section" id="main">
   <div class="page-head">
     <span class="eyebrow">${esc(eyebrow)}</span>
     <h1>${esc(h1)}</h1>
@@ -578,13 +579,13 @@ try {
     desc: "Attribution for the vehicle photography used on listyourcar.ca, sourced from Wikimedia Commons under free licences.",
     canonical: `${ORIGIN}/credits.html`,
     dataPage: "static",
-    body: `<main class="container section">
+    body: `<main class="container section" id="main">
   <div class="page-head">
     <span class="eyebrow">Attribution</span>
     <h1>Photo credits</h1>
     <p class="lead narrow">Vehicle photography on our demonstration listings comes from Wikimedia Commons under free licences. Where a licence requires attribution, the author and licence are named below. Photos on real member listings are supplied by the seller.</p>
   </div>
-  <div class="table-scroll">
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Table, scrolls sideways">
     <table class="valtable credits-table">
       <thead><tr><th>Photo</th><th>File</th><th>Author</th><th>Licence</th></tr></thead>
       <tbody>${rows}</tbody>
@@ -614,7 +615,7 @@ const guides = require("./seo-dealer-guides.js")({ ROOT, ORIGIN, shell, track, e
   const seen = new Set();
   const paperwork = D.CITIES.filter((c) => !seen.has(c.province) && seen.add(c.province))
     .map((c) => `<div class="ud-prov"><h3>${esc(c.provinceName)}</h3><p class="muted">${esc(c.paperwork)}</p></div>`).join("");
-  const body = `<main class="container section">
+  const body = `<main class="container section" id="main">
   <nav class="crumbs"><a href="/index.html">Home</a> / Skip the dealer</nav>
   <div class="page-head">
     <span class="eyebrow">Skip the dealer</span>
@@ -630,7 +631,7 @@ const guides = require("./seo-dealer-guides.js")({ ROOT, ORIGIN, shell, track, e
     <span class="index">01</span>
     <div>
       <h2>Three ways to sell, side by side</h2>
-      <div class="table-scroll"><table class="valtable">
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table class="valtable">
         <thead><tr><th></th><th>Trade-in</th><th>Dealers bidding</th><th>Skip the dealer</th></tr></thead>
         <tbody>
           <tr><th>Who buys</th><td>One dealer</td><td>Several dealers, competing</td><td>A private buyer</td></tr>

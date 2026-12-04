@@ -166,8 +166,8 @@ const Locator = (() => {
       '<span class="loc-pin" aria-hidden="true"></span>' +
       '<span class="loc-text">' + label() + "</span>" +
       '<span class="loc-caret" aria-hidden="true">▾</span>';
-    chip.setAttribute("aria-label",
-      (get() ? "Your location: " + label() + ". " : "") + "Change location");
+    // The name starts with the words shown on the chip (WCAG 2.5.3, label in name).
+    chip.setAttribute("aria-label", label() + (get() ? ": your location. Change location" : ""));
   }
 
   function mount() {
