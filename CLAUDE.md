@@ -68,3 +68,31 @@ The GA4 tag is in the page source; Netlify's snippet injection adds Clarity only
 - **Check a week after the deploy** (Netlify → Observability, filter on the user agent): if requests under
   that name continue, a scraper is borrowing it and ignores `robots.txt`. The block then has to move to
   the edge (a Netlify edge function or a firewall rule), which is Dave's call.
+
+## Invite-only friends network (Dave, 2026-12-05: "rent from friends networks - you only rent by invitation")
+Renting now happens only between members who are connected. Decided with Dave that day: a public front
+(guides, research pages) with private listings; owners choose "friends" or "friends and their friends"
+per listing; real accounts on Supabase; the property-manager outreach stopped.
+- Backend: one Supabase project, `friends-network`, serves listyourspace.ca and listyourcar.ca, so a
+  friendship made on one site counts on the other. Schema and row level security: `supabase/schema.sql`
+  (below). Tables profiles, friendships, invites, listings (`site` = space | car), requests; private
+  bucket `photos` (folder = listing id). Visibility lives in the database (`distance()`,
+  `can_view_listing()`), never in the page. Anonymous visitors can call `invite_info()` only.
+- Pages: `/network/` (the members app: network, your listings, requests, invite friends and profile)
+  and `/join/?code=…` (accepts an invite). Both noindex. Code: `js/network.js` and `css/network.css`,
+  identical on both sites (keep them in step); `js/network-config.js` holds the site and the Supabase
+  URL and publishable key (empty until the project exists; the app then says "Opening soon").
+- Sign-in is a Supabase email link (no password). Invites are single-use, expire after 30 days and
+  are tracked to the member who made them.
+- Tested 2026-12-05: the schema against a local Postgres with five users (friend, friend of friend,
+  three hops away, stranger, anonymous): each sees exactly what it should, photos included; every
+  members view rendered at 375 and 1280 against a canned backend, no script errors.
+- Not done yet, needs Dave: (1) the Supabase project (the free plan's two-project limit blocked it;
+  Dave chose to upgrade to Pro); (2) custom SMTP in Supabase Auth, because the built-in sender only
+  mails the project team, so members would get no sign-in link; (3) add both sites under Auth →
+  URL configuration as redirect URLs; (4) no email tells an owner about a new request yet: they see
+  a red count on Requests when they sign in.
+- The car site still carries its public selling tools (Smart Estimate, dealer finder, skip the dealer)
+  and research pages; the nav now leads with the network. The auction pages (`auctions.html`,
+  `auction.html`, `sell.html`, `/car-auctions/`) are still live but no longer linked from the header;
+  whether to keep, rewrite or retire them is Dave's call.

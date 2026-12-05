@@ -1,0 +1,53 @@
+/* Members area: uses each site's own tokens (--paper, --ink, --ink-2, --line, --signal). */
+.net-wrap { padding-block: clamp(2rem, 5vw, 4rem); min-height: 60vh; }
+.net-panel { max-width: 44rem; }
+.net-panel h1, .net-h1 { font-size: clamp(2rem, 5vw, 3.5rem); margin-bottom: 1rem; }
+.net-h2 { font-size: 1.35rem; margin: 2.5rem 0 1rem; }
+.net-tabs { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; align-items: center; border-bottom: 1px solid var(--line); margin-bottom: 2rem; padding-bottom: .75rem; }
+.net-tabs a { color: var(--ink-2); padding: .35rem 0; }
+.net-tabs a[aria-current="page"] { color: var(--ink); box-shadow: inset 0 -2px 0 var(--signal); }
+.net-out { margin-left: auto; color: var(--ink-2); font-size: .875rem; text-decoration: underline; }
+.net-badge { display: inline-block; min-width: 1.3em; margin-left: .4em; padding: 0 .35em; background: var(--signal); color: #fff; font-size: .75rem; text-align: center; }
+.net-head { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; align-items: flex-end; margin-bottom: 2rem; }
+.net-head h1 { font-size: clamp(1.9rem, 4.5vw, 3rem); }
+.net-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 1.5rem; }
+.net-card { display: block; border: 1px solid var(--line); background: var(--paper); }
+.net-card:hover h3, .net-card:focus-visible h3 { text-decoration: underline; }
+.net-card-img { aspect-ratio: 4 / 3; background: var(--paper-2, #ecebe6); display: grid; place-items: center; overflow: hidden; }
+.net-card-img img { width: 100%; height: 100%; object-fit: cover; }
+.net-card-img span { color: var(--ink-2); font-size: .875rem; }
+.net-card-body { padding: 1rem; }
+.net-card-body h3 { margin: .25rem 0 .35rem; font-size: 1.1rem; }
+.net-who { font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+.net-empty { border: 1px dashed var(--line); padding: 2rem; }
+.net-note { border-left: 3px solid var(--signal); padding: .75rem 1rem; background: var(--paper-2, #ecebe6); margin: 0 0 1.5rem; max-width: none; overflow-wrap: anywhere; }
+.net-form { display: grid; gap: 1rem; max-width: 34rem; margin-top: 1.5rem; }
+.net-form.net-wide { max-width: 52rem; }
+.net-form label { display: grid; gap: .35rem; font-size: .875rem; color: var(--ink-2); }
+.net-form input:not([type=checkbox]):not([type=radio]), .net-form select, .net-form textarea {
+  font: inherit; font-size: 1rem; color: var(--ink); background: #fff; border: 1px solid var(--line-2, var(--line)); padding: .7rem .8rem; border-radius: 0; width: 100%; }
+.net-form input:focus, .net-form select:focus, .net-form textarea:focus { outline: 2px solid var(--ink); outline-offset: 1px; }
+.net-form fieldset { border: 1px solid var(--line); padding: 1rem; display: grid; gap: .6rem; }
+.net-form legend { padding: 0 .4rem; font-size: .875rem; color: var(--ink-2); }
+.net-form .net-check { display: flex; gap: .6rem; align-items: center; color: var(--ink); font-size: 1rem; }
+.net-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 1rem; }
+.net-actions { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
+.net-msg { min-height: 1.25em; font-size: .9rem; color: var(--ink-2); }
+.net-msg.bad { color: var(--signal-ink, var(--signal)); }
+.net-detail { display: grid; gap: 2rem; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: start; margin-top: 1rem; }
+.net-photos { display: grid; gap: .75rem; }
+.net-photos img { width: 100%; }
+.net-text { margin: 1.25rem 0; max-width: 62ch; }
+.net-thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: .75rem; }
+.net-thumb img { aspect-ratio: 4 / 3; object-fit: cover; width: 100%; }
+.net-thumb span { display: flex; gap: .35rem; align-items: center; font-size: .8rem; }
+.net-reqs { list-style: none; padding: 0; display: grid; gap: 0; }
+.net-req { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; padding: 1.25rem 0; border-top: 1px solid var(--line); }
+.net-req > div:first-child { flex: 1 1 22rem; min-width: 0; }
+.net-req p { margin-top: .35rem; overflow-wrap: anywhere; }
+.net-status { text-transform: capitalize; }
+.net-status.s-accepted { color: var(--go, #1a7a3c); }
+.net-status.s-declined, .net-status.s-withdrawn { text-decoration: line-through; }
+.net-steps { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .85em; overflow-wrap: anywhere; }
+@media (max-width: 760px) { .net-detail { grid-template-columns: 1fr; } .net-out { margin-left: 0; } }
