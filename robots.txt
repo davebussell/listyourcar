@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /private/
 
 # Baidu serves searchers in China. Its crawlers made about 31,600 requests here in the
 # seven days to December 3, 2026 (about 1.3 GB) and send no Canadian buyers or sellers.

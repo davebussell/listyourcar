@@ -1,0 +1,40 @@
+/* Members area. Uses the host site's tokens where they exist, with fallbacks. */
+.pv-main { padding-block: clamp(2rem, 6vw, 5rem); min-height: 70vh; }
+.pv-h1 { font-size: clamp(2.25rem, 5vw, 4rem); margin-bottom: 1rem; text-wrap: balance; overflow-wrap: anywhere; }
+.pv-h2 { font-size: clamp(1.4rem, 2.6vw, 2rem); margin-bottom: 1rem; }
+.pv-narrow { max-width: 40rem; }
+.pv-narrow .lead { margin-bottom: 2rem; }
+.pv-card { border: 1px solid var(--line, #d8d6cf); background: var(--paper, #fff); padding: clamp(1rem, 3vw, 1.75rem); margin-bottom: 1.25rem; }
+.pv-card .eyebrow { margin-bottom: 0.75rem; }
+.pv-attn { border-color: var(--signal, #e10600); }
+.pv-private { background: var(--paper-2, #f3f3f3); }
+.pv-field { display: block; margin-bottom: 1.1rem; border: 0; }
+.pv-field > span, .pv-field legend { display: block; font-size: 0.875rem; margin-bottom: 0.4rem; }
+.pv-field input, .pv-field textarea, .pv-copy {
+  width: 100%; font: inherit; font-size: 1rem; padding: 0.7em 0.8em;
+  border: 1px solid var(--line, #c9c7c0); background: #fff; color: var(--ink, #141412); border-radius: 0;
+}
+.pv-field input:focus, .pv-field textarea:focus, .pv-copy:focus { outline: 2px solid var(--ink, #141412); outline-offset: 1px; }
+.pv-help { display: block; font-size: 0.8125rem; color: var(--ink-2, #66655f); margin-top: 0.35rem; }
+.pv-radio { display: flex; gap: 0.6rem; align-items: flex-start; margin: 0.4rem 0 0.6rem; font-size: 0.95rem; }
+.pv-radio input { margin-top: 0.3em; accent-color: var(--ink, #141412); }
+.pv-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin-top: 0.5rem; }
+.pv-textbtn { background: none; border: 0; padding: 0.4rem 0; font: inherit; font-size: 0.875rem; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; color: var(--ink-2, #66655f); }
+.pv-error { color: var(--signal, #b00020); margin-top: 0.75rem; font-size: 0.95rem; }
+.pv-ok { color: var(--go, #1a7a3c); margin: 0.75rem 0; }
+.pv-flag { color: var(--signal, #e10600); }
+.pv-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1rem; margin-bottom: 2rem; }
+.pv-section { border-top: 1px solid var(--line, #d8d6cf); padding-top: 1.5rem; margin-bottom: 2.5rem; }
+.pv-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 1rem; }
+.pv-item { display: flex; flex-direction: column; gap: 0.35rem; border: 1px solid var(--line, #d8d6cf); padding: 1.1rem; transition: border-color .2s; }
+.pv-item:hover, .pv-item:focus-visible { border-color: var(--ink, #141412); }
+.pv-item-title { font-size: 1.125rem; font-weight: 500; }
+.pv-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: clamp(1.25rem, 3vw, 2.5rem); margin-top: 2rem; align-items: start; }
+.pv-prose { white-space: pre-wrap; line-height: 1.6; margin-bottom: 1.5rem; max-width: 62ch; overflow-wrap: anywhere; }
+.pv-row { border-top: 1px solid var(--line, #d8d6cf); padding-block: 0.9rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1rem; }
+.pv-row:first-of-type { border-top: 0; padding-top: 0; }
+.pv-row > p { flex: 1 1 16rem; overflow-wrap: anywhere; }
+.pv-back { display: inline-block; margin-bottom: 1.5rem; font-size: 0.875rem; color: var(--ink-2, #66655f); }
+.pv-copy { font-size: 0.8125rem; margin: 0.5rem 0; }
+.pv-inv-out { margin-top: 0.75rem; }
+@media (max-width: 800px) { .pv-grid { grid-template-columns: 1fr; } }
