@@ -77,3 +77,7 @@
   to = "/404.html"
   status = 404
   force = true
+
+# Functions: send-to-dealers emails opted-in dealers (see the file's header).
+[functions]
+  directory = "netlify/functions"
