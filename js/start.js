@@ -353,7 +353,7 @@ const StartFlow = (() => {
 
         <div class="flow-send-top">
           ${withEmail.length
-            ? `<a class="btn btn-primary" id="flow-email-all" href="${mailto(withEmail.map((d) => d.email))}">Email all ${withEmail.length} at once</a>`
+            ? `<button type="button" class="btn btn-primary" id="flow-send-now">Send to ${withEmail.length === 1 ? "this dealer" : "all " + withEmail.length + " by email"} now</button>`
             : ""}
           <button type="button" class="btn ${withEmail.length ? "btn-ghost" : "btn-primary"}" id="flow-copy-all">Copy the message</button>
           <a class="btn btn-ghost" id="flow-open-mail" href="${mailto([])}">Open it in my email app</a>
@@ -362,7 +362,7 @@ const StartFlow = (() => {
 
         <div class="flow-howto">
           ${withEmail.length === S.selected.length
-            ? `<p>Every dealer you picked takes email, so the button above reaches all of them.</p>`
+            ? `<p>Every dealer you picked takes email, so the button above reaches all of them. Each gets its own copy from listyourcar.ca, and their replies come to you.</p>`
             : `<p><strong>How it works:</strong> copy the message once, then work down the list — paste it into each dealer's contact page, or call. Tick each one off as you go.</p>`}
         </div>
 
@@ -745,6 +745,42 @@ const StartFlow = (() => {
         const ok = await copy("Subject: " + m.subject + "\n\n" + m.body);
         flash(ok ? "Copied. Paste it into each dealer's contact page or email." : "Couldn't copy — select the preview on the last step instead.");
         track("dealer_message_copied", { scope: "all" });
+      });
+      $f("#flow-send-now")?.addEventListener("click", async (ev) => {
+        const btn = ev.currentTarget;
+        const targets = S.selected.filter((d) => d.email && !contactedSet().has(d.id));
+        if (!targets.length) { flash("Every dealer with email has it already."); return; }
+        btn.disabled = true;
+        const label = btn.textContent;
+        btn.textContent = "Sending…";
+        let res = null;
+        try {
+          const r = await fetch("/.netlify/functions/send-to-dealers", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              seller: S.seller,
+              dealers: targets.map((d) => ({ id: d.id, ...message(d.name) })),
+              website: "",
+            }),
+          });
+          res = r.ok ? await r.json() : null;
+        } catch { res = null; }
+        btn.disabled = false;
+        btn.textContent = label;
+        if (!res || !res.sent || !res.sent.length) {
+          flash("Couldn't send just now. Use “Open it in my email app” instead.");
+          track("dealer_send_failed", {});
+          return;
+        }
+        res.sent.forEach((id) => {
+          Store.markContacted(S.requestId, id, true);
+          const cb = document.querySelector(`[data-done="${id}"]`);
+          if (cb) { cb.checked = true; cb.closest(".flow-dealer").classList.add("is-done"); }
+        });
+        count();
+        note.textContent = `Sent to ${res.sent.length} dealer${res.sent.length === 1 ? "" : "s"}. Replies come to ${S.seller.email}.`;
+        track("dealer_message_sent", { count: res.sent.length });
       });
       document.querySelectorAll("[data-copy]").forEach((b) => b.addEventListener("click", async () => {
         const d = S.selected.find((x) => x.id === b.dataset.copy);
