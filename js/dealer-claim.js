@@ -145,7 +145,18 @@ function initDealerClaim() {
     }
   }
 
-  DealerNet.all().then((list) => { all = list; renderSearch("", []); })
+  // A link like dealers.html?dealer=d2707#claim (sent to a dealer to check its own listing)
+  // opens that dealer's card straight away, so it can confirm or correct it in one step.
+  const wanted = new URLSearchParams(location.search).get("dealer");
+  DealerNet.all().then((list) => {
+    all = list;
+    picked = wanted ? all.find((d) => d.id === wanted && d.role === "dealer") || null : null;
+    if (picked) {
+      renderPicked();
+      const wrap = document.getElementById("claim");
+      if (wrap) wrap.scrollIntoView();
+    } else renderSearch("", []);
+  })
     .catch(() => { host.innerHTML = '<p class="muted">The dealer network could not be loaded. Please try again.</p>'; });
 }
 window.initDealerClaim = initDealerClaim;
