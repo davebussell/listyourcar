@@ -38,6 +38,12 @@ Portfolio-wide rules and the registry of every site live in `davebussell/portfol
   entered. See "Value estimate" below. Checked live at 500 px on the dealers path (2019 RAV4, 85,000 km: $18,950 to $20,850).
 - 2026-12-15 ~14:55 UTC: Git deploys `6b215417fefafa277b6ddb2e` (`cf1a17e`, market price table) and `6b2154a70f543b7103666778`
   (`7c4bc6f`, value page copy, 16,000 km a year on value pages). Checked live: 2019 RAV4, 85,000 km, $18,300 to $20,150.
+- 2026-12-15 ~15:35 UTC: Git deploy `6b215e30204d87f9cea60acc` (`060832e`), Dave's call ask: private car rentals off this
+  site (members area /private/ and the homepage section removed, archived in Dave's project files under
+  outreach/listyourcar/rentals-archive/; the rental club gets its own site later), "pilot" dropped from Auctions everywhere,
+  and the homepage is now the What's it worth page (value.html deleted; /value, /value.html, /private and /private/* 301 to /,
+  query strings pass through and prefill the home estimate). Replaces the Dec 14 "Auctions (pilot)" label. Checked live at
+  1280 and 500 px.
 ## Forms
 - Every form (contact, sell/auction listings, bids, dealer claims) goes through `window.submitForm` in `js/config.js`. With
   `FORM_ENDPOINT` empty it posts to the Netlify Form `lead`, registered by the hidden form at the bottom of `index.html`. Its fields:
@@ -91,7 +97,7 @@ The GA4 tag is in the page source; Netlify's snippet injection adds Clarity only
   the edge (a Netlify edge function or a firewall rule), which is Dave's call.
 
 ## Value estimate (2026-12-15)
-- js/valuation.js is one formula used by /start.html, /value.html, the sell rail, the home quick estimate and the generated
+- js/valuation.js is one formula used by /start.html, the homepage estimate (the What's it worth page since 2026-12-15), the sell rail and the generated
   /what-is-my-car-worth/ pages (build-seo.js; rerun it after any change and bump V and the ?v= on valuation.js).
 - Calibrated against dealer asking prices for 16 cars (AutoTrader.ca, CarGurus.ca, Clutch.ca, Toronto and Ottawa, 2026-12-15):
   retail = base x 0.94 x 0.88^(age-1), 16,000 km a year (1 - 0.36 per extra year of km), brand retention ^ (age/5),
