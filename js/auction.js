@@ -205,7 +205,7 @@ function renderEstimate(out, vehicle) {
         </table>
         <p class="est-conf">
           <span class="conf-bar" aria-hidden="true"><span style="width:${est.confidence}%"></span></span>
-          <span class="muted small">${est.confidence}% confidence — ${est.matched === "model" ? "based on a direct comparable" : est.matched === "make" ? "no direct comparable, priced off the make's segment" : "no direct comparable, priced off the market segment"}${est.isClassic ? ". Older vehicles vary widely with condition and originality." : ""}</span>
+          <span class="muted small">${est.confidence}% confidence: ${est.matched === "market" ? "based on Ontario dealer listings for this model" : est.matched === "model" ? "based on a direct comparable" : est.matched === "make" ? "no direct comparable, priced off the make's segment" : "no direct comparable, priced off the market segment"}${est.isClassic ? ". Older vehicles vary widely with condition and originality." : ""}</span>
         </p>
       </div>
 

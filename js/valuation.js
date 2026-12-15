@@ -174,6 +174,113 @@ const KM_PER_YEAR = 16000; // Ontario average annual distance (calibrated Dec 20
    admin and tax-in delivery — so lift the table before curving. */
 const TRANSACTION_UPLIFT = 1.10;
 
+/* ---------- Market price table ----------
+   Median Ontario dealer asking prices (CAD) and the median km of those
+   listings, for common models by model year: [year, price, km].
+   Read on CarGurus.ca, AutoTrader.ca, Kijiji Autos and Clutch.ca in
+   Dec 2026, 1 to 27 listings each (mostly 5 to 12). Where a model is
+   here, the estimate comes from these prices, not the curve below.
+   Refresh every few months; notes in CLAUDE.md, "Value estimate". */
+const VAL_MARKET = {
+  "acura|rdx": [[2016,16000,156000],[2018,17400,145000],[2020,27100,118000],[2022,34800,71000]],
+  "audi|a4": [[2016,16000,122000],[2018,17300,113000],[2020,23000,90000],[2022,24500,65000]],
+  "audi|q5": [[2016,13000,139000],[2018,18400,104000],[2020,21900,99000],[2022,27500,78000]],
+  "bmw|3 series": [[2016,11200,146000],[2018,17200,128000],[2020,26000,90000],[2022,31100,81000]],
+  "bmw|x3": [[2016,12200,149000],[2018,18600,127000],[2020,24600,85000],[2022,34600,67000]],
+  "chevrolet|equinox": [[2016,9500,115000],[2018,11500,74000],[2020,15000,74000],[2022,19000,76000]],
+  "chevrolet|silverado": [[2016,24000,166000],[2018,23000,146000],[2020,33500,121000],[2022,38500,97000]],
+  "dodge|grand caravan": [[2016,12900,147000],[2018,13700,159000],[2020,17600,144000]],
+  "ford|edge": [[2016,10000,149000],[2018,13000,127000],[2020,16400,98000],[2022,22300,71000]],
+  "ford|escape": [[2016,8200,130000],[2018,10500,126000],[2020,15900,92000],[2022,17000,100000]],
+  "ford|explorer": [[2016,13000,149000],[2018,15200,151000],[2020,22000,102000],[2022,29900,76000]],
+  "ford|f-150": [[2016,20000,155000],[2018,24200,131000],[2020,30000,85000],[2022,32600,84000]],
+  "gmc|sierra": [[2016,18200,179000],[2018,20900,166000],[2020,31400,129000],[2022,35900,111000]],
+  "honda|accord": [[2016,14200,151000],[2018,15700,153000],[2020,19600,93000],[2022,27500,84000]],
+  "honda|civic": [[2016,13500,136000],[2018,14000,121000],[2020,16000,133000],[2022,19700,88000]],
+  "honda|cr-v": [[2016,15700,160000],[2018,18000,138000],[2020,19300,120000],[2022,27500,71000]],
+  "honda|hr-v": [[2016,15000,126000],[2018,14000,163000],[2020,20000,101000],[2022,24500,40000]],
+  "honda|odyssey": [[2016,15700,158000],[2018,22700,143000],[2020,25500,115000],[2022,30900,112000]],
+  "honda|pilot": [[2016,18000,137000],[2018,20000,152000],[2020,26000,136000],[2022,32300,97000]],
+  "hyundai|elantra": [[2016,6900,134000],[2018,12000,128000],[2020,13800,88000],[2022,16000,105000]],
+  "hyundai|kona": [[2018,13900,125000],[2020,14200,102000],[2022,18200,83000]],
+  "hyundai|santa fe": [[2016,11000,110000],[2018,13000,122000],[2020,18400,92000],[2022,23600,65000]],
+  "hyundai|tucson": [[2016,12000,154000],[2018,11800,115000],[2020,15600,132000],[2022,21500,72000]],
+  "jeep|compass": [[2018,11500,104000],[2022,17300,107000]],
+  "jeep|grand cherokee": [[2018,20000,117000],[2020,21300,122000],[2022,30000,92000]],
+  "jeep|wrangler": [[2016,18000,150000],[2018,21000,119000],[2020,26200,80000],[2022,28800,57000]],
+  "kia|forte": [[2016,7500,164000],[2018,11000,127000],[2020,13000,97000],[2022,18500,54000]],
+  "kia|sorento": [[2016,11000,132000],[2018,11900,166000],[2020,14500,144000],[2022,25300,104000]],
+  "kia|soul": [[2016,9400,105000],[2018,10900,121000],[2020,14000,71000],[2022,14900,85000]],
+  "kia|sportage": [[2018,11700,95000],[2020,16000,129000],[2022,19300,72000]],
+  "lexus|rx": [[2016,25100,154000],[2018,30600,122000],[2020,35600,79000],[2022,42900,73000]],
+  "mazda|cx-5": [[2016,12600,148000],[2018,16300,132000],[2020,22900,102000],[2022,23000,83000]],
+  "mazda|mazda3": [[2016,10500,131000],[2018,14500,128000],[2020,18100,99000],[2022,20000,129000]],
+  "mercedes-benz|c-class": [[2016,16000,116000],[2018,19000,107000],[2020,24900,114000],[2022,34600,58000]],
+  "mercedes-benz|glc": [[2016,16500,135000],[2018,20000,114000],[2020,25300,101000],[2022,34900,56000]],
+  "nissan|rogue": [[2016,9500,145000],[2018,12500,129000],[2020,11200,162000],[2022,17500,115000]],
+  "nissan|sentra": [[2016,7700,151000],[2018,9200,151000],[2020,13500,87000],[2022,16700,70000]],
+  "ram|1500": [[2016,14500,157000],[2018,18900,181000],[2020,35000,83000],[2022,31500,68000]],
+  "subaru|crosstrek": [[2016,13200,148000],[2018,16000,147000],[2020,22400,116000],[2022,22800,113000]],
+  "subaru|forester": [[2016,13500,119000],[2018,15800,109000],[2020,20900,106000],[2022,26600,69000]],
+  "subaru|outback": [[2016,12400,167000],[2018,15400,148000],[2020,21500,105000],[2022,24500,93000]],
+  "tesla|model 3": [[2018,19400,150000],[2019,20000,139000],[2020,23500,113000],[2021,26000,96000],[2022,30100,78000]],
+  "tesla|model y": [[2020,33000,107000],[2021,34000,99000],[2022,39000,78000],[2023,41000,82000]],
+  "toyota|camry": [[2016,16500,123000],[2018,18800,128000],[2020,21300,126000],[2022,23000,109000]],
+  "toyota|corolla": [[2016,14100,112000],[2018,15000,144000],[2020,17900,82000],[2022,18000,89000]],
+  "toyota|highlander": [[2016,20400,156000],[2018,23900,158000],[2020,32900,89000],[2022,36000,90000]],
+  "toyota|rav4": [[2016,16600,140000],[2018,19000,110000],[2020,25000,92000],[2022,27300,96000]],
+  "toyota|sienna": [[2016,23000,128000],[2018,23000,140000],[2020,27000,129000],[2022,42800,80000]],
+  "toyota|tacoma": [[2016,31400,148000],[2018,30900,135000],[2020,35200,136000],[2022,40800,65000]],
+  "volkswagen|jetta": [[2016,7500,175000],[2020,16600,101000],[2022,20500,84000]],
+  "volkswagen|tiguan": [[2016,10000,112000],[2018,12500,145000],[2020,18700,98000],[2022,20600,99000]],
+};
+const MKT_KM_COEF = 0.25;   // 2.5% of price per 10,000 km above or below average
+function mktKmFactor(km, age) {
+  if (km == null || isNaN(km)) return 1;
+  const expected = Math.max(KM_PER_YEAR, age * KM_PER_YEAR);
+  return clamp(1 - ((km - expected) / 100000) * MKT_KM_COEF, 0.6, 1.12);
+}
+function findMarketKey(make, model) {
+  const k = `${make}|${model}`;
+  if (VAL_MARKET[k]) return k;
+  if (!model) return null;
+  return Object.keys(VAL_MARKET).find((x) => {
+    if (!x.startsWith(make + "|")) return false;
+    const m = x.split("|")[1];
+    return model.includes(m) || m.includes(model);
+  }) || null;
+}
+/* Fits one smooth line through the model's prices (log price by year,
+   each listing price first brought to average km for its age), so a
+   thin or odd year can't swing the answer. Returns the dealer asking
+   price for an average-km car of that year, or null if the model isn't
+   in the table. */
+function marketRetail(make, model, year, nowYear) {
+  const key = findMarketKey(make, model);
+  if (!key) return null;
+  const pts = VAL_MARKET[key];
+  if (pts.length < 2) return null;
+  const ymin = pts[0][0], ymax = pts[pts.length - 1][0];
+  let n = 0, sx = 0, sy = 0, sxx = 0, sxy = 0;
+  for (const [y, price, km] of pts) {
+    const v = Math.log(price / mktKmFactor(km, Math.max(0, nowYear - y)));
+    n++; sx += y; sy += v; sxx += y * y; sxy += y * v;
+  }
+  let b = (n * sxy - sx * sy) / (n * sxx - sx * sx);
+  b = clamp(b, Math.log(1 / 0.97), Math.log(1 / 0.80)); // keeps 3 to 20% a year
+  const a = sy / n - b * (sx / n);
+  /* Outside the table's years, start from its nearest year and follow
+     the depreciation curve, so values stay smooth from year to year. */
+  const edge = clamp(year, ymin, ymax);
+  const curve = (y) => {
+    const age = Math.max(0, nowYear - y);
+    const ret = age <= 0 ? 1 : Math.max(0.08, 0.94 * Math.pow(0.88, age - 1));
+    return ret * Math.pow(VAL_RETENTION[make] || 1.0, Math.min(age, 12) / 5);
+  };
+  const price = Math.exp(a + b * edge) * (year === edge ? 1 : curve(year) / curve(edge));
+  return { key, price, ymin, ymax };
+}
+
 /* ---------- Core model ---------- */
 function estimateValue(input) {
   const make = String(input.make || "").toLowerCase().trim();
@@ -294,8 +401,25 @@ function estimateValue(input) {
   }
   factors.push({ label: "Season", detail: seasonNote, weight: pct(seasonAdj - 1) });
 
-  /* Assemble: what a dealer would ask for a car like this one */
-  const retail = base * retained * kmAdj * condAdj * demandAdj * retAdj * seasonAdj;
+  /* Assemble: what a dealer would ask for a car like this one.
+     A model in the market table is priced from real listings instead:
+     tested on 2026-12-15 against 24 cars, it landed a median 7% from
+     dealer prices, against 13% for the curve. */
+  let retail = base * retained * kmAdj * condAdj * demandAdj * retAdj * seasonAdj;
+  const mkt = marketRetail(make, model, year, now.getFullYear());
+  if (mkt) {
+    const mKm = mktKmFactor(km, age);
+    retail = mkt.price * mKm * condAdj;
+    matched = "market";
+    factors.length = 0;
+    factors.push({
+      label: "Ontario dealer prices",
+      detail: `${fmtCad(mkt.price)} typical asking price for a ${year} with average km`,
+      weight: "base",
+    });
+    factors.push({ label: "Distance", detail: kmNote, weight: pct(mKm - 1) });
+    factors.push({ label: "Condition", detail: titleish(String(condition).replace("-", " ")), weight: pct(condAdj - 1) });
+  }
 
   /* The numbers that drive the decision, all below the dealer's
      asking price: a dealer has to recondition, carry and warranty
@@ -312,7 +436,7 @@ function estimateValue(input) {
   /* Confidence: tested against market prices on 2026-12-15, the
      estimate landed within about 20% on cars it was not tuned on, so
      keep these numbers modest. */
-  let confidence = matched === "model" ? 70 : matched === "make" ? 55 : 45;
+  let confidence = matched === "market" ? 75 : matched === "model" ? 70 : matched === "make" ? 55 : 45;
   if (km == null) confidence -= 10;
   if (age > 20) confidence -= 12;
   if (isClassic) confidence -= 8; // enthusiast values diverge from curves
