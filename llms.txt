@@ -1,0 +1,56 @@
+# listyourcar.ca
+
+> Canada's place to see what your car is worth and let dealers bid on it, instead of taking the first trade-in offer. For private owners selling a car anywhere in Canada, and for the dealerships that buy from them.
+
+The home page is a free value estimate: enter the year, make, model, kilometres and condition to see what a shopper pays a dealer, what a private sale brings, what dealers should bid against each other and what a typical trade-in offer looks like. It starts from what Ontario dealers list the same model year for (listings for 51 common models, read in December 2026) and adjusts for kilometres and condition; the site calls it an estimate, not an offer. From there an owner can list the car for auction with their own reserve and closing time, send it to the dealers near them who buy that kind of car, or sell it privately. The estimate, the dealer finder and private listings are free, and there is no charge to list at auction. Dealers pay nothing to be listed, to receive seller requests or to bid. Contact: contact@listyourcar.ca or the form at https://listyourcar.ca/contact.html.
+
+## What's it worth
+- [What's my car worth? (home page)](https://listyourcar.ca/): free estimate of four prices for one car, then a button to send it to dealers near you to bid
+- [Get started](https://listyourcar.ca/start.html): find out what your car is worth, or pick the dealers near you who buy your kind of car and send it to all of them in a few steps
+- [How it works](https://listyourcar.ca/how-it-works.html): start with the number, then get dealers bidding, run an auction or sell privately; also how the site ranks dealers and what that ranking leaves out
+- [Car values by model](https://listyourcar.ca/what-is-my-car-worth/): Canadian used-car values by make and model, trade-in value against what competitive bidding should get you, by year, distance and condition
+
+## Auctions
+- [Live auctions](https://listyourcar.ca/auctions.html): private Canadian cars sold to the highest bidder at a fixed closing time; every bid is public and every reserve is disclosed
+- [List for auction](https://listyourcar.ca/sell.html): list a car with your own reserve and closing time, see what it should fetch first, and let dealers and private buyers bid against each other
+- [Auctions by city](https://listyourcar.ca/car-auctions/): car auctions in eight major markets, with disclosed reserves and fixed closing times
+- [Sell by city](https://listyourcar.ca/sell-my-car/): selling by auction in Toronto, Vancouver, Montreal, Calgary, Ottawa, Edmonton, Winnipeg or Halifax
+- [Skip the dealer](https://listyourcar.ca/skip-the-dealer/): sell straight to a private buyer or buy from the owner: trade-in, dealers bidding and a private sale side by side, checks before any money moves, and private-sale paperwork by province
+
+## Find Buyers
+- [Find Buyers: every dealership in Canada, mapped](https://listyourcar.ca/find-buyers.html): an interactive map of the 4,337 franchised and independent dealerships in the buyer network; pin a postal code to see which of them would be called for your car
+- [Compare dealers](https://listyourcar.ca/compare/): 118 head-to-head comparisons of rival dealerships across 12 Canadian cities: which is the likelier buyer for your car and which is the better place to buy your next one
+- [For dealers](https://listyourcar.ca/dealers.html): how a dealership finds itself in the network, sees what sellers see and chooses where seller requests are sent; free for dealers
+
+## Used car dealers
+- [Used car dealers in every major Canadian city](https://listyourcar.ca/used-car-dealers/): used car dealers in all 41 of Canada's census metropolitan areas, 2,932 dealerships, independent and franchised, with phone numbers
+- [Toronto](https://listyourcar.ca/used-car-dealers/toronto/): 639 dealerships, 241 independent lots and 398 franchised stores, by community and by make
+- [Montréal](https://listyourcar.ca/used-car-dealers/montreal/): 397 dealerships, 100 independent lots and 297 franchised stores, by community and by make
+- [Vancouver](https://listyourcar.ca/used-car-dealers/vancouver/): 288 dealerships, 115 independent lots and 173 franchised stores, by community and by make
+- [Ottawa–Gatineau](https://listyourcar.ca/used-car-dealers/ottawa-gatineau/): 159 dealerships, 45 independent lots and 114 franchised stores, by community and by make
+- [Edmonton](https://listyourcar.ca/used-car-dealers/edmonton/): 145 dealerships, 40 independent lots and 105 franchised stores, by community and by make
+- [Calgary](https://listyourcar.ca/used-car-dealers/calgary/): 134 dealerships, 42 independent lots and 92 franchised stores, by community and by make
+- [Québec City](https://listyourcar.ca/used-car-dealers/quebec-city/): 90 dealerships, 23 independent lots and 67 franchised stores, by community and by make
+- [Winnipeg](https://listyourcar.ca/used-car-dealers/winnipeg/): 90 dealerships, 34 independent lots and 56 franchised stores, by community and by make
+- [Kitchener–Cambridge–Waterloo](https://listyourcar.ca/used-car-dealers/kitchener-cambridge-waterloo/): 76 dealerships, 33 independent lots and 43 franchised stores, by community and by make
+- [London](https://listyourcar.ca/used-car-dealers/london/): 69 dealerships, 20 independent lots and 49 franchised stores, by community and by make
+- [Hamilton](https://listyourcar.ca/used-car-dealers/hamilton/): 66 dealerships, 21 independent lots and 45 franchised stores, by community and by make
+- [Halifax](https://listyourcar.ca/used-car-dealers/halifax/): 49 dealerships, 22 independent lots and 27 franchised stores, by community and by make
+
+## Car values by model
+- [Toyota RAV4](https://listyourcar.ca/what-is-my-car-worth/toyota-rav4/): values in Canada by year, distance and condition, trade-in against competitive bidding
+- [Toyota Corolla](https://listyourcar.ca/what-is-my-car-worth/toyota-corolla/): values in Canada by year, distance and condition, trade-in against competitive bidding
+- [Toyota Camry](https://listyourcar.ca/what-is-my-car-worth/toyota-camry/): values in Canada by year, distance and condition, trade-in against competitive bidding
+- [Honda Civic](https://listyourcar.ca/what-is-my-car-worth/honda-civic/): values in Canada by year, distance and condition, trade-in against competitive bidding
+- [Honda CR-V](https://listyourcar.ca/what-is-my-car-worth/honda-cr-v/): values in Canada by year, distance and condition, trade-in against competitive bidding
+- [Ford F-150](https://listyourcar.ca/what-is-my-car-worth/ford-f-150/): values in Canada by year, distance and condition, trade-in against competitive bidding
+- [Chevrolet Silverado](https://listyourcar.ca/what-is-my-car-worth/chevrolet-silverado/): values in Canada by year, distance and condition, trade-in against competitive bidding
+- [Ram 1500](https://listyourcar.ca/what-is-my-car-worth/ram-1500/): values in Canada by year, distance and condition, trade-in against competitive bidding
+- [Hyundai Tucson](https://listyourcar.ca/what-is-my-car-worth/hyundai-tucson/): values in Canada by year, distance and condition, trade-in against competitive bidding
+- [Mazda CX-5](https://listyourcar.ca/what-is-my-car-worth/mazda-cx-5/): values in Canada by year, distance and condition, trade-in against competitive bidding
+
+## Optional
+- [About](https://listyourcar.ca/about.html): what the site does for sellers and for dealers
+- [Contact](https://listyourcar.ca/contact.html): contact form and email address
+- [Photo credits](https://listyourcar.ca/credits.html): attribution for the vehicle photos, from Wikimedia Commons under free licences
+- [Sitemap](https://listyourcar.ca/sitemap.xml): every public page
