@@ -1600,3 +1600,17 @@ p{margin:0 0 1rem;max-width:66ch;}
 .skip{position:absolute;left:12px;top:-48px;z-index:100;background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:8px;font-weight:700;text-decoration:none;}
 .skip:focus{top:10px;}
 .cta-row a,.seo-block p > a:only-child{display:inline-block;min-height:24px;line-height:24px;}
+
+/* Home hero: one main action (find dealers), the rest as quiet links. Dec 15 2026. */
+.sf-main{display:block;width:100%;margin-top:1.5rem;padding:1.05rem 1.5rem;font-size:1.0625rem;text-align:center;}
+.sf-alt{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .75rem;margin:1rem 0 0;font-size:.9375rem;color:var(--ink-3);}
+.hero-map{
+  display:flex;flex-direction:column;justify-content:flex-end;gap:.75rem;height:100%;min-height:30rem;
+  padding:2rem;background:var(--paper-3);color:var(--ink);text-decoration:none;border:1px solid var(--line);transition:border-color .2s;
+}
+.hero-map:hover{border-color:var(--ink);}
+.hm-k{font-family:var(--f-mono);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);}
+.hero-map strong{font-size:clamp(1.5rem,1.2rem + 1vw,2.25rem);font-weight:600;letter-spacing:-.03em;line-height:1.1;}
+.hero-map span{max-width:34ch;line-height:1.45;}
+.hm-go{margin-top:.5rem;font-weight:600;}
+@media (max-width: 900px){ .hero-grid .hero-media{min-height:0;margin-inline:0;padding-bottom:2.5rem;} .hero-map{min-height:0;} }
