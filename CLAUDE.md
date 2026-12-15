@@ -34,6 +34,8 @@ Portfolio-wide rules and the registry of every site live in `davebussell/portfol
 - Everything in the repo root is public, including `README.md`, the `build-*.js` scripts and `schema.sql`; `netlify.toml` hides
   `/CLAUDE.md`. Keep secrets out of the repo.
 
+- 2026-12-15 ~14:24 UTC: Git deploy `6b214d6ef47c67b642b520d9` (`3ccdd6a`), Dave's call ask for an estimated value when a car is
+  entered. See "Value estimate" below. Checked live at 500 px on the dealers path (2019 RAV4, 85,000 km: $18,950 to $20,850).
 ## Forms
 - Every form (contact, sell/auction listings, bids, dealer claims) goes through `window.submitForm` in `js/config.js`. With
   `FORM_ENDPOINT` empty it posts to the Netlify Form `lead`, registered by the hidden form at the bottom of `index.html`. Its fields:
@@ -85,3 +87,14 @@ The GA4 tag is in the page source; Netlify's snippet injection adds Clarity only
 - **Check a week after the deploy** (Netlify → Observability, filter on the user agent): if requests under
   that name continue, a scraper is borrowing it and ignores `robots.txt`. The block then has to move to
   the edge (a Netlify edge function or a firewall rule), which is Dave's call.
+
+## Value estimate (2026-12-15)
+- js/valuation.js is one formula used by /start.html, /value.html, the sell rail, the home quick estimate and the generated
+  /what-is-my-car-worth/ pages (build-seo.js; rerun it after any change and bump V and the ?v= on valuation.js).
+- Calibrated against dealer asking prices for 16 cars (AutoTrader.ca, CarGurus.ca, Clutch.ca, Toronto and Ottawa, 2026-12-15):
+  retail = base x 0.94 x 0.88^(age-1), 16,000 km a year (1 - 0.36 per extra year of km), brand retention ^ (age/5),
+  condition 1.05 / 1.00 / 0.90 / 0.75. Dealer-bid range is 80 to 88% of retail, trade-in 75%.
+- Accuracy: about 8% median on the 10 tuned cars, about 18% median leave-one-out across all 16; Ram 1500, Sportage and Q5
+  still run about a third high. The base price table (new prices) is the limit, not the curve. Data: /home/user/lyc-val in the
+  session that did it (not kept); summary in portfolio-hq queue/site/2026-12-15-listyourcar-value-estimate.md.
+- Get started shows the range on the where and details steps of every path, labelled "an estimate ... not an offer".
