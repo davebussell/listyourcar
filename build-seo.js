@@ -360,7 +360,7 @@ for (const [make, model] of MODELS) {
   const years = [];
   for (let y = THIS_YEAR - 1; y >= THIS_YEAR - 10; y--) {
     const age = THIS_YEAR - y;
-    const km = age * 18000;
+    const km = age * 16000;
     const e = estimateValue({ make, model, year: y, mileage: km, condition: "good" });
     years.push({ y, km, e });
   }
@@ -385,11 +385,11 @@ for (const [make, model] of MODELS) {
 
   // How condition moves the same car.
   const condRows = [["excellent", "Excellent — no needs"], ["good", "Good — normal wear"], ["fair", "Fair — cosmetic or minor mechanical"], ["needs-work", "Needs work"]].map(([cond, label]) => {
-    const e = estimateValue({ make, model, year: refYear, mileage: refYear ? (THIS_YEAR - refYear) * 18000 : 90000, condition: cond });
+    const e = estimateValue({ make, model, year: refYear, mileage: refYear ? (THIS_YEAR - refYear) * 16000 : 90000, condition: cond });
     return `<tr><th>${esc(label)}</th><td class="num strong">${money(e.bidLow)} – ${money(e.bidHigh)}</td></tr>`;
   }).join("");
 
-  const sample = estimateValue({ make, model, year: refYear, mileage: 5 * 18000, condition: "good" });
+  const sample = estimateValue({ make, model, year: refYear, mileage: 5 * 16000, condition: "good" });
   const others = MODELS.filter(([mk, md]) => !(mk === make && md === model))
     .slice(0, 14)
     .map(([mk, md]) => `<a href="/what-is-my-car-worth/${slugify(mk + "-" + md)}/">${esc(mk)} ${esc(md)} value</a>`).join("");
@@ -412,7 +412,7 @@ for (const [make, model] of MODELS) {
     <span class="index">01</span>
     <div>
       <h2>${esc(make)} ${esc(model)} value by year</h2>
-      <p class="muted">Good condition, at the distance typical for each model year (about 18,000 km a year, the Canadian average).</p>
+      <p class="muted">Good condition, at the distance typical for each model year (about 16,000 km a year, the Ontario average).</p>
       <div class="table-scroll" tabindex="0" role="region" aria-label="Table, scrolls sideways">
         <table class="valtable">
           <thead><tr><th>Year</th><th class="num">Distance</th><th class="num">Trade-in</th><th class="num">At auction</th><th class="num">Private sale</th></tr></thead>

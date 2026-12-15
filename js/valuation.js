@@ -414,7 +414,7 @@ function estimateValue(input) {
     factors.length = 0;
     factors.push({
       label: "Ontario dealer prices",
-      detail: `${fmtCad(mkt.price)} typical asking price for a ${year} with average km`,
+      detail: `${fmtCad(round50(mkt.price))} typical asking price for a ${year} with average km`,
       weight: "base",
     });
     factors.push({ label: "Distance", detail: kmNote, weight: pct(mKm - 1) });
