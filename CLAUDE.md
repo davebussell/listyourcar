@@ -105,3 +105,16 @@ The GA4 tag is in the page source; Netlify's snippet injection adds Clarity only
   One log-linear fit per model through km-adjusted prices (2.5% per 10,000 km off 16,000 km a year), years outside the table
   follow the curve from the nearest table year. On 24 test cars (16 above plus 8 new): median 8% from dealer prices, all 24
   within 15%; the curve alone was 13% median, 15 of 24. Refresh the table every few months (prices drift).
+
+## Homepage pricing engine (2026-12-15)
+- Dave asked for the pricing engine on the homepage, the headline "Get more from your trade-in", the prices different buyers
+  may pay, and a nudge to send the car to dealers. Live in deploys 6b2157c6f717de591c7aea9c and 6b2158338b975a4f9aa70fc0
+  (commits 8e0d507, 3c1c9df), plus the link-text follow-up after them.
+- index.html hero: year, make, model, km, condition; js/auction.js homeAuctions() renders #hero-est as the car is typed
+  (example RAV4 until year, make and model are in). Datalists come from LYC_VAL.VAL_MARKET.
+- Levels are shares of the dealer asking price from js/valuation.js: shopper pays a dealer retailLow-retailHigh (90-110%),
+  sell it yourself bidHigh-privateHigh (88-95%), dealers bidding bidLow-bidHigh (80-88%), trade-in about 75%.
+  Used-car dealers work on a 10-30% gross margin (finder.com/ca car-resale-value), the gap these sit in.
+- "Send it to dealers near you" opens start.html?path=dealers with year, make, model, mileage and condition; start.js now
+  takes condition from the URL. The old "Smart Estimate" section is now "Where the numbers come from".
+- Cache versions: build-seo.js V=41; styles, valuation and auction at ?v=41 everywhere.

@@ -1009,7 +1009,7 @@ function homeAuctions() {
         <div class="epv-gain">+${money(e.upside)} <span>Dealers bidding vs. a trade-in</span></div>
         ${rough}
         <a class="btn btn-primary hv-cta" href="${linkFor(c === EXAMPLE ? {} : c, "dealers")}">Send it to dealers near you</a>
-        <p class="hv-alt"><a href="${linkFor(c === EXAMPLE ? {} : c, "private")}">Sell it yourself instead</a><span aria-hidden="true">&middot;</span><a href="/value.html?${new URLSearchParams({ year: c.year, make: c.make, model: c.model, ...(c.mileage ? { mileage: c.mileage } : {}), condition: c.condition })}">See the full breakdown</a></p>
+        <p class="hv-alt"><a href="${linkFor(c === EXAMPLE ? {} : c, "private")}">Sell it yourself</a><span aria-hidden="true">&middot;</span><a href="/value.html?${new URLSearchParams({ year: c.year, make: c.make, model: c.model, ...(c.mileage ? { mileage: c.mileage } : {}), condition: c.condition })}">Full breakdown</a></p>
         <p class="hv-fine">Estimates from Ontario dealer listings, not offers. Real bids depend on trim, history and how the car looks in person.</p>`;
       if (html !== shown) { est.innerHTML = html; shown = html; }
       return { car: c, ready, e };
