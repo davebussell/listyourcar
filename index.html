@@ -21,7 +21,7 @@
   <meta name="twitter:title" content="Sell your car to the highest bidder" />
   <meta name="twitter:description" content="List your car, set your reserve and closing time, and let dealers and private buyers bid against each other." />
   <meta name="twitter:image" content="https://listyourcar.ca/assets/cars/model3.jpg" />
-  <link rel="stylesheet" href="css/styles.css?v=40" />
+  <link rel="stylesheet" href="css/styles.css?v=41" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"listyourcar.ca","url":"https://listyourcar.ca/","description":"Canadian car auction platform. List your car, set a reserve and closing time, and let dealers and private buyers bid against each other.","areaServed":{"@type":"Country","name":"Canada"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"listyourcar.ca","url":"https://listyourcar.ca/"}</script>
 </head>
@@ -143,17 +143,23 @@
   <section class="section section-line">
     <div class="container editorial">
       <div class="editorial-copy reveal">
-        <span class="eyebrow">Smart Estimate</span>
-        <h2>Know the number before anyone offers you one.</h2>
+        <span class="eyebrow">Where the numbers come from</span>
+        <h2>Four prices for one car.</h2>
         <p class="lead">Every trade-in conversation starts with the dealer knowing more than you do. This flips it.</p>
-        <p class="muted">Feed in the year, make, model, distance and condition. You get three figures: what a dealer would hand you on trade, what competitive bidding should land, and the private-sale ceiling. Plus every factor we used to get there — depreciation curve, distance against the Canadian average, body-type demand, and the season you're selling in.</p>
+        <p class="muted">We start from what Ontario dealers list cars like yours for, using listings for 51 common models, then adjust for kilometres and condition. The other three prices sit below that, because a dealer has to recondition, carry and resell a car before it makes money on it. When several dealers bid, they close part of that gap. A single trade-in offer usually doesn't.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="value.html">Estimate my car</a>
-          <a class="btn btn-ghost" href="how-it-works.html">How the estimate works</a>
+          <a class="btn btn-primary" href="#start-form">Estimate my car</a>
+          <a class="btn btn-ghost" href="value.html">See the full breakdown</a>
         </div>
       </div>
       <div class="editorial-media reveal reveal-delay-1">
-        <div class="est-preview" id="est-preview" aria-hidden="true"></div>
+        <div class="est-preview">
+          <span class="epv-label">Share of the dealer's asking price</span>
+          <div class="epv-row"><span>A shopper pays a dealer</span><b>100%</b></div>
+          <div class="epv-row"><span>You sell it yourself</span><b>88 to 95%</b></div>
+          <div class="epv-row hi"><span>Dealers bid against each other</span><b>80 to 88%</b></div>
+          <div class="epv-row"><span>A typical trade-in offer</span><b class="down">About 75%</b></div>
+        </div>
       </div>
     </div>
   </section>
