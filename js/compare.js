@@ -162,7 +162,7 @@
     const s = H2H.hoursStats(f.h);
     if (s) facts.push(["Showroom", `${s.total} hours a week · ${s.evenings ? s.evenings + " weeknight" + (s.evenings > 1 ? "s" : "") + " to 8 pm or later" : "no late weeknights"} · ${s.sun ? "open Sundays" : "closed Sundays"}`]);
     const offers = Object.keys(OFFER_LABEL).filter((k) => f.o && f.o[k]);
-    const week = f.h ? `<div class="table-scroll"><table class="cmp-table h2h-week"><thead><tr>${H2H.DAY.map((x) => `<th scope="col">${x}</th>`).join("")}</tr></thead>
+    const week = f.h ? `<div class="table-scroll" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table class="cmp-table h2h-week"><thead><tr>${H2H.DAY.map((x) => `<th scope="col">${x}</th>`).join("")}</tr></thead>
       <tbody><tr>${f.h.map((h) => `<td>${h ? H2H.span(h) : '<span class="cmp-no">Closed</span>'}</td>`).join("")}</tr></tbody></table></div>` : "";
     box.innerHTML = `<span class="eyebrow">From its website · read ${esc(f.c)}</span>
       <dl class="dealer-facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>

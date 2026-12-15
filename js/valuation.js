@@ -143,7 +143,7 @@ const VAL_DEMAND = {
 };
 
 const VAL_CONDITION = {
-  excellent: 1.08, good: 1.00, fair: 0.88, "needs-work": 0.70,
+  excellent: 1.05, good: 1.00, fair: 0.90, "needs-work": 0.75,
 };
 
 /* Brand retention — the single biggest thing buyers under-price.
@@ -159,10 +159,15 @@ const VAL_RETENTION = {
   bmw: 0.90, "mercedes-benz": 0.89, mercedes: 0.89, audi: 0.90,
   infiniti: 0.92, volvo: 0.91, cadillac: 0.90, lincoln: 0.90,
   jaguar: 0.82, "land rover": 0.84, maserati: 0.78, alfa: 0.80,
-  tesla: 0.94, polestar: 0.86, genesis: 0.92,
+  tesla: 0.86, polestar: 0.86, genesis: 0.92,
 };
+/* Since the Dec 2026 market check, brand retention compounds with age
+   (factor ^ (age / 5), capped at 12 years): a 10-year-old Toyota holds
+   far more than a 2-year-old one does against its peers. Chevrolet and
+   Tesla were lowered after that check (Equinox and Model 3 ran high). */
+VAL_RETENTION.chevrolet = 0.95;
 
-const KM_PER_YEAR = 18000; // Canadian average annual distance
+const KM_PER_YEAR = 16000; // Ontario average annual distance (calibrated Dec 2026)
 
 /* New-vehicle sticker understates what people actually pay.
    Depreciation runs off the transaction price — freight, PDI,
@@ -218,8 +223,11 @@ function estimateValue(input) {
      that flattens with age. Calibrated against observed Canadian
      retention, which has run high since 2021. */
   let retained;
+  /* Calibrated on 2026-12-15 against Ontario dealer asking prices
+     (AutoTrader.ca, CarGurus.ca, Clutch) for 10 cars, then checked on
+     6 more it was not tuned on. Notes: CLAUDE.md, "Value estimate". */
   if (age <= 0) retained = 1.0;
-  else retained = 0.85 * Math.pow(0.925, age - 1);
+  else retained = 0.94 * Math.pow(0.88, age - 1);
   const isClassic = age >= 25;
   const floor = isClassic ? 0.14 : 0.08;
   retained = Math.max(floor, retained);
@@ -236,7 +244,7 @@ function estimateValue(input) {
     const delta = (km - expected) / expected;
     // Buyers punish high distance harder than they reward low, and a
     // 0.15 coefficient under-priced genuinely worn-out examples.
-    kmAdj = clamp(1 - delta * 0.22, 0.62, 1.15);
+    kmAdj = clamp(1 - delta * 0.36, 0.6, 1.12);
     const pctOff = Math.round(Math.abs(delta) * 100);
     kmNote = delta < -0.08
       ? `${valKm(km)} — about ${pctOff}% below average for the age`
@@ -264,7 +272,7 @@ function estimateValue(input) {
   });
 
   /* 6. Brand retention */
-  const retAdj = VAL_RETENTION[make] || 1.0;
+  const retAdj = Math.pow(VAL_RETENTION[make] || 1.0, Math.min(age, 12) / 5);
   if (Math.abs(retAdj - 1) > 0.005) {
     factors.push({
       label: `${titleish(make)} resale`,
@@ -286,28 +294,34 @@ function estimateValue(input) {
   }
   factors.push({ label: "Season", detail: seasonNote, weight: pct(seasonAdj - 1) });
 
-  /* Assemble */
-  const priv = base * retained * kmAdj * condAdj * demandAdj * retAdj * seasonAdj;
+  /* Assemble: what a dealer would ask for a car like this one */
+  const retail = base * retained * kmAdj * condAdj * demandAdj * retAdj * seasonAdj;
 
-  /* The three numbers that drive the decision.
-     Dealers bid below private because they carry recon, floorplan
-     and warranty risk — but competitive bidding closes most of it. */
-  const tradeIn = round50(priv * 0.78);
-  const bidLow = round50(priv * 0.86);
-  const bidHigh = round50(priv * 0.96);
-  const privateHigh = round50(priv * 1.04);
+  /* The numbers that drive the decision, all below the dealer's
+     asking price: a dealer has to recondition, carry and warranty
+     the car before reselling it. Competitive bidding closes some of
+     that gap; a private sale closes most of it. */
+  const tradeIn = round50(retail * 0.75);
+  const bidLow = round50(retail * 0.80);
+  const bidHigh = round50(retail * 0.88);
+  const privateHigh = round50(retail * 0.95);
+  const retailLow = round50(retail * 0.9);
+  const retailHigh = round50(retail * 1.1);
   const mid = round50((bidLow + bidHigh) / 2);
 
-  /* Confidence — say so when we're extrapolating */
-  let confidence = matched === "model" ? 88 : matched === "make" ? 72 : 60;
+  /* Confidence: tested against market prices on 2026-12-15, the
+     estimate landed within about 20% on cars it was not tuned on, so
+     keep these numbers modest. */
+  let confidence = matched === "model" ? 70 : matched === "make" ? 55 : 45;
   if (km == null) confidence -= 10;
   if (age > 20) confidence -= 12;
   if (isClassic) confidence -= 8; // enthusiast values diverge from curves
   if (km != null && age > 0 && km / Math.max(1, age) > 40000) confidence -= 6;
-  confidence = clamp(Math.round(confidence), 35, 93);
+  confidence = clamp(Math.round(confidence), 30, 75);
 
   return {
     tradeIn, bidLow, bidHigh, mid, privateHigh,
+    retail: round50(retail), retailLow, retailHigh,
     upside: Math.max(0, mid - tradeIn),
     body, age, confidence, matched, isClassic,
     factors,

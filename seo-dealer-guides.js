@@ -286,7 +286,7 @@ module.exports = function buildDealerGuides({ ROOT, ORIGIN, shell, track, esc, b
         return `<tr><th>${dealerCell(d)}</th><td>${esc(d.town)}</td><td>${takeCell(d)}</td><td>${also.length ? esc(also.join(", ")) : `<span class="muted">—</span>`}</td><td class="num">${tel(d.phone)}</td></tr>`;
       }).join("");
       return `<h3 class="ud-marque" id="m-${esc(b.toLowerCase().replace(/[^a-z0-9]+/g, "-"))}">${esc(b)} <span>${ds.length}</span></h3>
-      <div class="table-scroll"><table class="valtable ud-table">
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table class="valtable ud-table">
         <thead><tr><th>Dealer</th><th>Community</th><th>Buyer's take</th><th>Also sells</th><th class="num">Phone</th></tr></thead>
         <tbody>${rows}</tbody></table></div>`;
     }).join("");
@@ -358,7 +358,7 @@ module.exports = function buildDealerGuides({ ROOT, ORIGIN, shell, track, esc, b
       })),
     });
 
-    const body = `<main class="container section">
+    const body = `<main class="container section" id="main">
   <nav class="crumbs"><a href="/index.html">Home</a> / <a href="/used-car-dealers/">Used car dealers</a> / ${esc(name)}</nav>
 
   <div class="page-head">
@@ -403,7 +403,7 @@ module.exports = function buildDealerGuides({ ROOT, ORIGIN, shell, track, esc, b
       <h2>Independent used-car dealers in ${esc(name)}</h2>
       <p class="muted">Lots that are not tied to a manufacturer and buy across every make. ${indep.length ? `Sorted by community.` : ""}</p>
       ${indep.length
-        ? `<div class="table-scroll"><table class="valtable ud-table">
+        ? `<div class="table-scroll" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table class="valtable ud-table">
         <thead><tr><th>Dealer</th><th>Community</th><th>Buyer's take</th><th>Known for</th><th class="num">Phone</th></tr></thead>
         <tbody>${indepRows}</tbody></table></div>`
         : `<p class="muted">None in our network yet — the franchised stores below all sell used cars.</p>`}
@@ -490,7 +490,7 @@ module.exports = function buildDealerGuides({ ROOT, ORIGIN, shell, track, esc, b
     desc: `Used car dealers in all ${summaries.length} of Canada's census metropolitan areas — ${num(total)} dealerships, independent and franchised, with phone numbers.`,
     canonical: `${ORIGIN}/used-car-dealers/`,
     dataPage: "static",
-    body: `<main class="container section">
+    body: `<main class="container section" id="main">
   <nav class="crumbs"><a href="/index.html">Home</a> / Used car dealers</nav>
   <div class="page-head">
     <span class="eyebrow">${summaries.length} metros · ${num(total)} dealerships</span>

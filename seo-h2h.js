@@ -131,7 +131,7 @@ module.exports = function buildH2H({ ROOT, ORIGIN, shell, track, esc, breadcrumb
     const sameMake = pages.filter((x) => x.make === make && x !== pg && x.metro !== metro);
     const link = (x) => `<a href="/compare/${x.slug}/">${esc(x.a.name)} vs ${esc(x.b.name)}</a>`;
 
-    const body = `<main class="container section">
+    const body = `<main class="container section" id="main">
   <nav class="crumbs"><a href="/index.html">Home</a> / <a href="/compare/">Compare dealers</a> / ${esc(city)} ${esc(make)}</nav>
   <div class="page-head">
     <span class="eyebrow">Head to head · ${esc(city)} · ${esc(make)}</span>
@@ -180,7 +180,7 @@ module.exports = function buildH2H({ ROOT, ORIGIN, shell, track, esc, breadcrumb
     desc: `${pages.length} head-to-head comparisons of rival dealerships across ${order.length} Canadian cities: who's the better buyer for your car, and the better place to buy your next one.`,
     canonical: `${ORIGIN}/compare/`,
     dataPage: "static",
-    body: `<main class="container section">
+    body: `<main class="container section" id="main">
   <nav class="crumbs"><a href="/index.html">Home</a> / Compare dealers</nav>
   <div class="page-head">
     <span class="eyebrow">Head to head · ${pages.length} comparisons</span>

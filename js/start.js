@@ -76,6 +76,17 @@ const StartFlow = (() => {
     });
   }
 
+  /* A compact estimate shown as soon as the car is known, on every path. */
+  const EST_CAVEAT = "An estimate from Ontario dealer prices, not an offer. Real offers depend on trim, history and how the car looks in person.";
+  function estimateCard(e) {
+    if (!e) return "";
+    return `<div class="flow-answer flow-est">
+          <span class="flow-answer-k">Estimated value of your ${esc(carLabel())}</span>
+          <strong class="flow-answer-n">${money(e.bidLow)} – ${money(e.bidHigh)}</strong>
+          <p class="muted small">What dealers bidding against each other should pay${S.car.mileage ? "" : " (add kilometres to sharpen it)"}. Dealers list similar cars for about ${money(e.retailLow)} – ${money(e.retailHigh)}. ${EST_CAVEAT}</p>
+        </div>`;
+  }
+
   /* ---------- Navigation ---------- */
 
   function firstStep() {
@@ -166,7 +177,7 @@ const StartFlow = (() => {
       const e = estimate();
       if (!e) return frame(`<h1>We need the car first.</h1><div class="flow-actions"><button type="button" class="btn btn-primary" data-go="car">Add the car</button></div>`);
       return frame(`
-        <p class="eyebrow">Smart Estimate · ${e.confidence}% confidence</p>
+        <p class="eyebrow">Estimate · not an offer</p>
         <h1>${esc(carLabel())}</h1>
         <div class="flow-answer">
           <span class="flow-answer-k">When dealers bid against each other</span>
@@ -176,7 +187,9 @@ const StartFlow = (() => {
           <div><dt>One dealer, one offer (trade-in)</dt><dd>${money(e.tradeIn)}</dd></div>
           <div><dt>What bidding adds</dt><dd class="up">+${money(e.upside)}</dd></div>
           <div><dt>Private-sale ceiling</dt><dd>${money(e.privateHigh)}</dd></div>
+          <div><dt>Dealers list similar cars at</dt><dd>${money(e.retailLow)} – ${money(e.retailHigh)}</dd></div>
         </dl>
+        <p class="muted small">${EST_CAVEAT}</p>
         <form class="flow-form flow-refine" id="flow-refine">
           <span class="flow-refine-k">Sharpen it</span>
           <div class="flow-row flow-row-2">
@@ -274,6 +287,7 @@ const StartFlow = (() => {
       const o = S.origin;
       return frame(`
         <h1>Where's the car?</h1>
+        ${estimateCard(estimate())}
         <p class="lead">${S.path === "private"
           ? "Buyers see your town and the first three characters of your postal code — never your address."
           : "We use this to find the dealers closest to it."}</p>
@@ -335,6 +349,7 @@ const StartFlow = (() => {
             <div class="flow-actions"><button type="submit" class="btn btn-primary">Get it ready to send →</button></div>
           </form>
           <aside class="flow-preview" aria-label="Message preview">
+            ${estimateCard(e)}
             <span class="flow-preview-k">Preview</span>
             <p class="flow-preview-subj" id="flow-subj"></p>
             <pre class="flow-preview-body" id="flow-body"></pre>

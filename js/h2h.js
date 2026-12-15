@@ -271,7 +271,7 @@ const H2H = (() => {
   function weekTable(A, B) {
     if (!(A.f && A.f.h) && !(B.f && B.f.h)) return "";
     const cell = (X, i) => (X.f && X.f.h ? (X.f.h[i] ? span(X.f.h[i]) : `<span class="cmp-no">Closed</span>`) : `<span class="cmp-unk">—</span>`);
-    return `<div class="table-scroll"><table class="cmp-table h2h-week">
+    return `<div class="table-scroll" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table class="cmp-table h2h-week">
       <thead><tr><th>Showroom</th>${DAY.map((d) => `<th scope="col">${d}</th>`).join("")}</tr></thead>
       <tbody>
         <tr><th scope="row">${esc(A.d.name)}</th>${DAY.map((_, i) => `<td>${cell(A, i)}</td>`).join("")}</tr>
@@ -289,7 +289,7 @@ const H2H = (() => {
       </tr>`).join("");
     return `<section class="h2h-section" id="h2h-${s.key}">
       <div class="h2h-sec-head"><span class="index">${String(n).padStart(2, "0")}</span><div><h2>${esc(s.title)}</h2><p class="muted">${esc(s.intro)}</p></div>${tally}</div>
-      <div class="table-scroll"><table class="cmp-table h2h-table">
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table class="cmp-table h2h-table">
         <thead><tr><th></th><th scope="col">${esc(A.d.name)}</th><th scope="col">${esc(B.d.name)}</th></tr></thead>
         <tbody>${rows}</tbody></table></div>
     </section>`;
