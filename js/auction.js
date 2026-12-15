@@ -322,6 +322,9 @@ function pageAuction() {
   const id = qs().get("id");
   const a = id && Store.getAuction(id);
   if (!a) {
+    /* Listings sent to us live on the server, not in this browser:
+       a dealer opening a seller's link lands on the car's own page. */
+    if (id) { location.replace("car.html?id=" + encodeURIComponent(id)); return; }
     wrap.innerHTML = `<p class="muted">Auction not found. <a href="auctions.html" class="link">See live auctions →</a></p>`;
     return;
   }
@@ -696,58 +699,91 @@ function pageSell() {
   }
   if (form.postal && form.postal.value) resolvePostal();
 
+  const sellErr = document.getElementById("sell-error");
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     const f = Object.fromEntries(new FormData(form));
+    if (f.website) return;                       // a bot filled the hidden field
+    const L = window.LYCLead, T = L.T;
+    const photoFiles = form.photos ? form.photos.files : [];
+    const ok = L.check(form, [
+      ["year", T.year], ["make", T.text("make")], ["model", T.text("model")], ["trim", T.text("trim")],
+      ["vin", T.vin], ["accidents", T.pick], ["lien", T.pick], ["timeline", T.pick],
+      ["mileage", T.km], ["condition", T.pick], ["postal", T.postal],
+      ["photos", (files) => (files && files.length) || f.vin.trim() ? "" : "Add at least one photo, or the VIN above."],
+      ["reserve", (v) => Number(v) > 0 ? "" : "Add the lowest bid you'd accept."],
+      ["startingBid", (v) => Number(v) > 0 ? "" : "Add where bidding starts."],
+      ["closesAt", (v) => v && new Date(v).getTime() > Date.now() ? "" : "Pick a closing time in the future."],
+      ["name", T.name], ["email", T.email], ["phone", T.phone],
+    ]);
+    if (!ok) { if (sellErr) sellErr.textContent = "A few details are missing. They're marked above."; return; }
     const reserve = Number(f.reserve) || 0;
     const startingBid = Number(f.startingBid) || 0;
-    if (startingBid > reserve && reserve > 0) {
-      alert("Your opening bid is above your reserve. Lower the opening bid, or raise the reserve.");
+    if (startingBid > reserve) {
+      L.check(form, [["startingBid", () => "Your opening bid is above your reserve. Lower it, or raise the reserve."]]);
       return;
     }
     const closesAt = new Date(f.closesAt);
-    if (!(closesAt.getTime() > Date.now())) {
-      alert("Pick a closing time in the future.");
+    if (sellErr) sellErr.textContent = "";
+    const btn = form.querySelector("button[type=submit]");
+    btn.disabled = true; btn.textContent = "Sending your car…";
+
+    const est = V().estimateValue(f);
+    /* Match the rooftops closest to this car and record who should
+       be invited to bid. Matching is local and instant; delivery is
+       a separate, deliberate step (see the invitation panel). */
+    let matched = [];
+    try {
+      const near = origin || DealerNet.fromCity(f.city);
+      matched = picked.length ? picked : (near ? await DealerNet.nearest(near, 10) : []);
+    } catch (err) {
+      // A dealer-data failure must never block the listing itself.
+      console.warn("dealer matching unavailable:", err.message);
+    }
+
+    const shrunk = await L.photos(photoFiles);
+    const from = origin || {};
+    const sent = await L.send({
+      kind: "auction",
+      car: { year: Number(f.year), make: f.make.trim(), model: f.model.trim(), trim: f.trim.trim(),
+             vin: f.vin.replace(/\s/g, "").toUpperCase(), mileage: Number(String(f.mileage).replace(/[^\d]/g, "")),
+             condition: f.condition, accidents: f.accidents, lien: f.lien },
+      location: { place: from.place || "", province: from.province || "", postal: f.postal.trim().toUpperCase(), market: f.city || "" },
+      terms: { reserve, startingBid, closesAt: closesAt.toISOString() },
+      timeline: f.timeline, notes: (f.description || "").trim(),
+      estimate: { bidLow: est.bidLow, bidHigh: est.bidHigh, tradeIn: est.tradeIn },
+      dealers: (matched || []).slice(0, 10).map((d) => d.name).filter(Boolean),
+      seller: { name: f.name.trim(), email: f.email.trim(), phone: f.phone.trim() },
+      photos: shrunk.photos,
+      website: f.website || "",
+    });
+    if (!sent.ok) {
+      btn.disabled = false; btn.textContent = "Open the auction";
+      if (sent.error) { if (sellErr) sellErr.textContent = sent.error; }
+      else if (sellErr) sellErr.textContent = "That didn't go through. Check your connection and try again, or email contact@listyourcar.ca.";
       return;
     }
 
-    const est = V().estimateValue(f);
+    // Kept in this browser too, so the seller's dashboard still works.
     const auction = Store.addAuction({
       make: f.make, model: f.model, trim: f.trim || "", year: Number(f.year),
       mileage: Number(f.mileage) || 0, condition: f.condition, city: f.city,
       postal: (f.postal || "").toUpperCase(),
       reserve, startingBid, closesAt: closesAt.toISOString(),
       description: f.description || `${f.year} ${f.make} ${f.model}. ${titleCase(String(f.condition).replace("-", " "))} condition, ${kms(f.mileage || 0)}.`,
-      photo: null,
+      photo: null, serverId: sent.id || null,
       estimate: { low: est.bidLow, high: est.bidHigh, tradeIn: est.tradeIn },
       name: f.name, email: f.email, phone: f.phone,
       seller: f.name || "Private seller",
     });
 
-    /* Match the rooftops closest to this car and record who should
-       be invited to bid. Matching is local and instant; delivery is
-       a separate, deliberate step (see the invitation panel). */
-    let matched = [];
     let invite = null;
     try {
-      const from = origin || DealerNet.fromCity(f.city);
-      matched = picked.length ? picked : (from ? await DealerNet.nearest(from, 10) : []);
-      invite = Store.addInvite({
-        auctionId: auction.id,
-        vehicle: `${f.year} ${f.make} ${f.model}`,
-        city: f.city,
-        dealers: matched,
+      if (matched.length) invite = Store.addInvite({
+        auctionId: auction.id, vehicle: `${f.year} ${f.make} ${f.model}`, city: f.city, dealers: matched,
       });
-    } catch (err) {
-      // A dealer-data failure must never block the listing itself.
-      console.warn("dealer matching unavailable:", err.message);
-    }
-
-    window.submitForm({
-      _subject: `New auction: ${f.year} ${f.make} ${f.model}`, kind: "auction",
-      vehicle: `${f.year} ${f.make} ${f.model}`, reserve, startingBid,
-      closesAt: closesAt.toISOString(), name: f.name, email: f.email, phone: f.phone,
-    });
+    } catch (err) { console.warn("invite not saved:", err.message); }
+    const carLink = sent.link ? `car.html?id=${sent.id}` : `auction.html?id=${auction.id}`;
 
     // Supply side: a listing created is the conversion that matters.
     const runDays = Math.round((closesAt.getTime() - Date.now()) / 86400000);
@@ -770,9 +806,10 @@ function pageSell() {
           <div><dt>Your reserve</dt><dd>${money(reserve)}</dd></div>
           <div><dt>Opening bid</dt><dd>${money(startingBid)}</dd></div>
         </dl>
+        ${sent.link ? `<p class="muted">Your car's page for dealers: <a class="link" href="${carLink}">${location.origin}/${carLink}</a>. Dealers see the car and photos, never your contact details or reserve.</p>` : ""}
         <div id="matched-dealers"></div>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="auction.html?id=${auction.id}">View your auction</a>
+          <a class="btn btn-primary" href="${carLink}">View your car's page</a>
           <a class="btn btn-ghost" href="dashboard.html">Go to dashboard</a>
         </div>
       </div>`;

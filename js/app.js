@@ -191,6 +191,7 @@ document.addEventListener("DOMContentLoaded", () => {
     auctions:  () => window.pageAuctions && window.pageAuctions(),
     auction:   () => window.pageAuction && window.pageAuction(),
     sell:      () => window.pageSell && window.pageSell(),
+    car:       () => window.pageCar && window.pageCar(),
     dashboard: () => window.pageAuctionDashboard && window.pageAuctionDashboard(),
     dealers:   () => window.pageDealers && window.pageDealers(),
     buyers:    () => window.pageBuyerMap && window.pageBuyerMap(),

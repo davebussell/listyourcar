@@ -1354,12 +1354,14 @@ p{margin:0 0 1rem;max-width:66ch;}
 .flow-f{display:flex;flex-direction:column;gap:.45rem;margin:0;}
 .flow-f > span{font-family:var(--f-mono);font-size:.75rem;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3);}
 .flow-f > span em{font-style:normal;text-transform:none;letter-spacing:0;color:var(--ink-3);opacity:.85;margin-left:.3rem;}
-.flow-f input,.flow-f textarea{
+.flow-f input,.flow-f textarea,.flow-f select{
   width:100%;padding:.8rem .9rem;border:1px solid var(--line-2);background:var(--paper);
   font:inherit;font-size:1rem;color:var(--ink);border-radius:0;
 }
 .flow-f textarea{resize:vertical;min-height:5.5rem;}
-.flow-f input:focus,.flow-f textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 1px var(--ink);}
+.flow-f input[type=file]{padding:.6rem;font-size:.9375rem;}
+.flow-f > small{color:var(--ink-3);}
+.flow-f input:focus,.flow-f textarea:focus,.flow-f select:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 1px var(--ink);}
 .flow-error{color:var(--signal-ink);font-size:.9375rem;margin:0;min-height:1.2em;}
 .flow-error:empty{min-height:0;}
 .flow-note{color:var(--ink-2);font-size:.9375rem;margin:0;min-height:1.3em;}
@@ -1614,3 +1616,16 @@ p{margin:0 0 1rem;max-width:66ch;}
 .hero-map span{max-width:34ch;line-height:1.45;}
 .hm-go{margin-top:.5rem;font-weight:600;}
 @media (max-width: 900px){ .hero-grid .hero-media{min-height:0;margin-inline:0;padding-bottom:2.5rem;} .hero-map{min-height:0;} }
+
+/* ── Lead capture (sell form, dealer request, car page) ─────── */
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;}
+.req{color:var(--signal-ink);}
+.field-error{display:block;color:var(--signal-ink);font-family:var(--f-sans);font-size:.8125rem;letter-spacing:0;text-transform:none;margin-top:.3rem;}
+.is-invalid input,.is-invalid select,.is-invalid textarea,.is-invalid .chipbar{border-color:var(--signal-ink);}
+.is-invalid .chipbar{outline:1px solid var(--signal-ink);outline-offset:3px;}
+.car-thumbs{display:flex;gap:.5rem;overflow-x:auto;margin:-1.75rem 0 2.5rem;padding-bottom:.25rem;}
+.car-thumb{flex:0 0 auto;width:5.5rem;aspect-ratio:4/3;padding:0;border:2px solid transparent;background:var(--paper-3);cursor:pointer;}
+.car-thumb.active{border-color:var(--ink);}
+.car-thumb img{width:100%;height:100%;object-fit:cover;display:block;}
+.car-vin{font-family:var(--f-mono);font-size:.875rem;word-break:break-all;}
+.car-notes{white-space:pre-line;max-width:60ch;}

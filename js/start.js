@@ -43,11 +43,13 @@ const StartFlow = (() => {
 
   const blank = () => ({
     path: null,
-    car: { year: "", make: "", model: "", mileage: "", condition: "good" },
+    car: { year: "", make: "", model: "", trim: "", vin: "", mileage: "", condition: "good", accidents: "", lien: "" },
     origin: null,
     selected: [],
     seller: { name: "", email: "", phone: "" },
-    floor: "", notes: "",
+    floor: "", notes: "", timeline: "", condPicked: false,
+    // Sent to us: the car's page id and link, for the dealer message.
+    listing: null,
     requestId: null,
     // The private listing: what buyers see, and how they reach the seller.
     ad: { price: "", desc: "", photos: "", showPhone: false, textOk: false },
@@ -274,7 +276,7 @@ const StartFlow = (() => {
         <h1>Where's the car?</h1>
         <p class="lead">${S.path === "private"
           ? "Buyers see your town and the first three characters of your postal code — never your address."
-          : "We use this to find the dealers closest to it. It stays in your browser."}</p>
+          : "We use this to find the dealers closest to it."}</p>
         <form class="flow-form" id="flow-where" novalidate>
           <div class="flow-row flow-row-where">
             <label class="flow-f"><span>Postal code</span><input name="postal" autocomplete="postal-code" maxlength="7" placeholder="K1A 0A6" value="${esc(o && o.postal ? o.postal : "")}" /></label>
@@ -297,23 +299,38 @@ const StartFlow = (() => {
 
     details() {
       const e = estimate();
+      const sel = (name, cur, items) => `<select name="${name}" required><option value=""${cur ? "" : " selected"}>Choose one</option>${items.map(([k, l]) =>
+        `<option value="${k}"${cur === k ? " selected" : ""}>${l}</option>`).join("")}</select>`;
       return frame(`
         <h1>What should they know?</h1>
-        <p class="lead">This is the message your ${S.selected.length} dealers will get. Change anything; the preview updates as you type.</p>
+        <p class="lead">This is the message your ${S.selected.length} dealers will get. Dealers can only make a real offer with these details, so everything not marked optional is needed. We get a copy too, so we can help if a dealer goes quiet.</p>
         <div class="flow-split">
           <form class="flow-form" id="flow-details" novalidate>
             <div class="flow-row flow-row-2">
-              <label class="flow-f"><span>Kilometres</span><input name="mileage" type="number" inputmode="numeric" min="0" step="1000" placeholder="85000" value="${esc(S.car.mileage)}" /></label>
+              <label class="flow-f"><span>Trim</span><input name="trim" autocomplete="off" placeholder="XLE AWD, or base" value="${esc(S.car.trim)}" required /></label>
+              <label class="flow-f"><span>Kilometres</span><input name="mileage" type="number" inputmode="numeric" min="1" step="1000" placeholder="85000" value="${esc(S.car.mileage)}" required /></label>
+            </div>
+            <div class="flow-f" data-field="condition"><span>Condition</span><div class="chipbar">${CONDITIONS.map(([k, l]) =>
+              `<button type="button" class="fchip${S.condPicked && S.car.condition === k ? " active" : ""}" data-cond="${k}">${l}</button>`).join("")}</div>
+              <input type="hidden" name="condition" value="${S.condPicked ? esc(S.car.condition) : ""}" /></div>
+            <div class="flow-row flow-row-2">
+              <label class="flow-f"><span>Accident history</span>${sel("accidents", S.car.accidents, [["none", "No accidents"], ["minor", "Minor accident or claim"], ["major", "Major accident or claim"], ["unsure", "Not sure"]])}</label>
+              <label class="flow-f"><span>Money owing on it?</span>${sel("lien", S.car.lien, [["no", "No, it's paid off"], ["yes", "Yes, a loan or lease"], ["unsure", "Not sure"]])}</label>
+            </div>
+            <div class="flow-row flow-row-2">
+              <label class="flow-f"><span>When do you want to sell?</span>${sel("timeline", S.timeline, [["now", "As soon as possible"], ["2w", "Within 2 weeks"], ["month", "Within a month"], ["browsing", "Just seeing what it gets"]])}</label>
               <label class="flow-f"><span>Lowest you'd take <em>optional</em></span><input name="floor" type="number" inputmode="numeric" min="0" step="100" placeholder="${e ? e.suggestedReserve : ""}" value="${esc(S.floor)}" /></label>
             </div>
-            <div class="flow-f"><span>Condition</span><div class="chipbar">${CONDITIONS.map(([k, l]) =>
-              `<button type="button" class="fchip${S.car.condition === k ? " active" : ""}" data-cond="${k}">${l}</button>`).join("")}</div></div>
-            <label class="flow-f"><span>Anything else <em>optional</em></span><textarea name="notes" rows="3" placeholder="One owner, winter tires included, no accidents.">${esc(S.notes)}</textarea></label>
+            <label class="flow-f"><span>Photos <em>up to 8, or add the VIN below</em></span><input name="photos" type="file" accept="image/*" multiple />
+              <small class="muted small">Outside front, back, both sides, the interior and the odometer. Dealers offer more with photos.</small></label>
+            <label class="flow-f"><span>VIN <em>needed if you have no photos</em></span><input name="vin" maxlength="17" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="17 characters, on your ownership papers" value="${esc(S.car.vin)}" /></label>
+            <label class="flow-f"><span>Anything else <em>optional</em></span><textarea name="notes" rows="3" placeholder="One owner, winter tires included, recent brakes.">${esc(S.notes)}</textarea></label>
             <div class="flow-row flow-row-2">
               <label class="flow-f"><span>Your name</span><input name="name" autocomplete="name" value="${esc(S.seller.name)}" required /></label>
               <label class="flow-f"><span>Your email</span><input name="email" type="email" autocomplete="email" value="${esc(S.seller.email)}" required /></label>
             </div>
-            <label class="flow-f"><span>Phone <em>optional</em></span><input name="phone" type="tel" autocomplete="tel" value="${esc(S.seller.phone)}" /></label>
+            <label class="flow-f"><span>Phone</span><input name="phone" type="tel" autocomplete="tel" value="${esc(S.seller.phone)}" required /></label>
+            <label class="hp" aria-hidden="true">Website<input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
             <p class="flow-error" id="flow-err" role="alert"></p>
             <div class="flow-actions"><button type="submit" class="btn btn-primary">Get it ready to send →</button></div>
           </form>
@@ -349,7 +366,7 @@ const StartFlow = (() => {
 
       return frame(`
         <h1>Send your ${esc(carLabel())} to ${S.selected.length} dealers</h1>
-        <p class="lead">Replies come straight to <strong>${esc(S.seller.email)}</strong>. Attach three to five photos when you send — dealers price faster with them.</p>
+        <p class="lead">Replies come straight to <strong>${esc(S.seller.email)}</strong>. ${S.listing && S.listing.link ? "The message links to your car's page, with your photos, so dealers can price it." : "Attach three to five photos when you send. Dealers price faster with them."}</p>
 
         <div class="flow-send-top">
           ${withEmail.length
@@ -388,21 +405,28 @@ const StartFlow = (() => {
     const place = [shortPlace(o.place), o.province].filter(Boolean).join(", ");
     const subject = `${carLabel()}${S.car.mileage ? " · " + kmFmt(S.car.mileage) : ""} for sale${place ? " in " + place : ""} — your offer?`;
     const cond = (CONDITIONS.find(([k]) => k === S.car.condition) || [, "Good"])[1];
+    const ACC = { none: "No accidents", minor: "Minor accident or claim", major: "Major accident or claim", unsure: "Not sure" };
+    const LIEN = { no: "Paid off", yes: "Loan or lease still owing", unsure: "Not sure" };
+    const link = S.listing && S.listing.link;
     const lines = [
       `Hello${dealerName ? " " + dealerName + " team" : ""},`,
       "",
       `I'm selling my ${carLabel()} and would like your best offer.`,
       "",
-      `Vehicle: ${carLabel()}`,
+      `Vehicle: ${carLabel()}${S.car.trim ? " " + S.car.trim : ""}`,
+      S.car.vin ? `VIN: ${S.car.vin}` : null,
       S.car.mileage ? `Kilometres: ${kmFmt(S.car.mileage)}` : null,
       `Condition: ${cond}`,
+      S.car.accidents ? `Accident history: ${ACC[S.car.accidents]}` : null,
+      S.car.lien ? `Loan or lease: ${LIEN[S.car.lien]}` : null,
       place || o.postal ? `Located: ${[place, o.postal].filter(Boolean).join(" · ")}` : null,
       S.floor ? `Lowest I'll accept: ${money(S.floor)}` : null,
       S.notes ? "" : null,
       S.notes ? S.notes.trim() : null,
       "",
       e ? `For reference, an independent estimate puts competitive offers at ${money(e.bidLow)}–${money(e.bidHigh)}.` : null,
-      `I'm asking a few dealers nearby, and I'd like offers by ${replyBy()}. Photos attached; happy to arrange a look.`,
+      link ? `Photos and details: ${link}` : null,
+      `I'm asking a few dealers nearby, and I'd like offers by ${replyBy()}. ${link ? "Happy to arrange a look." : "Photos attached; happy to arrange a look."}`,
       "",
       "Thanks,",
       S.seller.name || "",
@@ -513,6 +537,7 @@ const StartFlow = (() => {
   function wireCond(root, after) {
     root.querySelectorAll("[data-cond]").forEach((b) => b.addEventListener("click", () => {
       S.car.condition = b.dataset.cond;
+      S.condPicked = true;
       root.querySelectorAll("[data-cond]").forEach((x) => {
         x.classList.toggle("active", x === b);
         if (x.hasAttribute("aria-checked")) x.setAttribute("aria-checked", String(x === b));
@@ -653,20 +678,55 @@ const StartFlow = (() => {
       };
       const pull = () => {
         const f = readForm(form);
+        S.car.trim = (f.trim || "").trim();
+        S.car.vin = (f.vin || "").replace(/\s/g, "").toUpperCase();
         S.car.mileage = f.mileage || "";
+        S.car.accidents = f.accidents || "";
+        S.car.lien = f.lien || "";
+        S.timeline = f.timeline || "";
         S.floor = f.floor || "";
         S.notes = f.notes || "";
         S.seller = { name: f.name.trim(), email: f.email.trim(), phone: f.phone.trim() };
         save(); preview();
       };
       form.addEventListener("input", pull);
-      wireCond(form, preview);
+      form.addEventListener("change", pull);
+      wireCond(form, () => { form.condition.value = S.car.condition; preview(); });
       preview();
-      form.addEventListener("submit", (ev) => {
+      form.addEventListener("submit", async (ev) => {
         ev.preventDefault();
         pull();
-        if (!S.seller.name) return fail("Add your name so dealers know who they're replying to.");
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(S.seller.email)) return fail("Add an email address dealers can reply to.");
+        if (form.website.value) return;                  // a bot filled the hidden field
+        const L = window.LYCLead, T = L.T;
+        const ok = L.check(form, [
+          ["trim", T.text("trim, or \"base\" if there's no badge")], ["mileage", T.km],
+          ["condition", (v) => v ? "" : "Choose the condition."],
+          ["accidents", T.pick], ["lien", T.pick], ["timeline", T.pick],
+          ["vin", T.vin],
+          ["photos", (files) => (files && files.length) || S.car.vin ? "" : "Add at least one photo, or the VIN below."],
+          ["name", T.name], ["email", T.email], ["phone", T.phone],
+        ]);
+        if (!ok) return fail("A few details are missing. They're marked above.");
+        fail("");
+        const btn = form.querySelector("button[type=submit]");
+        btn.disabled = true; btn.textContent = "Getting it ready…";
+        const o = S.origin || {};
+        const shrunk = await L.photos(form.photos.files);
+        const e = estimate();
+        const sent = await L.send({
+          kind: "dealers",
+          car: { year: Number(S.car.year), make: S.car.make, model: S.car.model, trim: S.car.trim, vin: S.car.vin,
+                 mileage: Number(S.car.mileage), condition: S.car.condition, accidents: S.car.accidents, lien: S.car.lien },
+          location: { place: shortPlace(o.place), province: o.province || "", postal: o.postal || "", market: o.market ? o.market.slug : "" },
+          terms: { floor: Number(S.floor) || 0 },
+          timeline: S.timeline, notes: S.notes,
+          estimate: e ? { bidLow: e.bidLow, bidHigh: e.bidHigh, tradeIn: e.tradeIn } : {},
+          dealers: S.selected.map((d) => [d.name, d.city].filter(Boolean).join(", ")),
+          seller: S.seller, photos: shrunk.photos,
+        });
+        btn.disabled = false; btn.textContent = "Get it ready to send →";
+        if (!sent.ok) return fail(sent.error ? sent.error + "." : "That didn't go through. Check your connection and try again.");
+        S.listing = sent.link ? { id: sent.id, link: sent.link } : null;
         saveRequest();
         track("dealer_request_ready", { dealers: S.selected.length, with_email: S.selected.filter((d) => d.email).length });
         go(nextStep());

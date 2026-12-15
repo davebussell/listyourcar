@@ -18,7 +18,7 @@
   <meta name="twitter:title" content="Sell your car at auction" />
   <meta name="twitter:description" content="Set your own reserve and closing time. Nothing sells below your number." />
   <meta name="twitter:image" content="https://listyourcar.ca/assets/cars/model3.jpg" />
-  <link rel="stylesheet" href="css/styles.css?v=37" />
+  <link rel="stylesheet" href="css/styles.css?v=38" />
 </head>
 <body data-page="sell">
   <a class="skip" href="#sell-wrap">Skip to the content</a>
@@ -65,7 +65,7 @@
     </div>
 
     <div class="sell-layout">
-      <form id="sell-form" class="sell-form">
+      <form id="sell-form" class="sell-form" novalidate>
         <fieldset>
           <legend><span class="index">01</span> The vehicle</legend>
           <div class="form-row">
@@ -74,15 +74,51 @@
           </div>
           <div class="form-row">
             <label>Model *<input type="text" name="model" required placeholder="RAV4" autocomplete="off" /></label>
-            <label>Trim<input type="text" name="trim" placeholder="XLE AWD" autocomplete="off" /></label>
+            <label>Trim *<input type="text" name="trim" required placeholder="XLE AWD" autocomplete="off" />
+              <span class="field-note muted small">The badge on the back, or "base" if there isn't one.</span>
+            </label>
           </div>
           <div class="form-row">
-            <label>Distance (km) *<input type="number" name="mileage" required min="0" placeholder="68000" inputmode="numeric" /></label>
-            <label>Condition
-              <select name="condition">
-                <option value="excellent">Excellent — no needs</option>
-                <option value="good" selected>Good — normal wear</option>
-                <option value="fair">Fair — cosmetic or minor mechanical</option>
+            <label>VIN <span class="muted small">or add a photo</span><input type="text" name="vin" maxlength="17" placeholder="17 characters" autocomplete="off" autocapitalize="characters" spellcheck="false" />
+              <span class="field-note muted small">On your ownership papers or the driver's door frame. We need the VIN or at least one photo.</span>
+            </label>
+            <label>Accident history *
+              <select name="accidents" required>
+                <option value="" selected disabled>Choose one</option>
+                <option value="none">No accidents</option>
+                <option value="minor">Minor accident or claim</option>
+                <option value="major">Major accident or claim</option>
+                <option value="unsure">Not sure</option>
+              </select>
+            </label>
+          </div>
+          <div class="form-row">
+            <label>Money owing on it? *
+              <select name="lien" required>
+                <option value="" selected disabled>Choose one</option>
+                <option value="no">No, it's paid off</option>
+                <option value="yes">Yes, a loan or lease</option>
+                <option value="unsure">Not sure</option>
+              </select>
+            </label>
+            <label>When do you want to sell? *
+              <select name="timeline" required>
+                <option value="" selected disabled>Choose one</option>
+                <option value="now">As soon as possible</option>
+                <option value="2w">Within 2 weeks</option>
+                <option value="month">Within a month</option>
+                <option value="browsing">Just seeing what it gets</option>
+              </select>
+            </label>
+          </div>
+          <div class="form-row">
+            <label>Distance (km) *<input type="number" name="mileage" required min="1" placeholder="68000" inputmode="numeric" /></label>
+            <label>Condition *
+              <select name="condition" required>
+                <option value="" selected disabled>Choose one</option>
+                <option value="excellent">Excellent, nothing needed</option>
+                <option value="good">Good, normal wear</option>
+                <option value="fair">Fair, cosmetic or minor mechanical</option>
                 <option value="needs-work">Needs work</option>
               </select>
             </label>
@@ -108,9 +144,11 @@
               <span class="field-note muted small">Used to file your lot in the auction book.</span>
             </label>
           </div>
-          </label>
           <label>Description<textarea name="description" rows="4" placeholder="Service history, recent work, any flaws worth disclosing. Honest listings attract stronger bids."></textarea></label>
-          <label>Photos<input type="file" name="photos" accept="image/*" multiple /></label>
+          <label>Photos <span class="muted small">up to 8, or add the VIN</span><input type="file" name="photos" accept="image/*" multiple />
+            <span class="field-note muted small" id="photo-note">Outside front, back, both sides, the interior and the odometer. Dealers bid higher with photos.</span>
+          </label>
+          <label class="hp" aria-hidden="true">Website<input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
         </fieldset>
 
         <fieldset>
@@ -137,7 +175,7 @@
             <label>Name *<input type="text" name="name" required autocomplete="name" /></label>
             <label>Email *<input type="email" name="email" required autocomplete="email" /></label>
           </div>
-          <label>Phone<input type="tel" name="phone" placeholder="(555) 123-4567" autocomplete="tel" /></label>
+          <label>Phone *<input type="tel" name="phone" required placeholder="(555) 123-4567" autocomplete="tel" /></label>
           <p class="muted small">Your details stay private until you accept a bid. The winning bidder gets them then — nobody else, ever.</p>
         </fieldset>
 
@@ -147,7 +185,8 @@
         </fieldset>
 
         <button type="submit" class="btn btn-primary btn-block">Open the auction</button>
-        <p class="form-note muted small">Prototype — auctions save to your browser so you can walk the full flow.</p>
+        <p class="flow-error" id="sell-error" role="alert"></p>
+        <p class="form-note muted small">Your car gets its own page that you can send to dealers. Fields marked * are needed before it can go out.</p>
       </form>
 
       <aside class="sell-rail">
@@ -178,11 +217,12 @@
   <script src="js/valuation.js?v=37"></script>
   <script src="js/store.js?v=37"></script>
   <script src="js/config.js?v=37"></script>
+  <script src="js/lead.js?v=38"></script>
   <script src="js/analytics.js?v=37"></script>
-  <script src="js/app.js?v=37"></script>
+  <script src="js/app.js?v=38"></script>
   <script src="js/dealers.js?v=37"></script>
   <script src="js/dealer-picker.js?v=37"></script>
-  <script src="js/auction.js?v=37"></script>
+  <script src="js/auction.js?v=38"></script>
   <script src="js/locator.js?v=37"></script>
 </body>
 </html>
