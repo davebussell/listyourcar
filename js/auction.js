@@ -954,22 +954,93 @@ function homeAuctions() {
     startCountdowns(strip);
   }
 
-  // Hero quick-estimate — three fields, straight to the answer.
-  /* The front door: one car, two paths. Whichever button is pressed
-     decides the path; the car travels with it so the flow can skip
-     the question it has already been answered. Nothing is required
-     here — an empty form still opens the flow at the car screen. */
+  /* Hero pricing engine (Dec 15 2026): the estimate updates as the car is
+     typed, shows what each kind of buyer may pay, and hands the car to the
+     dealer flow. The levels are fixed shares of the dealer asking price
+     (js/valuation.js): private 88-95%, dealers bidding 80-88%, trade-in
+     about 75%. Used-car dealers work on a 10-30% gross margin (finder.ca),
+     which is the gap these levels sit in. */
   const sf = $("#start-form");
-  sf?.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const path = (e.submitter && e.submitter.value) || "value";
-    const f = Object.fromEntries(new FormData(sf));
-    window.Analytics?.track(path === "value" ? "estimate_started" : "flow_started",
-      { from: "hero", path, make: String(f.make || "").toLowerCase() });
-    const u = new URLSearchParams({ path, from: "hero" });
-    ["year", "make", "model"].forEach((k) => { if (f[k] && String(f[k]).trim()) u.set(k, String(f[k]).trim()); });
-    location.href = "start.html?" + u.toString();
-  });
+  const est = $("#hero-est");
+  if (sf && est) {
+    const esc = (x) => String(x == null ? "" : x).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    const titleCase = (w) => w.replace(/\b[a-z]/g, (c) => c.toUpperCase());
+    const mkt = V().VAL_MARKET || {};
+    const makes = {};
+    Object.keys(mkt).forEach((k) => { const [mk, md] = k.split("|"); (makes[mk] = makes[mk] || []).push(md); });
+    const pretty = (w) => (/^(bmw|gmc|ram)$/.test(w) ? w.toUpperCase() : titleCase(w));
+    const prettyModel = (w) => w.split(" ").map((t) => (t !== "fe" && (t.length <= 3 || /-/.test(t) || (/\d/.test(t) && !/^mazda/.test(t))) ? t.toUpperCase() : titleCase(t))).join(" ");
+    const mkList = $("#hv-makes"), mdList = $("#hv-models");
+    if (mkList) mkList.innerHTML = Object.keys(makes).sort().map((m) => `<option value="${pretty(m)}"></option>`).join("");
+    const fillModels = () => {
+      const m = String(sf.make.value || "").trim().toLowerCase();
+      if (mdList) mdList.innerHTML = (makes[m] || []).sort().map((x) => `<option value="${prettyModel(x)}"></option>`).join("");
+    };
+
+    const EXAMPLE = { year: 2020, make: "Toyota", model: "RAV4", mileage: 68000, condition: "good" };
+    const read = () => {
+      const f = Object.fromEntries(new FormData(sf));
+      const year = parseInt(f.year, 10);
+      const km = parseInt(String(f.mileage || "").replace(/[^\d]/g, ""), 10);
+      const car = { year, make: String(f.make || "").trim(), model: String(f.model || "").trim(), condition: f.condition || "good" };
+      if (km > 0) car.mileage = km;
+      const ready = year >= 1950 && year <= new Date().getFullYear() + 1 && car.make && car.model;
+      return { car, ready };
+    };
+    const linkFor = (car, path) => {
+      const u = new URLSearchParams({ path, from: "hero" });
+      ["year", "make", "model", "mileage", "condition"].forEach((k) => { if (car[k] != null && String(car[k]).trim()) u.set(k, String(car[k]).trim()); });
+      return "start.html?" + u.toString();
+    };
+    let shown = "";
+    const render = () => {
+      const { car, ready } = read();
+      const c = ready ? car : EXAMPLE;
+      const e = V().estimateValue(c);
+      const label = `${ready ? "" : "Example: "}${esc(String(c.year))} ${esc(c.make)} ${esc(c.model)}${c.mileage ? " · " + kms(c.mileage) : ""}`;
+      const rough = ready && e.matched !== "market"
+        ? `<p class="hv-note">This model isn't in our dealer price table yet, so this one is rougher.</p>` : "";
+      const html = `
+        <span class="epv-label">${label}</span>
+        <div class="epv-row"><span>A shopper pays a dealer</span><b>${money(e.retailLow)} – ${money(e.retailHigh)}</b></div>
+        <div class="epv-row"><span>You sell it yourself</span><b>${money(e.bidHigh)} – ${money(e.privateHigh)}</b></div>
+        <div class="epv-row hi"><span>Dealers bid against each other</span><b>${money(e.bidLow)} – ${money(e.bidHigh)}</b></div>
+        <div class="epv-row"><span>A typical trade-in offer</span><b class="down">${money(e.tradeIn)}</b></div>
+        <div class="epv-gain">+${money(e.upside)} <span>Dealers bidding vs. a trade-in</span></div>
+        ${rough}
+        <a class="btn btn-primary hv-cta" href="${linkFor(c === EXAMPLE ? {} : c, "dealers")}">Send it to dealers near you</a>
+        <p class="hv-alt"><a href="${linkFor(c === EXAMPLE ? {} : c, "private")}">Sell it yourself instead</a><span aria-hidden="true">&middot;</span><a href="/value.html?${new URLSearchParams({ year: c.year, make: c.make, model: c.model, ...(c.mileage ? { mileage: c.mileage } : {}), condition: c.condition })}">See the full breakdown</a></p>
+        <p class="hv-fine">Estimates from Ontario dealer listings, not offers. Real bids depend on trim, history and how the car looks in person.</p>`;
+      if (html !== shown) { est.innerHTML = html; shown = html; }
+      return { car: c, ready, e };
+    };
+    let t, tracked = false;
+    sf.addEventListener("input", (ev) => {
+      if (ev.target && ev.target.name === "make") fillModels();
+      clearTimeout(t);
+      t = setTimeout(() => {
+        const r = render();
+        if (r.ready && !tracked) { tracked = true; window.Analytics?.track("estimate_started", { from: "hero", make: r.car.make.toLowerCase(), matched: r.e.matched }); }
+      }, 180);
+    });
+    sf.querySelectorAll("[data-cond]").forEach((b) => b.addEventListener("click", () => {
+      sf.querySelectorAll("[data-cond]").forEach((x) => { const on = x === b; x.classList.toggle("active", on); x.setAttribute("aria-checked", String(on)); });
+      sf.condition.value = b.dataset.cond;
+      render();
+    }));
+    // Enter in the form goes straight to the dealer flow with the car.
+    sf.addEventListener("submit", (ev) => {
+      ev.preventDefault();
+      const { car } = read();
+      window.Analytics?.track("flow_started", { from: "hero", path: "dealers", make: car.make.toLowerCase() });
+      location.href = linkFor(car, "dealers");
+    });
+    est.addEventListener("click", (ev) => {
+      const a = ev.target.closest && ev.target.closest(".hv-cta");
+      if (a) window.Analytics?.track("flow_started", { from: "hero_estimate", path: "dealers" });
+    });
+    render();
+  }
 
   // Live ticker of recent bidding activity — proof the room is full.
   const tick = $("#home-ticker");

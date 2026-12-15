@@ -908,6 +908,8 @@ const StartFlow = (() => {
       if (q.get("make") || q.get("model") || q.get("year")) {
         S = { ...blank(), origin: S.origin, seller: S.seller };
         ["year", "make", "model", "mileage"].forEach((k) => { if (q.get(k)) S.car[k] = q.get(k); });
+        const qc = q.get("condition");
+        if (qc && CONDITIONS.some(([k]) => k === qc)) { S.car.condition = qc; S.condPicked = true; }
       }
       S.path = path;
     }

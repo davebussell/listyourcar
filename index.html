@@ -7,7 +7,7 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <title>Sell your car to the highest bidder | listyourcar.ca</title>
-  <meta name="description" content="List your car, set your reserve and closing time, and let dealers and private buyers bid against each other. Free Smart Estimate tells you what your car should fetch before you list." />
+  <meta name="description" content="Get more from your trade-in. Enter your car for a free estimate of what a dealer would ask, what a private sale brings and what dealers should pay, then send it to dealers near you to bid." />
   <link rel="canonical" href="https://listyourcar.ca/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="listyourcar.ca" />
@@ -21,7 +21,7 @@
   <meta name="twitter:title" content="Sell your car to the highest bidder" />
   <meta name="twitter:description" content="List your car, set your reserve and closing time, and let dealers and private buyers bid against each other." />
   <meta name="twitter:image" content="https://listyourcar.ca/assets/cars/model3.jpg" />
-  <link rel="stylesheet" href="css/styles.css?v=38" />
+  <link rel="stylesheet" href="css/styles.css?v=40" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"listyourcar.ca","url":"https://listyourcar.ca/","description":"Canadian car auction platform. List your car, set a reserve and closing time, and let dealers and private buyers bid against each other.","areaServed":{"@type":"Country","name":"Canada"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"listyourcar.ca","url":"https://listyourcar.ca/"}</script>
 </head>
@@ -69,34 +69,40 @@
   <section class="hero">
     <div class="container hero-grid">
       <div class="hero-copy">
-        <span class="eyebrow">Sell to dealers near you</span>
-        <h1 class="has-mark"><span class="mark">Don't take the first offer.</span> Make them bid.</h1>
-        <p class="lead">Pick the dealers near you, send them your car, and let them compete for it. You'll know the number before anyone makes you an offer.</p>
+        <span class="eyebrow">Free value estimate</span>
+        <h1 class="has-mark"><span class="mark">Get more from your trade-in.</span></h1>
+        <p class="lead">Enter your car to see what a dealer would ask for it, what you could get selling it yourself, and what dealers should pay when they bid against each other.</p>
 
         <form class="quick-value start-form" id="start-form" action="start.html">
-          <span class="qv-label">Start with your car</span>
-          <div class="qv-row sf-row">
+          <input type="hidden" name="path" value="dealers" />
+          <span class="qv-label">Your car</span>
+          <div class="qv-row hv-row">
             <label class="qv-f"><span>Year</span><input type="number" name="year" placeholder="2020" min="1950" max="2027" inputmode="numeric" /></label>
-            <label class="qv-f"><span>Make</span><input type="text" name="make" placeholder="Toyota" autocomplete="off" /></label>
-            <label class="qv-f"><span>Model</span><input type="text" name="model" placeholder="RAV4" autocomplete="off" /></label>
+            <label class="qv-f"><span>Make</span><input type="text" name="make" placeholder="Toyota" autocomplete="off" list="hv-makes" /></label>
+            <label class="qv-f"><span>Model</span><input type="text" name="model" placeholder="RAV4" autocomplete="off" list="hv-models" /></label>
+            <label class="qv-f"><span>Km</span><input type="text" name="mileage" placeholder="68,000" inputmode="numeric" autocomplete="off" /></label>
           </div>
-          <button type="submit" name="path" value="dealers" class="btn btn-primary sf-main">Find dealers to bid on it</button>
-          <p class="sf-alt">
-            <button type="submit" name="path" value="value" class="link-btn">Just want a number? Get a free estimate</button>
-            <span aria-hidden="true">&middot;</span>
-            <button type="submit" name="path" value="private" class="link-btn">Sell straight to a person</button>
-          </p>
+          <div class="hv-cond">
+            <span class="chip-label" id="hv-cond-l">Condition</span>
+            <div class="chipbar" role="radiogroup" aria-labelledby="hv-cond-l">
+              <button type="button" class="fchip" role="radio" aria-checked="false" data-cond="excellent">Excellent</button>
+              <button type="button" class="fchip active" role="radio" aria-checked="true" data-cond="good">Good</button>
+              <button type="button" class="fchip" role="radio" aria-checked="false" data-cond="fair">Fair</button>
+              <button type="button" class="fchip" role="radio" aria-checked="false" data-cond="needs-work">Needs work</button>
+            </div>
+            <input type="hidden" name="condition" value="good" />
+          </div>
+          <datalist id="hv-makes"></datalist>
+          <datalist id="hv-models"></datalist>
+          <noscript><button type="submit" class="btn btn-primary sf-main">Send it to dealers near you</button></noscript>
         </form>
-
       </div>
 
       <div class="hero-media">
-        <a class="hero-map" href="find-buyers.html">
-          <span class="hm-k">Buyer map</span>
-          <strong>See who would buy your car</strong>
-          <span>Franchised and independent dealers across Canada. Pin your postal code and filter by make.</span>
-          <span class="hm-go">Open the buyer map &rarr;</span>
-        </a>
+        <div class="hero-est" id="hero-est" aria-live="polite">
+          <span class="epv-label">Example: 2020 Toyota RAV4 &middot; 68,000 km</span>
+          <a class="btn btn-primary hv-cta" href="start.html?path=dealers&amp;from=hero">Send it to dealers near you</a>
+        </div>
       </div>
     </div>
   </section>
@@ -215,12 +221,12 @@
 
   <script src="js/data.js?v=37"></script>
   <script src="js/auction-data.js?v=37"></script>
-  <script src="js/valuation.js?v=39"></script>
+  <script src="js/valuation.js?v=40"></script>
   <script src="js/store.js?v=37"></script>
   <script src="js/config.js?v=37"></script>
   <script src="js/analytics.js?v=37"></script>
   <script src="js/app.js?v=37"></script>
-  <script src="js/auction.js?v=39"></script>
+  <script src="js/auction.js?v=40"></script>
   <script src="js/locator.js?v=37"></script>
 <!-- Registers the Netlify Form "lead" that js/config.js posts to. Keep the field names in sync. -->
 <form name="lead" data-netlify="true" netlify-honeypot="bot-field" hidden aria-hidden="true">
