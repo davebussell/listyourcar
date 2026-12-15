@@ -21,7 +21,7 @@
   <meta name="twitter:title" content="Sell your car to the highest bidder" />
   <meta name="twitter:description" content="List your car, set your reserve and closing time, and let dealers and private buyers bid against each other." />
   <meta name="twitter:image" content="https://listyourcar.ca/assets/cars/model3.jpg" />
-  <link rel="stylesheet" href="css/styles.css?v=41" />
+  <link rel="stylesheet" href="css/styles.css?v=42" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"listyourcar.ca","url":"https://listyourcar.ca/","description":"Canadian car auction platform. List your car, set a reserve and closing time, and let dealers and private buyers bid against each other.","areaServed":{"@type":"Country","name":"Canada"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"listyourcar.ca","url":"https://listyourcar.ca/"}</script>
 </head>
@@ -32,20 +32,19 @@
       <div class="nav-brand"><a href="index.html" class="logo">List<span>Your</span>Car<span class="tld">.ca</span></a><span class="now-casting"><span class="live-dot"></span>Live bidding</span></div>
       <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span><span></span></button>
       <nav class="nav-links">
-        <a href="auctions.html">Auctions (pilot)</a>
+        <a href="auctions.html">Auctions</a>
         <a href="find-buyers.html">Find Buyers</a>
-        <a href="value.html">What's It Worth</a>
+        <a href="/">What's It Worth</a>
         <div class="nav-more">
           <button type="button" class="nav-more-btn" aria-expanded="false" aria-haspopup="true">More <span class="caret">▾</span></button>
           <div class="nav-more-menu">
             <div class="nm-group"><span class="nm-label">Selling</span>
               <a href="how-it-works.html">How it works</a>
-              <a href="value.html">Smart Estimate</a>
               <a href="/sell-my-car/">Sell by city</a>
               <a href="/skip-the-dealer/">Skip the dealer</a>
             </div>
             <div class="nm-group"><span class="nm-label">Buying</span>
-              <a href="auctions.html">Auctions (pilot)</a>
+              <a href="auctions.html">Auctions</a>
               <a href="find-buyers.html">Buyer map</a>
               <a href="/compare/">Compare dealers</a>
               <a href="/skip-the-dealer/#buyers">Buy from an owner</a>
@@ -53,7 +52,6 @@
             </div>
             <div class="nm-group"><span class="nm-label">Your account</span>
               <a href="dashboard.html">Dashboard</a>
-              <a href="/private/">Private renting (members)</a>
               <a href="about.html">About</a>
             </div>
           </div>
@@ -149,7 +147,7 @@
         <p class="muted">We start from what Ontario dealers list cars like yours for, using listings for 51 common models, then adjust for kilometres and condition. The other three prices sit below that, because a dealer has to recondition, carry and resell a car before it makes money on it. When several dealers bid, they close part of that gap. A single trade-in offer usually doesn't.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#start-form">Estimate my car</a>
-          <a class="btn btn-ghost" href="value.html">See the full breakdown</a>
+          <a class="btn btn-ghost" href="sell.html">List it for auction</a>
         </div>
       </div>
       <div class="editorial-media reveal reveal-delay-1">
@@ -160,6 +158,19 @@
           <div class="epv-row hi"><span>Dealers bid against each other</span><b>80 to 88%</b></div>
           <div class="epv-row"><span>A typical trade-in offer</span><b class="down">About 75%</b></div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT GOES IN (from the old What's it worth page) -->
+  <section class="section section-line section-alt">
+    <div class="container">
+      <div class="section-head reveal"><div><span class="eyebrow">What goes in</span><h2>No black box.</h2></div></div>
+      <div class="steps" data-stagger>
+        <div class="step"><span class="index">01</span><h3>Ontario dealer listings</h3><p>For about 50 common models, we start from what Ontario dealers are asking for the same model year, read from their listings in December 2026.</p></div>
+        <div class="step"><span class="index">02</span><h3>Distance vs. average</h3><p>Measured against 16,000 km a year. Low distance adds and high distance subtracts, within limits.</p></div>
+        <div class="step"><span class="index">03</span><h3>Condition</h3><p>Excellent adds about 5%. Fair takes off about 10%, and needs work about 25%.</p></div>
+        <div class="step"><span class="index">04</span><h3>Everything else</h3><p>Where we don't have listings for a model yet, a depreciation curve tuned to the same dealer prices fills in, adjusted for body type, brand and season.</p></div>
       </div>
     </div>
   </section>
@@ -177,35 +188,15 @@
     </div>
   </section>
 
-  <!-- PRIVATE RENTING (members area: /private/, data in Supabase) -->
-  <section class="section section-line" id="private">
-    <div class="container">
-      <div class="section-head reveal">
-        <div><span class="eyebrow">Private renting</span><h2>Rent your car only to people you&rsquo;d hand the keys to.</h2></div>
-        <a href="/private/" class="link">Got an invite? Sign in</a>
-      </div>
-      <p class="lead reveal" style="margin-bottom:2.5rem">Some cars are too special, or too personal, to rent to a stranger at any price. Here you can share one privately: you choose exactly who may rent it, and nobody else can find it. Privately shared cars don&rsquo;t appear anywhere on this site.</p>
-      <div class="steps" data-stagger>
-        <div class="step"><span class="index">01</span><h3>List it privately</h3><p>A private listing isn&rsquo;t in the auctions, on any browse page or in search engines. Only you and the people you let in can open it.</p></div>
-        <div class="step"><span class="index">02</span><h3>You choose who drives</h3><p>A friend, someone a friend vouches for, or a professional you&rsquo;ve looked into, like a photographer who needs a car for a shoot. Never a random person off the street.</p></div>
-        <div class="step"><span class="index">03</span><h3>Every driver has a name</h3><p>Members show who they are, what they do and who vouched for them. You see all of it before saying yes.</p></div>
-        <div class="step"><span class="index">04</span><h3>Agree on terms between you</h3><p>Booking requests come to you to accept or decline. Price, insurance and the handover are agreed between the two of you; we take no fee.</p></div>
-      </div>
-      <div class="hero-actions reveal">
-        <a class="btn btn-primary" href="/private/#/new">Rent out a car privately</a>
-        <a class="btn btn-ghost" href="/private/">Got an invite? Sign in</a>
-      </div>
-    </div>
-  </section>
 
   <!-- CTA -->
   <section class="section section-alt">
     <div class="container cta reveal">
       <h2>Your car is worth more than the first offer.</h2>
-      <p class="lead">Find out what, in about thirty seconds.</p>
+      <p class="lead">Set your reserve and closing time, and let dealers bid against each other.</p>
       <div class="hero-actions" style="justify-content:center">
-        <a class="btn btn-primary" href="value.html">What's my car worth?</a>
-        <a class="btn btn-ghost" href="sell.html">List it for auction</a>
+        <a class="btn btn-primary" href="sell.html">List it for auction</a>
+        <a class="btn btn-ghost" href="#start-form">What's my car worth?</a>
       </div>
     </div>
   </section>
@@ -218,8 +209,8 @@
         <a href="index.html" class="logo">List<span>Your</span>Car<span class="tld">.ca</span></a>
         <p class="muted" style="margin-top:1rem;max-width:32ch">List your car, set your reserve, and let dealers and private buyers bid it up. Canada-wide.</p>
       </div>
-      <div><h4>Sell</h4><a href="value.html">What's my car worth</a><a href="sell.html">List for auction</a><a href="/sell-my-car/">Sell by city</a><a href="/skip-the-dealer/">Skip the dealer</a><a href="how-it-works.html">How it works</a><a href="/private/">Private renting</a></div>
-      <div><h4>Buy</h4><a href="auctions.html">Auctions (pilot)</a><a href="find-buyers.html">Buyer map</a><a href="/used-car-dealers/">Used car dealers</a><a href="/compare/">Compare dealers</a><a href="/car-auctions/">Auctions by city</a><a href="dealers.html">For dealers</a></div>
+      <div><h4>Sell</h4><a href="/">What's my car worth</a><a href="sell.html">List for auction</a><a href="/sell-my-car/">Sell by city</a><a href="/skip-the-dealer/">Skip the dealer</a><a href="how-it-works.html">How it works</a></div>
+      <div><h4>Buy</h4><a href="auctions.html">Auctions</a><a href="find-buyers.html">Buyer map</a><a href="/used-car-dealers/">Used car dealers</a><a href="/compare/">Compare dealers</a><a href="/car-auctions/">Auctions by city</a><a href="dealers.html">For dealers</a></div>
       <div><h4>Values</h4><a href="/what-is-my-car-worth/">Car values by model</a><a href="/credits.html">Photo credits</a><a href="about.html">About</a><a href="contact.html">Contact</a></div>
     </div>
     <div class="footer-bottom"><p>&copy; <span id="year"></span> listyourcar.ca — All rights reserved.</p></div>
@@ -227,12 +218,12 @@
 
   <script src="js/data.js?v=37"></script>
   <script src="js/auction-data.js?v=37"></script>
-  <script src="js/valuation.js?v=41"></script>
+  <script src="js/valuation.js?v=42"></script>
   <script src="js/store.js?v=37"></script>
   <script src="js/config.js?v=37"></script>
   <script src="js/analytics.js?v=37"></script>
   <script src="js/app.js?v=37"></script>
-  <script src="js/auction.js?v=41"></script>
+  <script src="js/auction.js?v=42"></script>
   <script src="js/locator.js?v=37"></script>
 <!-- Registers the Netlify Form "lead" that js/config.js posts to. Keep the field names in sync. -->
 <form name="lead" data-netlify="true" netlify-honeypot="bot-field" hidden aria-hidden="true">

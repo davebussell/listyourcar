@@ -401,7 +401,7 @@ function pageAuction() {
             <span class="index">03</span>
             <h2>What this car is worth</h2>
             <p class="muted">Our Smart Estimate puts competitive bidding for this vehicle between <strong>${money(est.bidLow)}</strong> and <strong>${money(est.bidHigh)}</strong>, against a typical dealer trade-in of ${money(est.tradeIn)}.</p>
-            <a class="link" href="value.html?make=${encodeURIComponent(a.make)}&model=${encodeURIComponent(a.model)}&year=${a.year}&mileage=${a.mileage}&condition=${a.condition}&city=${a.city}">See the full breakdown →</a>
+            <a class="link" href="/?make=${encodeURIComponent(a.make)}&model=${encodeURIComponent(a.model)}&year=${a.year}&mileage=${a.mileage}&condition=${a.condition}&city=${a.city}">See the full breakdown →</a>
           </section>
         </div>
 
@@ -454,7 +454,7 @@ function pageAuction() {
 
           <div class="side-note">
             <span class="index">—</span>
-            <p class="muted small">Selling something similar? <a href="value.html?make=${encodeURIComponent(a.make)}&model=${encodeURIComponent(a.model)}&year=${a.year}" class="link">Check what yours would get →</a></p>
+            <p class="muted small">Selling something similar? <a href="/?make=${encodeURIComponent(a.make)}&model=${encodeURIComponent(a.model)}&year=${a.year}" class="link">Check what yours would get →</a></p>
           </div>
         </aside>
       </div>`;
@@ -1009,7 +1009,7 @@ function homeAuctions() {
         <div class="epv-gain">+${money(e.upside)} <span>Dealers bidding vs. a trade-in</span></div>
         ${rough}
         <a class="btn btn-primary hv-cta" href="${linkFor(c === EXAMPLE ? {} : c, "dealers")}">Send it to dealers near you</a>
-        <p class="hv-alt"><a href="${linkFor(c === EXAMPLE ? {} : c, "private")}">Sell it yourself</a><span aria-hidden="true">&middot;</span><a href="/value.html?${new URLSearchParams({ year: c.year, make: c.make, model: c.model, ...(c.mileage ? { mileage: c.mileage } : {}), condition: c.condition })}">Full breakdown</a></p>
+        <p class="hv-alt"><a href="sell.html?${new URLSearchParams(c === EXAMPLE ? {} : { year: c.year, make: c.make, model: c.model, ...(c.mileage ? { mileage: c.mileage } : {}), condition: c.condition, reserve: e.suggestedReserve, start: e.suggestedStart })}">List it for auction</a><span aria-hidden="true">&middot;</span><a href="${linkFor(c === EXAMPLE ? {} : c, "private")}">Sell it yourself</a></p>
         <p class="hv-fine">Estimates from Ontario dealer listings, not offers. Real bids depend on trim, history and how the car looks in person.</p>`;
       if (html !== shown) { est.innerHTML = html; shown = html; }
       return { car: c, ready, e };
@@ -1039,7 +1039,20 @@ function homeAuctions() {
       const a = ev.target.closest && ev.target.closest(".hv-cta");
       if (a) window.Analytics?.track("flow_started", { from: "hero_estimate", path: "dealers" });
     });
+    // Links from the old What's it worth page (/value.html, now redirected here) and the
+    // value pages carry the car in the query: fill the form with it.
+    const q = new URLSearchParams(location.search);
+    let prefilled = false;
+    ["year", "make", "model", "mileage"].forEach((k) => {
+      const v = (q.get(k) || "").trim();
+      if (v && sf[k]) { sf[k].value = v; prefilled = true; }
+    });
+    const qc = q.get("condition");
+    const cb = qc && sf.querySelector(`[data-cond="${CSS.escape(qc)}"]`);
+    if (cb) cb.click();
+    if (q.get("make")) fillModels();
     render();
+    if (prefilled && sf.scrollIntoView) sf.scrollIntoView({ block: "center" });
   }
 
   // Live ticker of recent bidding activity — proof the room is full.
@@ -1097,7 +1110,7 @@ function pageAuctionDashboard() {
           </div>
           <a class="btn btn-sm btn-ghost" href="auction.html?id=${a.id}">View</a>
         </div>`;
-    }).join("") : `<p class="muted">No auctions yet. <a href="value.html" class="link">See what your car is worth →</a></p>`;
+    }).join("") : `<p class="muted">No auctions yet. <a href="/" class="link">See what your car is worth →</a></p>`;
   }
 
   /* — Bids you've placed — */

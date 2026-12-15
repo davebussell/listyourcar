@@ -200,7 +200,7 @@ const StartFlow = (() => {
         </form>
         <div class="flow-actions">
           <button type="button" class="btn btn-primary" id="flow-to-dealers">Get dealers bidding on it →</button>
-          <a class="btn btn-ghost" href="/value.html?${new URLSearchParams({ year: S.car.year, make: S.car.make, model: S.car.model, ...(S.car.mileage ? { mileage: S.car.mileage } : {}), condition: S.car.condition })}">See the full breakdown</a>
+          <a class="btn btn-ghost" href="/?${new URLSearchParams({ year: S.car.year, make: S.car.make, model: S.car.model, ...(S.car.mileage ? { mileage: S.car.mileage } : {}), condition: S.car.condition })}">See the full breakdown</a>
         </div>
         <p class="muted small">The gap between the first two numbers is what one offer leaves on the table. <button type="button" class="link-btn" data-go="car">Change the car</button></p>`);
     },

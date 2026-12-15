@@ -11,9 +11,27 @@
   to = "/sell.html"
   status = 301
 
+# The homepage is the value estimate (2026-12-15): the old What's it worth
+# page goes there, and its query (year, make, model, km, condition) fills the form.
 [[redirects]]
   from = "/value"
-  to = "/value.html"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/value.html"
+  to = "/"
+  status = 301
+
+# Private renting moved off this site (2026-12-15); it will get its own domain.
+[[redirects]]
+  from = "/private"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/private/*"
+  to = "/"
   status = 301
 
 # Retired products. These pointed at pages that no longer exist —

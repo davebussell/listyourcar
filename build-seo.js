@@ -23,7 +23,7 @@ const { estimateValue } = window.LYC_VAL;
 
 const ROOT = __dirname;
 const ORIGIN = "https://listyourcar.ca";
-const V = 41;
+const V = 42;
 const THIS_YEAR = new Date().getFullYear();
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -74,9 +74,9 @@ ${jsonld.map((j) => `<script type="application/ld+json">${j}</script>`).join("\n
     <div class="nav-brand"><a href="/index.html" class="logo">List<span>Your</span>Car<span class="tld">.ca</span></a><span class="now-casting"><span class="live-dot"></span>Live bidding</span></div>
     <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span><span></span></button>
     <nav class="nav-links">
-      <a href="/auctions.html">Auctions (pilot)</a>
+      <a href="/auctions.html">Auctions</a>
       <a href="/find-buyers.html">Find Buyers</a>
-      <a href="/value.html">What's It Worth</a>
+      <a href="/">What's It Worth</a>
       <div class="nav-more">
         <button type="button" class="nav-more-btn" aria-expanded="false" aria-haspopup="true">More <span class="caret">▾</span></button>
         <div class="nav-more-menu">
@@ -86,7 +86,7 @@ ${jsonld.map((j) => `<script type="application/ld+json">${j}</script>`).join("\n
             <a href="/skip-the-dealer/">Skip the dealer</a>
           </div>
           <div class="nm-group"><span class="nm-label">Buying</span>
-            <a href="/auctions.html">Auctions (pilot)</a>
+            <a href="/auctions.html">Auctions</a>
             <a href="/find-buyers.html">Buyer map</a>
             <a href="/compare/">Compare dealers</a>
             <a href="/skip-the-dealer/#buyers">Buy from an owner</a>
@@ -111,8 +111,8 @@ ${body}
       <a href="/index.html" class="logo">List<span>Your</span>Car<span class="tld">.ca</span></a>
       <p class="muted" style="margin-top:1rem;max-width:32ch">List your car, set your reserve, and let dealers and private buyers bid it up. Canada-wide.</p>
     </div>
-    <div><h4>Sell</h4><a href="/value.html">What's my car worth</a><a href="/sell.html">List for auction</a><a href="/sell-my-car/">Sell by city</a><a href="/skip-the-dealer/">Skip the dealer</a><a href="/how-it-works.html">How it works</a></div>
-    <div><h4>Buy</h4><a href="/auctions.html">Auctions (pilot)</a><a href="/find-buyers.html">Buyer map</a><a href="/used-car-dealers/">Used car dealers</a><a href="/compare/">Compare dealers</a><a href="/car-auctions/">Auctions by city</a><a href="/dealers.html">For dealers</a></div>
+    <div><h4>Sell</h4><a href="/">What's my car worth</a><a href="/sell.html">List for auction</a><a href="/sell-my-car/">Sell by city</a><a href="/skip-the-dealer/">Skip the dealer</a><a href="/how-it-works.html">How it works</a></div>
+    <div><h4>Buy</h4><a href="/auctions.html">Auctions</a><a href="/find-buyers.html">Buyer map</a><a href="/used-car-dealers/">Used car dealers</a><a href="/compare/">Compare dealers</a><a href="/car-auctions/">Auctions by city</a><a href="/dealers.html">For dealers</a></div>
     <div><h4>Values</h4><a href="/what-is-my-car-worth/">Car values by model</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></div>
   </div>
   <div class="footer-bottom"><p>&copy; <span id="year"></span> listyourcar.ca — All rights reserved.</p></div>
@@ -194,7 +194,7 @@ CITIES_LOOP: for (const c of D.CITIES) {
     <h1>Sell your car in ${esc(c.name)}</h1>
     <p class="lead narrow">Skip the lowball trade-in. List your car, set a reserve and a closing time, and let verified ${esc(c.name)} dealers and private buyers bid against each other until the clock runs out.</p>
     <div class="hero-actions">
-      <a class="btn btn-primary" href="/value.html?city=${c.slug}">What's my car worth?</a>
+      <a class="btn btn-primary" href="/?city=${c.slug}">What's my car worth?</a>
       <a class="btn btn-ghost" href="/sell.html?city=${c.slug}">List it for auction</a>
     </div>
   </div>
@@ -210,7 +210,7 @@ CITIES_LOOP: for (const c of D.CITIES) {
           <tbody>${rows}</tbody>
         </table>
       </div>
-      <p class="muted small">Smart Estimate figures for vehicles in good condition, ${THIS_YEAR}. Your car's own history, tires and service record move the number — <a href="/value.html?city=${c.slug}" class="link-inline">run yours</a>.</p>
+      <p class="muted small">Smart Estimate figures for vehicles in good condition, ${THIS_YEAR}. Your car's own history, tires and service record move the number — <a href="/?city=${c.slug}" class="link-inline">run yours</a>.</p>
     </div>
   </section>
 
@@ -254,7 +254,7 @@ CITIES_LOOP: for (const c of D.CITIES) {
   <section class="cta section-line">
     <h2>Find out what your car would fetch in ${esc(c.name)}.</h2>
     <div class="hero-actions" style="justify-content:center">
-      <a class="btn btn-primary" href="/value.html?city=${c.slug}">Get my Smart Estimate</a>
+      <a class="btn btn-primary" href="/?city=${c.slug}">Get my Smart Estimate</a>
     </div>
   </section>
 </main>`;
@@ -331,7 +331,7 @@ for (const c of D.CITIES) {
   <section class="cta section-line">
     <h2>Got a car to sell instead?</h2>
     <div class="hero-actions" style="justify-content:center">
-      <a class="btn btn-primary" href="/value.html?city=${c.slug}">What's it worth?</a>
+      <a class="btn btn-primary" href="/?city=${c.slug}">What's it worth?</a>
       <a class="btn btn-ghost" href="/sell-my-car/${c.slug}/">Sell in ${esc(c.name)}</a>
     </div>
   </section>
@@ -403,7 +403,7 @@ for (const [make, model] of MODELS) {
     <h1>What is a ${esc(make)} ${esc(model)} worth?</h1>
     <p class="lead narrow">A ${refYear} ${esc(make)} ${esc(model)} in good condition with average distance is worth about <strong>${money(sample.tradeIn)}</strong> on trade-in — but should fetch <strong>${money(sample.bidLow)}–${money(sample.bidHigh)}</strong> when dealers and private buyers bid against each other. That gap is roughly ${money(sample.upside)}.</p>
     <div class="hero-actions">
-      <a class="btn btn-primary" href="/value.html?make=${encodeURIComponent(make)}&model=${encodeURIComponent(model)}">Value my ${esc(model)}</a>
+      <a class="btn btn-primary" href="/?make=${encodeURIComponent(make)}&model=${encodeURIComponent(model)}">Value my ${esc(model)}</a>
       <a class="btn btn-ghost" href="/sell.html?make=${encodeURIComponent(make)}&model=${encodeURIComponent(model)}">Sell it at auction</a>
     </div>
   </div>
@@ -456,7 +456,7 @@ for (const [make, model] of MODELS) {
       <h2>Where these numbers come from</h2>
       <p>Our Smart Estimate starts from the ${esc(make)} ${esc(model)}'s delivered price when new, then applies a depreciation curve, your distance measured against the Canadian average, condition, body-style demand, how well ${esc(make)} holds value relative to the segment, and the season you're selling in.</p>
       <p class="muted">Nothing is hidden: run your own car and the tool shows every factor and what it added or subtracted. It's an estimate, not an appraisal — service history, accident record and tires all move the real number.</p>
-      <a class="link" href="/value.html?make=${encodeURIComponent(make)}&model=${encodeURIComponent(model)}">Run my ${esc(model)} →</a>
+      <a class="link" href="/?make=${encodeURIComponent(make)}&model=${encodeURIComponent(model)}">Run my ${esc(model)} →</a>
     </div>
   </section>
 
@@ -474,7 +474,7 @@ for (const [make, model] of MODELS) {
     <h2>Get the number for your actual ${esc(model)}.</h2>
     <p class="lead">Year, distance and condition. Thirty seconds, free.</p>
     <div class="hero-actions" style="justify-content:center">
-      <a class="btn btn-primary" href="/value.html?make=${encodeURIComponent(make)}&model=${encodeURIComponent(model)}">Value my ${esc(model)}</a>
+      <a class="btn btn-primary" href="/?make=${encodeURIComponent(make)}&model=${encodeURIComponent(model)}">Value my ${esc(model)}</a>
     </div>
   </section>
 </main>`;
@@ -506,7 +506,7 @@ function indexPage({ file, title, desc, canonical, h1, lead, eyebrow, items, ext
   <section class="cta section-line">
     <h2>Start with what it's worth.</h2>
     <div class="hero-actions" style="justify-content:center">
-      <a class="btn btn-primary" href="/value.html">Get my Smart Estimate</a>
+      <a class="btn btn-primary" href="/">Get my Smart Estimate</a>
       <a class="btn btn-ghost" href="/auctions.html">See live auctions</a>
     </div>
   </section>
@@ -553,7 +553,7 @@ indexPage({
     <span class="idx-cta">See values →</span></a>`).join(""),
   extra: `<section class="linkfarm"><h2>Don't see yours?</h2>
     <p class="muted">The estimator covers every make and model — these are just the ones people search for most.</p>
-    <div class="hero-actions"><a class="btn btn-primary" href="/value.html">Value any car</a></div></section>`,
+    <div class="hero-actions"><a class="btn btn-primary" href="/">Value any car</a></div></section>`,
 });
 
 /* ============================================================
@@ -668,7 +668,7 @@ const guides = require("./seo-dealer-guides.js")({ ROOT, ORIGIN, shell, track, e
       <div class="ud-prov"><h3>Before any money moves</h3><p class="muted">Check for a lien — a car sold with money owing can be repossessed from the new owner, and a vehicle history report includes a lien search. Have a mechanic you choose inspect it. See the car, the seller's ID and the ownership papers before paying anything, and never send a deposit for a car you haven't seen. Pay by bank draft or a transfer you can confirm with your own bank, and get a signed bill of sale.</p></div>
       <div class="hero-actions">
         <a class="btn btn-ghost" href="/auctions.html">Browse live auctions</a>
-        <a class="btn btn-ghost" href="/value.html">Check what a car is worth</a>
+        <a class="btn btn-ghost" href="/">Check what a car is worth</a>
       </div>
     </div>
   </section>
@@ -708,7 +708,6 @@ const guides = require("./seo-dealer-guides.js")({ ROOT, ORIGIN, shell, track, e
 const core = [
   [`${ORIGIN}/`, "1.0"],
   [`${ORIGIN}/start.html`, "0.9"],
-  [`${ORIGIN}/value.html`, "0.9"],
   [`${ORIGIN}/sell.html`, "0.9"],
   [`${ORIGIN}/auctions.html`, "0.9"],
   [`${ORIGIN}/find-buyers.html`, "0.8"],
