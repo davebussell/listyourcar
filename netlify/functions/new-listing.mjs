@@ -82,7 +82,8 @@ export default async (req) => {
   const vin = oneLine(car.vin, 17).toUpperCase().replace(/[^A-HJ-NPR-Z0-9]/g, "");
   const vehicle = [year, make, model, trim].filter(Boolean).join(" ");
   const postal = oneLine(loc.postal, 7).toUpperCase();
-  const place = [oneLine(loc.place, 80), oneLine(loc.province, 4)].filter(Boolean).join(", ");
+  const town = oneLine(loc.place, 80).replace(/\s*\([^)]*\)/g, "").trim();   // "Ottawa (Parliament Hill)" reads as "Ottawa"
+  const place = [town, oneLine(loc.province, 4)].filter(Boolean).join(", ");
   const est = p.estimate || {};
   const notes = clean(p.notes, 2000);
   const dealers = (Array.isArray(p.dealers) ? p.dealers : []).slice(0, 25)
@@ -113,7 +114,7 @@ export default async (req) => {
       id, kind, test, created: new Date().toISOString(), status: "open",
       car: { year, make, model, trim, vin, mileage: Number(car.mileage) || 0, condition: car.condition,
              accidents: car.accidents, lien: car.lien, colour: oneLine(car.colour, 40) },
-      location: { place: oneLine(loc.place, 80), province: oneLine(loc.province, 4), fsa: postal.replace(/\s/g, "").slice(0, 3),
+      location: { place: town, province: oneLine(loc.province, 4), fsa: postal.replace(/\s/g, "").slice(0, 3),
                   postal, market: oneLine(loc.market, 40) },
       terms: { reserve: Number(terms.reserve) || 0, startingBid: Number(terms.startingBid) || 0,
                closesAt: oneLine(terms.closesAt, 40), floor: Number(terms.floor) || 0 },
