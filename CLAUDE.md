@@ -36,6 +36,8 @@ Portfolio-wide rules and the registry of every site live in `davebussell/portfol
 
 - 2026-12-15 ~14:24 UTC: Git deploy `6b214d6ef47c67b642b520d9` (`3ccdd6a`), Dave's call ask for an estimated value when a car is
   entered. See "Value estimate" below. Checked live at 500 px on the dealers path (2019 RAV4, 85,000 km: $18,950 to $20,850).
+- 2026-12-15 ~14:55 UTC: Git deploys `6b215417fefafa277b6ddb2e` (`cf1a17e`, market price table) and `6b2154a70f543b7103666778`
+  (`7c4bc6f`, value page copy, 16,000 km a year on value pages). Checked live: 2019 RAV4, 85,000 km, $18,300 to $20,150.
 ## Forms
 - Every form (contact, sell/auction listings, bids, dealer claims) goes through `window.submitForm` in `js/config.js`. With
   `FORM_ENDPOINT` empty it posts to the Netlify Form `lead`, registered by the hidden form at the bottom of `index.html`. Its fields:
@@ -98,3 +100,8 @@ The GA4 tag is in the page source; Netlify's snippet injection adds Clarity only
   still run about a third high. The base price table (new prices) is the limit, not the curve. Data: /home/user/lyc-val in the
   session that did it (not kept); summary in portfolio-hq queue/site/2026-12-15-listyourcar-value-estimate.md.
 - Get started shows the range on the where and details steps of every path, labelled "an estimate ... not an offer".
+- Since 2026-12-15 ~14:55 UTC, 51 common models are priced from VAL_MARKET in js/valuation.js: median Ontario dealer asking
+  price and km per model year (2016, 2018, 2020, 2022; 198 rows, CarGurus.ca, AutoTrader.ca, Kijiji, Clutch.ca, read Dec 2026).
+  One log-linear fit per model through km-adjusted prices (2.5% per 10,000 km off 16,000 km a year), years outside the table
+  follow the curve from the nearest table year. On 24 test cars (16 above plus 8 new): median 8% from dealer prices, all 24
+  within 15%; the curve alone was 13% median, 15 of 24. Refresh the table every few months (prices drift).
