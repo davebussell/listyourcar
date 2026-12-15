@@ -340,7 +340,9 @@ const DealerNet = (() => {
   async function countWithin(origin, km = 100) {
     const d = await load();
     const dist = d.positions.map((p) => haversine(origin.lat, origin.lon, p[2], p[3]));
-    return d.dealers.reduce((n, row) => n + (dist[row[1]] <= km ? 1 : 0), 0);
+    // RV, marine and leasing businesses are never shown as buyers, so
+    // they are left out of the count too.
+    return d.dealers.reduce((n, row) => n + (dist[row[1]] <= km && row[7] !== "other" ? 1 : 0), 0);
   }
 
   /* Marques actually present near an origin, so the filter never

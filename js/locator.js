@@ -327,7 +327,7 @@ const Locator = (() => {
       }
       const [near, within] = await Promise.all([
         DealerNet.nearest(l, 10, withCar ? { audience, car: c } : {}),
-        DealerNet.countWithin(l, 100),
+        DealerNet.countWithin(l, 150),
       ]);
       const chips = withCar
         ? '<div class="chipbar loc-aud">' + counts.filter((x) => x.n > 0).map((x) =>
@@ -337,7 +337,7 @@ const Locator = (() => {
       host.innerHTML =
         '<div class="loc-dealers-head">' +
           '<span class="dp-label">' + (withCar ? "Buyers for your " + carLabel(c) : "Closest dealerships") + "</span>" +
-          '<span class="muted small">' + Number(within).toLocaleString("en-CA") + " within 100 km</span>" +
+          '<span class="muted small">' + Number(within).toLocaleString("en-CA") + " buyers within 150 km</span>" +
         "</div>" + chips +
         (near.length
           ? '<ol class="loc-dealer-list">' +

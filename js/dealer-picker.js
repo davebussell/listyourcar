@@ -12,6 +12,9 @@
 function createDealerPicker(host, opts = {}) {
   if (!host) return null;
 
+  const esc = (v) => String(v == null ? "" : v).replace(/[&<>"']/g, (c) =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+
   const state = {
     origin: null,
     brands: [],           // marque filter
@@ -81,13 +84,13 @@ function createDealerPicker(host, opts = {}) {
           ? { brands: state.brands, audience: state.audience, car: state.car }
           : { brands: state.brands, type: state.type }),
         DealerNet.brandsNear(state.origin, 150),
-        DealerNet.countWithin(state.origin, 100),
+        DealerNet.countWithin(state.origin, 150),
       ]);
       state.results = (state.order === "recommended" ? DealerNet.recommend(list, state.car) : list).slice(0, state.count);
       state.available = brands;
       state.within100 = within;
       // Until the seller edits it by hand, the selection tracks the matches.
-      if (!state.touched) state.selected = new Set(list.map((d) => d.id));
+      if (!state.touched) state.selected = new Set(state.results.map((d) => d.id));
     } catch (e) {
       state.error = "Couldn't load the dealer network.";
     }
@@ -124,7 +127,7 @@ function createDealerPicker(host, opts = {}) {
                   ? "Using your device location"
                   : "Centred on " + (o.place || o.label) + (o.province ? ", " + o.province : "")) +
                 (state.within100 != null
-                  ? " · <strong>" + num(state.within100) + "</strong> dealerships within 100 km"
+                  ? " · <strong>" + num(state.within100) + "</strong> buyers within 150 km"
                   : "") +
               "</p>"
             : '<p class="muted small">Enter a postal code, or let the browser share your location, and we’ll rank the closest rooftops.</p>') +
@@ -136,6 +139,7 @@ function createDealerPicker(host, opts = {}) {
   }
 
   function renderEmbedded(o) {
+    const where = o ? (o.label || o.postal || o.place || "your location") : "";
     if (!o) {
       host.innerHTML =
         '<section class="dp"><p class="muted small dp-await">' +
@@ -147,13 +151,13 @@ function createDealerPicker(host, opts = {}) {
       '<section class="dp">' +
         '<div class="dp-find dp-find-slim">' +
           '<p class="dp-origin muted small">' +
-            "Nearest to <strong>" + (o.label || "") + "</strong>" +
-            (o.place ? " · " + o.place : "") +
+            "Nearest to <strong>" + esc(where) + "</strong>" +
+            (o.place && o.place !== where ? " · " + esc(o.place) : "") +
             (o.rural && o.precision === "district"
               ? " · <em>district only — add the full code for an exact match</em>"
               : "") +
             (state.within100 != null
-              ? " · <strong>" + num(state.within100) + "</strong> dealerships within 100 km"
+              ? " · <strong>" + num(state.within100) + "</strong> buyers within 150 km"
               : "") +
           "</p>" +
           (state.error ? '<p class="dp-error">' + state.error + "</p>" : "") +
@@ -183,7 +187,7 @@ function createDealerPicker(host, opts = {}) {
       '" data-aud="' + a.key + '">' + a.label + " <em>" + a.n + "</em></button>").join("");
     const carLine = state.car && (state.car.make || state.car.year)
       ? '<div class="dp-row"><span class="dp-label">Buyers for</span><div class="chipbar dp-car">' +
-          '<strong>' + [state.car.year, state.car.make].filter(Boolean).join(" ") + "</strong>" +
+          '<strong>' + esc([state.car.year, state.car.make, state.car.model].filter(Boolean).join(" ")) + "</strong>" +
           (state.car.kind ? ' <span class="muted small">· ' + (DealerNet.KIND_LABEL[state.car.kind] || state.car.kind) + "</span>" : "") +
           "</div></div>"
       : "";
@@ -245,7 +249,7 @@ function createDealerPicker(host, opts = {}) {
     }).join("");
 
     return '<div class="dp-head">' +
-        '<span class="dp-chosen"><b>' + state.selected.size + "</b> of " + state.results.length + " selected</span>" +
+        '<span class="dp-chosen"><b>' + selection().length + "</b> of " + state.results.length + " selected</span>" +
         '<span class="dp-bulk">' +
           '<button type="button" class="link-btn" id="dp-all">Select all</button>' +
           '<button type="button" class="link-btn" id="dp-none">Clear</button>' +

@@ -623,7 +623,7 @@ const StartFlow = (() => {
       const body = window.LYC_VAL && LYC_VAL.guessBody ? LYC_VAL.guessBody(S.car.model) : "";
       const make = window.DealerNet ? DealerNet.canonMake(S.car.make) : S.car.make;
       const headerCar = window.Locator && Locator.car ? Locator.car() : null;
-      const car = { make, year: S.car.year, body,
+      const car = { make, model: S.car.model, year: S.car.year, body,
         kind: headerCar && (headerCar.make || "").toLowerCase() === make.toLowerCase() ? headerCar.kind || "" : "" };
       const picker = createDealerPicker($f("#flow-picker"), {
         count: 10, embedded: true, car,
