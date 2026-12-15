@@ -411,7 +411,11 @@ const DealerNet = (() => {
     reasons.sort((a, b) => b.pts - a.pts);
     const score = reasons.reduce((a, r) => a + r.pts, 0);
     const [, tier, label] = TIERS.find(([min]) => score >= min);
-    const top = reasons.slice(0, 2).map((r) => r.text.charAt(0).toLowerCase() + r.text.slice(1).split(" — ")[0]);
+    // Short form of each reason for the one-line take. "Independent — buys across every make" cut at the dash
+    // left "…, and independent.", so that one is reworded.
+    const short = (r) => r.key === "indep" ? "buys across every make, as an independent"
+      : r.text.charAt(0).toLowerCase() + r.text.slice(1).split(" — ")[0];
+    const top = reasons.slice(0, 2).map(short);
     const headline = top.length
       ? label + ": " + top.join(", and ") + "."
       : label + ": in our network, near you.";

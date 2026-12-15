@@ -289,7 +289,7 @@ const StartFlow = (() => {
     dealers() {
       return frame(`
         <h1>Pick the dealers to ask</h1>
-        <p class="lead">The best buyers near you for your ${esc(carLabel() || "car")}, ranked by our buyer's take: what each dealer says on its own website, and what it sells. We've ticked them all — untick any, compare them side by side, or switch to nearest first.</p>
+        <p class="lead">The best buyers near you for your ${esc(carLabel() || "car")}, ranked by our buyer's take: what each dealer says on its own website, and what it sells. We've ticked them all. Untick any, compare them side by side, or switch to nearest first.</p>
         <div id="flow-picker"></div>
         <p class="flow-error" id="flow-err" role="alert"></p>
         <div class="flow-actions flow-sticky"><button type="button" class="btn btn-primary" id="flow-dealers-go">Continue</button></div>`, { wide: true });
