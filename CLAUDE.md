@@ -17,6 +17,11 @@ Portfolio-wide rules and the registry of every site live in `davebussell/portfol
 - 2026-12-15 ~00:55 UTC: Git deploy of `599e719` (home hero: one main button "Find dealers to bid on it", estimate and
   sell-to-a-person as links under it; simulated lot, hero stats, bid ticker and "Ending soon" off the home page; menu and footer say
   "Auctions (pilot)" on every page; from the Dec 14 core-sites review, Dave: "Yes to the first 4"). Checked live at 1280 and 500 px.
+- 2026-12-15 ~01:45 UTC: Git deploys `6b209871eeb5701c73c5f230` (`85e301b`) and `6b20993b300760221bb5e26e` (`4f87bab`), Dave: "Yes, put it live".
+  Find buyers meta text says 4,337 buyers; step 3 of /start.html counts within one 150 km radius, shows the place and the car
+  ("Nearest to K1A 0A6 · Ottawa · 391 buyers within 150 km", "Buyers for 2019 Toyota RAV4"), the ticked count matches the list,
+  an independent's take reads "buys across every make, as an independent", and the intro has no dash. Checked live at 1280 and 500 px;
+  nothing sent. Data left for Dave: Myers Automotive Group and Dilawri are labelled independent; Prio Auto Sales has an 815 number.
 - Everything in the repo root is public, including `README.md`, the `build-*.js` scripts and `schema.sql`; `netlify.toml` hides
   `/CLAUDE.md`. Keep secrets out of the repo.
 
