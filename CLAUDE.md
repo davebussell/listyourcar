@@ -22,6 +22,15 @@ Portfolio-wide rules and the registry of every site live in `davebussell/portfol
   ("Nearest to K1A 0A6 · Ottawa · 391 buyers within 150 km", "Buyers for 2019 Toyota RAV4"), the ticked count matches the list,
   an independent's take reads "buys across every make, as an independent", and the intro has no dash. Checked live at 1280 and 500 px;
   nothing sent. Data left for Dave: Myers Automotive Group and Dilawri are labelled independent; Prio Auto Sales has an 815 number.
+- 2026-12-15 ~14:07 UTC: Git deploys of `bf79b11` and `3df0004` (current: `6b214974d022666301c16732`), from Dave's call ask to
+  collect what dealers need before a car can be submitted ("Just push stuff live through Claude"). /sell.html and step 4 of
+  /start.html now require year, make, model, trim, km, condition, accident history, money owing, timeline, postal code, name,
+  email, phone, and a photo or the 17-character VIN; the server (netlify/functions/new-listing.mjs) checks the same and stores the
+  listing and photos in Netlify Blobs (store "listings"). Each submission emails one lead to LEAD_TO, cc LEAD_CC, reply-to the
+  seller, photos attached, with a dealer page link /car.html?id=… (netlify/functions/listing.mjs serves it without contact,
+  reserve or lowest price). Tests use ?lyctest=1 or a name starting "test" and get a [TEST] subject. Old browser-only auction
+  links now fall through to car.html. Two TEST listings exist: MXORYF3SMUCH0E (RAV4) and MXOS6W5WIBRHXC (Corolla).
+  Checked live at 500 and 1280 px; nothing sent to sellers or dealers.
 - Everything in the repo root is public, including `README.md`, the `build-*.js` scripts and `schema.sql`; `netlify.toml` hides
   `/CLAUDE.md`. Keep secrets out of the repo.
 
