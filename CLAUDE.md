@@ -14,6 +14,9 @@ Portfolio-wide rules and the registry of every site live in `davebussell/portfol
   building, so wait before concluding a push did not deploy (on 2026-10-22 one push took over two minutes to start).
 - So never push to `main` without Dave's OK for it to go live, and never deploy by upload: the next push would overwrite it.
 - Last deploys: `6ada5be42a150c1008c634f0` (2026-10-22 18:54 UTC, MCP upload of `8ce424e`, the forms fix) and the Git deploys after it.
+- 2026-12-15 ~00:55 UTC: Git deploy of `599e719` (home hero: one main button "Find dealers to bid on it", estimate and
+  sell-to-a-person as links under it; simulated lot, hero stats, bid ticker and "Ending soon" off the home page; menu and footer say
+  "Auctions (pilot)" on every page; from the Dec 14 core-sites review, Dave: "Yes to the first 4"). Checked live at 1280 and 500 px.
 - Everything in the repo root is public, including `README.md`, the `build-*.js` scripts and `schema.sql`; `netlify.toml` hides
   `/CLAUDE.md`. Keep secrets out of the repo.
 
