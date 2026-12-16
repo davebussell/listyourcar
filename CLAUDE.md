@@ -128,3 +128,14 @@ The GA4 tag is in the page source; Netlify's snippet injection adds Clarity only
 
 ## Deploy log
 - 2026-12-16: dealers.html?dealer=ID#claim opens that dealer's own claim card (branch dealer-verify-link, for verify-your-listing emails), dealer-claim.js ?v=38. Git deploy `6b2205f6ddfdeabb89a5906b` from `27ac194`. Checked locally at 375 and 1280 (one h1, no sideways scroll, no script errors; ?dealer=d0 opens HGrégoire's card); live serves v=38.
+- 2026-12-16 ~14:18 UTC: Git deploy `6b229d70dbba03bd8ea4e65b` (`a2e5e87`, after `5deb960`), Dave's chat ask: auctions are a
+  coming-soon feature, launching **May 1, 2027** (time to reach dealers and build demand; keeps the site looking legit), with a dual
+  path: now, reach several buyers directly (start.html?path=dealers); from May 1, 2027, online auctions where dealers and everyday
+  car buyers bid. auctions.html is the launch page (no sample lots; days-to-go; dealers register at dealers.html#claim; everyday
+  buyers leave an email, posted to the Netlify form `lead` as kind `auction-notify`). sell.html is "Auction early access" (car,
+  reserve, contact; no opening bid or closing time; still new-listing.mjs kind `auction`, headed "Auction early access" in the
+  lead email). Home "Two ways to sell" replaces the four auction steps. Header flag "Auctions open May 1" (only over 1760 px), nav
+  tag "May 1", footer "Auction early access". Sample lots (auction.html?id=auc-…) redirect to auctions.html. AUCTION_LAUNCH lives in
+  js/auction.js. Cache V=43. Checked by a separate checker (round 1 FAIL: start.js last step, location popover, Ottawa tip; round 2
+  PASS) and live at 1280 and 375 px. When auctions launch, every "May 1, 2027" string and the early-access flow need revisiting.
+  Not changed: dashboard.html still shows the old demo account screens.
