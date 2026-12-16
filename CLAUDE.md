@@ -44,6 +44,7 @@ Portfolio-wide rules and the registry of every site live in `davebussell/portfol
   and the homepage is now the What's it worth page (value.html deleted; /value, /value.html, /private and /private/* 301 to /,
   query strings pass through and prefill the home estimate). Replaces the Dec 14 "Auctions (pilot)" label. Checked live at
   1280 and 500 px.
+- 2026-12-15: added /llms.txt (deploy `6b21d5b24c84eb7df415acef`, commit `f772a45`).
 ## Forms
 - Every form (contact, sell/auction listings, bids, dealer claims) goes through `window.submitForm` in `js/config.js`. With
   `FORM_ENDPOINT` empty it posts to the Netlify Form `lead`, registered by the hidden form at the bottom of `index.html`. Its fields:
