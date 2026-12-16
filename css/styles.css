@@ -1091,6 +1091,11 @@ p{margin:0 0 1rem;max-width:66ch;}
 @media(max-width:1500px){
   .nav-brand .now-casting{display:none;}
 }
+/* Since 2026-12-16 the flag reads "Auctions open May 1" and the nav has
+   a "May 1" tag, so the full row needs more room before the flag shows. */
+@media(max-width:1760px){
+  .nav-brand .now-casting{display:none;}
+}
 @media(max-width:1260px){
   /* The chip stays visible when the nav collapses — it is context,
      not navigation. */
@@ -1663,3 +1668,32 @@ p{margin:0 0 1rem;max-width:66ch;}
   .hero-est .epv-row{font-size:.8125rem;}
   .hero-est .epv-row b{font-size:1rem;}
 }
+
+/* -- Auctions open May 1, 2027 (2026-12-16) ---------------------
+   Two ways to sell: reach buyers directly now, online auctions from
+   the launch date. The nav tag says "May 1" wherever Auctions shows.
+   ------------------------------------------------------------ */
+.nav-soon{
+  display:inline-block;margin-left:.4em;padding:.15em .4em;border:1px solid var(--line-2);
+  font-size:.625rem;letter-spacing:.08em;line-height:1.2;color:var(--signal-ink);vertical-align:.12em;
+}
+.two-paths{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;}
+.tp-card{display:flex;flex-direction:column;align-items:flex-start;padding:2rem;border:1px solid var(--line-2);background:var(--paper);}
+.tp-card.is-now{border-color:var(--ink);}
+.tp-card.is-soon{background:var(--paper-2);}
+.tp-when{
+  display:inline-block;font-family:var(--f-mono);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;
+  padding:.3em .6em;margin-bottom:1.25rem;border:1px solid var(--line-2);color:var(--ink-3);
+}
+.tp-card.is-now .tp-when{background:var(--ink);border-color:var(--ink);color:var(--paper);}
+.tp-card h3{font-size:clamp(1.25rem,1.15rem + .4vw,1.5rem);margin-bottom:.75rem;}
+.tp-card > p{color:var(--ink-2);}
+.tp-card .checklist{margin:.5rem 0 1.75rem;width:100%;}
+.tp-card .hero-actions{margin-top:auto;}
+.launch-card .epv-row b{font-size:1rem;}
+@media(max-width:760px){
+  .two-paths{grid-template-columns:1fr;}
+  .tp-card{padding:1.5rem;}
+}
+.launch-notify{width:100%;}
+.launch-notify label{margin-bottom:1.25rem;}

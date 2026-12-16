@@ -13,6 +13,12 @@ const V = () => window.LYC_VAL;
 const money = (n) => "$" + Math.round(Number(n)).toLocaleString("en-CA");
 const kms = (n) => Number(n).toLocaleString("en-CA") + " km";
 
+/* Online auctions open May 1, 2027 (Dave, 2026-12-16). Until then the
+   site's live path is reaching buyers directly (start.html?path=dealers),
+   and the auction form takes early-access listings. */
+const AUCTION_LAUNCH = new Date(2027, 4, 1);
+const daysToLaunch = () => Math.ceil((AUCTION_LAUNCH.getTime() - Date.now()) / 86400000);
+
 /* Auction ladder — the minimum a new bid must clear. */
 function bidIncrement(current) {
   if (current < 5000) return 100;
@@ -211,14 +217,14 @@ function renderEstimate(out, vehicle) {
 
       <div class="est-cta">
         <div>
-          <h3>Put it in front of the bidders</h3>
-          <p class="muted">We'd suggest a reserve around <strong>${money(est.suggestedReserve)}</strong> and an opening bid of <strong>${money(est.suggestedStart)}</strong>. You set both — nothing sells below your reserve.</p>
+          <h3>Get it into the first auctions</h3>
+          <p class="muted">Online auctions open May 1, 2027. We'd suggest a reserve around <strong>${money(est.suggestedReserve)}</strong>, and you set it: nothing sells below your reserve.</p>
         </div>
         <a class="btn btn-primary" href="sell.html?${new URLSearchParams({
           make: vehicle.make || "", model: vehicle.model || "", year: vehicle.year || "",
           mileage: vehicle.mileage || "", condition: vehicle.condition || "good",
-          city: vehicle.city || "", reserve: est.suggestedReserve, start: est.suggestedStart,
-        }).toString()}">List it for auction</a>
+          city: vehicle.city || "", reserve: est.suggestedReserve,
+        }).toString()}">Auction early access</a>
       </div>
 
       <p class="est-disclaimer muted small">An estimate, not an appraisal or an offer. Real bids depend on service history, accident record, tires, and what the bidder pool needs that week.</p>
@@ -235,82 +241,41 @@ function bandPos(est, v) {
    PAGE: The auction book (live auctions)
    ============================================================ */
 function pageAuctions() {
-  const grid = $("#auction-grid");
-  if (!grid) return;
-
-  const state = { city: "", sort: "ending", status: "live" };
-  /* Open on the market the visitor pinned, the way a retailer opens
-     on your store. An explicit ?city= in the URL always wins, and the
-     chip bar shows the active filter so changing it is one click. */
-  const here = window.Locator ? Locator.get() : null;
-  if (here && here.market && (D.AUCTION_CITIES || []).includes(here.market.slug)) {
-    state.city = here.market.slug;
-  }
-  ["city", "sort", "status"].forEach((k) => { const v = qs().get(k); if (v) state[k] = v; });
-
-  const cityBar = $("#auction-cities");
-  if (cityBar) {
-    const cities = ["", ...(D.AUCTION_CITIES || [])];
-    cities.forEach((cs) => {
-      const b = document.createElement("button");
-      b.type = "button";
-      b.className = "fchip" + (state.city === cs ? " active" : "");
-      b.textContent = cs ? cityName(cs) : "All cities";
-      b.addEventListener("click", () => {
-        state.city = cs;
-        $$(".fchip", cityBar).forEach((x) => x.classList.toggle("active", x === b));
-        render();
-      });
-      cityBar.appendChild(b);
-    });
+  const days = daysToLaunch();
+  const row = $("#launch-days-row");
+  if (row && days > 0) {
+    $("#launch-days").textContent = days.toLocaleString("en-CA");
+    row.hidden = false;
   }
 
-  const sortSel = $("#auction-sort");
-  sortSel?.addEventListener("change", () => { state.sort = sortSel.value; render(); });
-  const statusSel = $("#auction-status");
-  statusSel?.addEventListener("change", () => { state.status = statusSel.value; render(); });
-
-  function render() {
-    let items = Store.allAuctions();
-    if (state.city) items = items.filter((a) => a.city === state.city);
-    if (state.status === "live") items = items.filter((a) => a.status === "live");
-    else if (state.status === "closed") items = items.filter((a) => a.status !== "live");
-
-    items.sort((a, b) => {
-      switch (state.sort) {
-        case "ending": return new Date(a.closesAt) - new Date(b.closesAt);
-        case "newest": return new Date(b.openedAt) - new Date(a.openedAt);
-        case "bid-high": return (b.currentBid || 0) - (a.currentBid || 0);
-        case "bid-low": return (a.currentBid || 0) - (b.currentBid || 0);
-        case "bids": return (b.bids || []).length - (a.bids || []).length;
-        default: return 0;
-      }
-    });
-
-    grid.innerHTML = items.length
-      ? items.map(auctionCard).join("")
-      : `<p class="muted empty-note">No auctions match. <button type="button" class="link-btn" id="clear-auc">Clear filters</button></p>`;
-    $("#clear-auc")?.addEventListener("click", () => {
-      state.city = ""; state.status = "live";
-      $$(".fchip", cityBar).forEach((x, i) => x.classList.toggle("active", i === 0));
-      if (statusSel) statusSel.value = "live";
-      render();
-    });
-
-    const count = $("#auction-count");
-    if (count) count.innerHTML = `<b>${items.length}</b> ${items.length === 1 ? "auction" : "auctions"}${state.status === "live" ? " live now" : ""}`;
-
-    // Say plainly how much of the book is sample stock.
-    const note = $("#auction-demo-note");
-    if (note) {
-      const demo = items.filter((a) => a.demo).length;
-      note.innerHTML = demo
-        ? `<div class="demo-note"><strong>${demo === items.length ? "These are sample lots." : `${demo} of these are sample lots.`}</strong> listyourcar.ca is a working prototype — sample bidding is simulated so you can see how the book behaves. Real listings appear here the moment sellers create them. <a href="sell.html" class="link-inline">List a real car →</a></div>`
-        : "";
+  const form = $("#launch-notify");
+  if (!form) return;
+  const msg = $("#launch-notify-msg");
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (form.website && form.website.value) return;        // a bot filled the hidden field
+    const email = form.email.value.trim();
+    if (!/^[^\s@<>",]+@[^\s@<>",]+\.[^\s@<>",]+$/.test(email)) {
+      msg.textContent = "Add an email address we can write to.";
+      form.email.focus();
+      return;
     }
-    startCountdowns(grid);
-  }
-  render();
+    const btn = form.querySelector("button[type=submit]");
+    btn.disabled = true;
+    const city = form.city.value.trim();
+    const sent = await window.submitForm({
+      kind: "auction-notify",
+      subject: "Auction launch list: everyday buyer" + (city ? " · " + city : ""),
+      email, message: city ? "City: " + city : "",
+    });
+    if (sent && sent.ok) {
+      window.Analytics?.track("auction_notify", { city: city.toLowerCase() });
+      form.innerHTML = `<p class="lead">You're on the list. We'll email ${email.replace(/</g, "&lt;")} when the first auctions open.</p>`;
+    } else {
+      btn.disabled = false;
+      msg.textContent = "That didn't go through. Try again, or email contact@listyourcar.ca.";
+    }
+  });
 }
 
 /* ============================================================
@@ -321,11 +286,14 @@ function pageAuction() {
   if (!wrap) return;
   const id = qs().get("id");
   const a = id && Store.getAuction(id);
+  /* The sample lots were a preview of the book. Auctions open May 1,
+     2027, so their links go to the launch page instead. */
+  if (a && a.demo) { location.replace("auctions.html"); return; }
   if (!a) {
     /* Listings sent to us live on the server, not in this browser:
        a dealer opening a seller's link lands on the car's own page. */
     if (id) { location.replace("car.html?id=" + encodeURIComponent(id)); return; }
-    wrap.innerHTML = `<p class="muted">Auction not found. <a href="auctions.html" class="link">See live auctions →</a></p>`;
+    wrap.innerHTML = `<p class="muted">Auction not found. Online auctions open May 1, 2027. <a href="auctions.html" class="link">How auctions will work</a></p>`;
     return;
   }
   render(a);
@@ -548,14 +516,8 @@ function pageSell() {
     if (v && form[k]) form[k].value = v;
   });
   if (params.get("reserve") && form.reserve) form.reserve.value = params.get("reserve");
-  if (params.get("start") && form.startingBid) form.startingBid.value = params.get("start");
-
-  // Default the close to a week out at 8pm — auctions end when people are home.
-  if (form.closesAt && !form.closesAt.value) {
-    const d = new Date(Date.now() + 7 * 86400000);
-    d.setHours(20, 0, 0, 0);
-    form.closesAt.value = new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
-  }
+  /* Early access until auctions open on May 1, 2027: the seller gives the
+     car and a reserve; the closing time is set with them before launch. */
 
   /* Live estimate rail — updates as they type, so the reserve they
      pick is informed rather than a guess. */
@@ -711,19 +673,11 @@ function pageSell() {
       ["vin", T.vin], ["accidents", T.pick], ["lien", T.pick], ["timeline", T.pick],
       ["mileage", T.km], ["condition", T.pick], ["postal", T.postal],
       ["photos", (files) => (files && files.length) || f.vin.trim() ? "" : "Add at least one photo, or the VIN above."],
-      ["reserve", (v) => Number(v) > 0 ? "" : "Add the lowest bid you'd accept."],
-      ["startingBid", (v) => Number(v) > 0 ? "" : "Add where bidding starts."],
-      ["closesAt", (v) => v && new Date(v).getTime() > Date.now() ? "" : "Pick a closing time in the future."],
+      ["reserve", (v) => Number(v) > 0 ? "" : "Add the lowest price you'd accept."],
       ["name", T.name], ["email", T.email], ["phone", T.phone],
     ]);
     if (!ok) { if (sellErr) sellErr.textContent = "A few details are missing. They're marked above."; return; }
     const reserve = Number(f.reserve) || 0;
-    const startingBid = Number(f.startingBid) || 0;
-    if (startingBid > reserve) {
-      L.check(form, [["startingBid", () => "Your opening bid is above your reserve. Lower it, or raise the reserve."]]);
-      return;
-    }
-    const closesAt = new Date(f.closesAt);
     if (sellErr) sellErr.textContent = "";
     const btn = form.querySelector("button[type=submit]");
     btn.disabled = true; btn.textContent = "Sending your car…";
@@ -749,7 +703,7 @@ function pageSell() {
              vin: f.vin.replace(/\s/g, "").toUpperCase(), mileage: Number(String(f.mileage).replace(/[^\d]/g, "")),
              condition: f.condition, accidents: f.accidents, lien: f.lien },
       location: { place: from.place || "", province: from.province || "", postal: f.postal.trim().toUpperCase(), market: f.city || "" },
-      terms: { reserve, startingBid, closesAt: closesAt.toISOString() },
+      terms: { reserve, startingBid: 0, closesAt: "" },
       timeline: f.timeline, notes: (f.description || "").trim(),
       estimate: { bidLow: est.bidLow, bidHigh: est.bidHigh, tradeIn: est.tradeIn },
       dealers: (matched || []).slice(0, 10).map((d) => d.name).filter(Boolean),
@@ -758,63 +712,48 @@ function pageSell() {
       website: f.website || "",
     });
     if (!sent.ok) {
-      btn.disabled = false; btn.textContent = "Open the auction";
+      btn.disabled = false; btn.textContent = "Get early access";
       if (sent.error) { if (sellErr) sellErr.textContent = sent.error; }
       else if (sellErr) sellErr.textContent = "That didn't go through. Check your connection and try again, or email contact@listyourcar.ca.";
       return;
     }
 
-    // Kept in this browser too, so the seller's dashboard still works.
-    const auction = Store.addAuction({
-      make: f.make, model: f.model, trim: f.trim || "", year: Number(f.year),
-      mileage: Number(f.mileage) || 0, condition: f.condition, city: f.city,
-      postal: (f.postal || "").toUpperCase(),
-      reserve, startingBid, closesAt: closesAt.toISOString(),
-      description: f.description || `${f.year} ${f.make} ${f.model}. ${titleCase(String(f.condition).replace("-", " "))} condition, ${kms(f.mileage || 0)}.`,
-      photo: null, serverId: sent.id || null,
-      estimate: { low: est.bidLow, high: est.bidHigh, tradeIn: est.tradeIn },
-      name: f.name, email: f.email, phone: f.phone,
-      seller: f.name || "Private seller",
-    });
+    /* Not saved as a browser auction any more: there is no live auction
+       to show on the dashboard until auctions open. The listing itself is
+       stored on the server and has its own page for dealers. */
+    const carLink = sent.link ? `car.html?id=${sent.id}` : "";
+    const nowLink = `start.html?${new URLSearchParams({ path: "dealers", year: f.year, make: f.make, model: f.model, mileage: f.mileage, condition: f.condition })}`;
 
-    let invite = null;
-    try {
-      if (matched.length) invite = Store.addInvite({
-        auctionId: auction.id, vehicle: `${f.year} ${f.make} ${f.model}`, city: f.city, dealers: matched,
-      });
-    } catch (err) { console.warn("invite not saved:", err.message); }
-    const carLink = sent.link ? `car.html?id=${sent.id}` : `auction.html?id=${auction.id}`;
-
-    // Supply side: a listing created is the conversion that matters.
-    const runDays = Math.round((closesAt.getTime() - Date.now()) / 86400000);
+    // Supply side: a car on the list for the first auctions.
     window.Analytics?.track("auction_created", {
       city: f.city,
       make: String(f.make || "").toLowerCase(),
       reserve_band: window.Analytics.band(reserve),
-      run_days: runDays,
+      early_access: 1,
       reserve_vs_estimate: reserve > est.bidHigh ? "above-range"
         : reserve < est.bidLow ? "below-range" : "in-range",
     });
 
     $("#sell-wrap").innerHTML = `
       <div class="success-card">
-        <span class="eyebrow">Auction created</span>
-        <h1>${f.year} ${keepCase(f.make)} ${keepCase(f.model)} is live.</h1>
-        <p class="lead">Bidding opens at ${money(startingBid)} and closes ${closesAt.toLocaleString("en-CA", { weekday: "long", month: "long", day: "numeric", hour: "numeric", minute: "2-digit" }).replace(/\.$/, "")}. Nothing sells below your ${money(reserve)} reserve.</p>
+        <span class="eyebrow">Auction early access</span>
+        <h1>Your ${f.year} ${keepCase(f.make)} ${keepCase(f.model)} is on the list.</h1>
+        <p class="lead">Online auctions open May 1, 2027, and we'll be in touch before then. Nothing will sell below your ${money(reserve)} reserve.</p>
         <dl class="succ-figs">
-          <div><dt>Estimated to fetch</dt><dd>${money(est.bidLow)} – ${money(est.bidHigh)}</dd></div>
+          <div><dt>Estimated to fetch</dt><dd>${money(est.bidLow)} to ${money(est.bidHigh)}</dd></div>
           <div><dt>Your reserve</dt><dd>${money(reserve)}</dd></div>
-          <div><dt>Opening bid</dt><dd>${money(startingBid)}</dd></div>
+          <div><dt>Auctions open</dt><dd>May 1, 2027</dd></div>
         </dl>
-        ${sent.link ? `<p class="muted">Your car's page for dealers: <a class="link" href="${carLink}">${location.origin}/${carLink}</a>. Dealers see the car and photos, never your contact details or reserve.</p>` : ""}
-        <div id="matched-dealers"></div>
+        ${carLink ? `<p class="muted">Your car's page: <a class="link" href="${carLink}">${location.origin}/${carLink}</a>. It shows the car and photos, never your contact details or reserve.</p>` : ""}
+        <p class="muted">Don't want to wait for the auctions? Reach several buyers near you directly today: pick the dealers and send each one your car.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="${carLink}">View your car's page</a>
-          <a class="btn btn-ghost" href="dashboard.html">Go to dashboard</a>
+          <a class="btn btn-primary" href="${nowLink}">Find buyers now</a>
+          ${carLink ? `<a class="btn btn-ghost" href="${carLink}">View your car's page</a>` : ""}
         </div>
+        <div id="matched-dealers"></div>
       </div>`;
 
-    renderDealerPanel($("#matched-dealers"), matched, invite, f.city);
+    renderDealerPanel($("#matched-dealers"), matched, null, f.city);
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
 }
@@ -827,8 +766,8 @@ function renderDealerPanel(host, dealers, invite, citySlug) {
 
   if (!dealers || !dealers.length) {
     host.innerHTML = `<div class="demo-note"><strong>Dealer matching unavailable.</strong>
-      Your auction is live and accepting bids — we could not load the dealer network just now,
-      so the invitation list will be built when it recovers.</div>`;
+      Your car is on the list. We couldn't load the dealer network just now, so the dealers near
+      your car will be matched when it's back.</div>`;
     return;
   }
 
@@ -840,8 +779,8 @@ function renderDealerPanel(host, dealers, invite, citySlug) {
     <section class="dealers-panel">
       <div class="dealers-head">
         <div>
-          <span class="eyebrow">Invited to bid</span>
-          <h2>${dealers.length} ${dealers.length === 1 ? "dealership" : "dealerships"} invited to bid</h2>
+          <span class="eyebrow">Dealers near your car</span>
+          <h2>${dealers.length} ${dealers.length === 1 ? "dealership" : "dealerships"} to invite</h2>
           <p class="muted">${local === dealers.length
             ? `All ten are in ${sellerCity} itself, ordered by size — the rooftops with the volume to bid seriously on a car like yours.`
             : local
@@ -1009,7 +948,7 @@ function homeAuctions() {
         <div class="epv-gain">+${money(e.upside)} <span>Dealers bidding vs. a trade-in</span></div>
         ${rough}
         <a class="btn btn-primary hv-cta" href="${linkFor(c === EXAMPLE ? {} : c, "dealers")}">Send it to dealers near you</a>
-        <p class="hv-alt"><a href="sell.html?${new URLSearchParams(c === EXAMPLE ? {} : { year: c.year, make: c.make, model: c.model, ...(c.mileage ? { mileage: c.mileage } : {}), condition: c.condition, reserve: e.suggestedReserve, start: e.suggestedStart })}">List it for auction</a><span aria-hidden="true">&middot;</span><a href="${linkFor(c === EXAMPLE ? {} : c, "private")}">Sell it yourself</a></p>
+        <p class="hv-alt"><a href="sell.html?${new URLSearchParams(c === EXAMPLE ? {} : { year: c.year, make: c.make, model: c.model, ...(c.mileage ? { mileage: c.mileage } : {}), condition: c.condition, reserve: e.suggestedReserve })}">Auction early access</a><span aria-hidden="true">&middot;</span><a href="${linkFor(c === EXAMPLE ? {} : c, "private")}">Sell it yourself</a></p>
         <p class="hv-fine">Estimates from Ontario dealer listings, not offers. Real bids depend on trim, history and how the car looks in person.</p>`;
       if (html !== shown) { est.innerHTML = html; shown = html; }
       return { car: c, ready, e };
@@ -1129,7 +1068,7 @@ function pageAuctionDashboard() {
           </div>
           <a class="btn btn-sm btn-ghost" href="auction.html?id=${a.id}">View</a>
         </div>`;
-    }).join("") : `<p class="muted">No bids yet. <a href="auctions.html" class="link">Browse live auctions →</a></p>`;
+    }).join("") : `<p class="muted">No bids yet. Online auctions open May 1, 2027. <a href="auctions.html" class="link">How auctions will work</a></p>`;
   }
 
   /* — Dealer invitations raised by your listings — */
@@ -1235,19 +1174,12 @@ function pageDealers() {
   if (window.initDealerClaim) window.initDealerClaim();
   const box = $("#dealer-stats");
   if (!box) return;
-  const all = Store.allAuctions();
-  const live = all.filter((a) => a.status === "live");
-  const bidCounts = all.map((a) => (a.bids || []).length).filter((n) => n > 0);
-  const avgBids = bidCounts.length
-    ? (bidCounts.reduce((s, n) => s + n, 0) / bidCounts.length).toFixed(1)
-    : "—";
-  const cities = new Set(all.map((a) => a.city)).size;
-
+  const days = daysToLaunch();
   box.innerHTML = `
-    <span class="epv-label">The book right now</span>
-    <div class="epv-row"><span>Lots open</span><b>${live.length}</b></div>
-    <div class="epv-row"><span>Cities covered</span><b>${cities || D.CITIES.length}</b></div>
-    <div class="epv-row hi"><span>Avg. bids per lot</span><b>${avgBids}</b></div>
+    <span class="epv-label">Online auctions</span>
+    <div class="epv-row"><span>Auctions open</span><b>May 1, 2027</b></div>
+    ${days > 0 ? `<div class="epv-row"><span>Days to go</span><b>${days.toLocaleString("en-CA")}</b></div>` : ""}
+    <div class="epv-row hi"><span>Who bids</span><b>Dealers and everyday buyers</b></div>
     <div class="epv-gain">$0 <span>to register</span></div>`;
 }
 

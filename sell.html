@@ -3,31 +3,31 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sell your car at auction | listyourcar.ca</title>
-  <meta name="description" content="List your car for auction in minutes. Set your own reserve and closing time, see what it should fetch before you list, and let dealers and private buyers bid against each other." />
+  <title>Auction early access: sell your car at auction from May 1, 2027 | listyourcar.ca</title>
+  <meta name="description" content="Online car auctions open May 1, 2027, with dealers and everyday car buyers bidding. Get early access: tell us about your car and the lowest price you would take." />
   <link rel="canonical" href="https://listyourcar.ca/sell.html" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="listyourcar.ca" />
-  <meta property="og:title" content="Sell your car at auction" />
-  <meta property="og:description" content="Set your own reserve and closing time. Nothing sells below your number." />
+  <meta property="og:title" content="Auction early access" />
+  <meta property="og:description" content="Online car auctions open May 1, 2027. Get your car into the first ones, with your own reserve." />
   <meta property="og:url" content="https://listyourcar.ca/sell.html" />
   <meta property="og:image" content="https://listyourcar.ca/assets/cars/model3.jpg" />
   <meta property="og:image:width" content="960" />
   <meta property="og:image:height" content="498" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Sell your car at auction" />
-  <meta name="twitter:description" content="Set your own reserve and closing time. Nothing sells below your number." />
+  <meta name="twitter:title" content="Auction early access" />
+  <meta name="twitter:description" content="Online car auctions open May 1, 2027. Get your car into the first ones, with your own reserve." />
   <meta name="twitter:image" content="https://listyourcar.ca/assets/cars/model3.jpg" />
-  <link rel="stylesheet" href="css/styles.css?v=42" />
+  <link rel="stylesheet" href="css/styles.css?v=43" />
 </head>
 <body data-page="sell">
   <a class="skip" href="#sell-wrap">Skip to the content</a>
   <header class="site-header">
     <div class="container nav">
-      <div class="nav-brand"><a href="index.html" class="logo">List<span>Your</span>Car<span class="tld">.ca</span></a><span class="now-casting"><span class="live-dot"></span>Live bidding</span></div>
+      <div class="nav-brand"><a href="index.html" class="logo">List<span>Your</span>Car<span class="tld">.ca</span></a><span class="now-casting">Auctions open May 1</span></div>
       <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span><span></span></button>
       <nav class="nav-links">
-        <a href="auctions.html">Auctions</a>
+        <a href="auctions.html">Auctions <span class="nav-soon">May 1</span></a>
         <a href="find-buyers.html">Find Buyers</a>
         <a href="/">What's It Worth</a>
         <div class="nav-more">
@@ -39,7 +39,7 @@
               <a href="/skip-the-dealer/">Skip the dealer</a>
             </div>
             <div class="nm-group"><span class="nm-label">Buying</span>
-              <a href="auctions.html">Auctions</a>
+              <a href="auctions.html">Auctions (opening May 1)</a>
               <a href="find-buyers.html">Buyer map</a>
               <a href="/compare/">Compare dealers</a>
               <a href="/skip-the-dealer/#buyers">Buy from an owner</a>
@@ -58,9 +58,10 @@
 
   <main class="container section" id="sell-wrap">
     <div class="page-head">
-      <span class="eyebrow">List your car</span>
-      <h1>Set your terms. Let them bid.</h1>
-      <p class="lead narrow">You choose the reserve and the closing time. Nothing sells below your number — and everything above it is money the first offer wasn't going to give you.</p>
+      <span class="eyebrow">Auction early access</span>
+      <h1>Get your car into the first auctions.</h1>
+      <p class="lead narrow">Online auctions open May 1, 2027, with dealers and everyday car buyers bidding. Tell us about your car and the lowest price you'd take, and we'll be in touch before the first auctions open.</p>
+      <p class="muted narrow">Want offers sooner? You can <a class="link-inline" href="start.html?path=dealers">reach several buyers near you directly</a> today.</p>
     </div>
 
     <div class="sell-layout">
@@ -151,21 +152,13 @@
         </fieldset>
 
         <fieldset>
-          <legend><span class="index">02</span> Your terms</legend>
+          <legend><span class="index">02</span> Your reserve</legend>
           <div class="form-row">
-            <label>Reserve — your minimum accepted bid *
+            <label>Reserve: the lowest price you'd accept *
               <input type="number" name="reserve" required min="0" step="50" placeholder="24000" inputmode="numeric" />
-              <span class="field-note muted small">The car will not sell for less than this. Buyers see whether the reserve is met, but never the number.</span>
-            </label>
-            <label>Opening bid *
-              <input type="number" name="startingBid" required min="0" step="50" placeholder="18000" inputmode="numeric" />
-              <span class="field-note muted small">Where bidding starts. A low opener draws more bidders in early.</span>
+              <span class="field-note muted small">The car won't sell for less than this. Buyers will see whether the reserve is met, never the number.</span>
             </label>
           </div>
-          <label>Closing time *
-            <input type="datetime-local" name="closesAt" required />
-            <span class="field-note muted small">When the hammer falls. Evenings mid-week tend to draw the most active bidding.</span>
-          </label>
         </fieldset>
 
         <fieldset>
@@ -175,7 +168,7 @@
             <label>Email *<input type="email" name="email" required autocomplete="email" /></label>
           </div>
           <label>Phone *<input type="tel" name="phone" required placeholder="(555) 123-4567" autocomplete="tel" /></label>
-          <p class="muted small">Your details stay private until you accept a bid. The winning bidder gets them then — nobody else, ever.</p>
+          <p class="muted small">Your contact details stay private. Your car's page shows the car, the photos and the town, never your name, email, phone or reserve.</p>
         </fieldset>
 
         <fieldset>
@@ -183,7 +176,7 @@
           <div id="dealer-picker"></div>
         </fieldset>
 
-        <button type="submit" class="btn btn-primary btn-block">Open the auction</button>
+        <button type="submit" class="btn btn-primary btn-block">Get early access</button>
         <p class="flow-error" id="sell-error" role="alert"></p>
         <p class="form-note muted small">Your car gets its own page that you can send to dealers. Fields marked * are needed before it can go out.</p>
       </form>
@@ -192,7 +185,7 @@
         <div class="rail-card" id="sell-estimate"></div>
         <div class="rail-card rail-tips">
           <span class="eyebrow">Setting a reserve</span>
-          <p class="muted small">Set it too high and the car doesn't sell. Set it at the bottom of the estimate range and you protect yourself while letting the bidding do its work. Most sellers land within a few hundred dollars of our suggestion.</p>
+          <p class="muted small">Set it too high and the car doesn't sell. Set it at the bottom of the estimate range and you protect yourself while letting the bidding do its work.</p>
         </div>
       </aside>
     </div>
@@ -202,16 +195,16 @@
     <div class="footer-grid">
       <div>
         <a href="index.html" class="logo">List<span>Your</span>Car<span class="tld">.ca</span></a>
-        <p class="muted" style="margin-top:1rem;max-width:32ch">List your car, set your reserve, and let dealers and private buyers bid it up. Canada-wide.</p>
+        <p class="muted" style="margin-top:1rem;max-width:32ch">Reach the buyers near your car directly today. Online auctions, open to dealers and everyday buyers, start May 1, 2027.</p>
       </div>
-      <div><h4>Sell</h4><a href="/">What's my car worth</a><a href="sell.html">List for auction</a><a href="/sell-my-car/">Sell by city</a><a href="/skip-the-dealer/">Skip the dealer</a><a href="how-it-works.html">How it works</a></div>
-      <div><h4>Buy</h4><a href="auctions.html">Auctions</a><a href="find-buyers.html">Buyer map</a><a href="/used-car-dealers/">Used car dealers</a><a href="/compare/">Compare dealers</a><a href="/car-auctions/">Auctions by city</a><a href="dealers.html">For dealers</a></div>
+      <div><h4>Sell</h4><a href="/">What's my car worth</a><a href="sell.html">Auction early access</a><a href="/sell-my-car/">Sell by city</a><a href="/skip-the-dealer/">Skip the dealer</a><a href="how-it-works.html">How it works</a></div>
+      <div><h4>Buy</h4><a href="auctions.html">Auctions (opening May 1)</a><a href="find-buyers.html">Buyer map</a><a href="/used-car-dealers/">Used car dealers</a><a href="/compare/">Compare dealers</a><a href="/car-auctions/">Auctions by city</a><a href="dealers.html">For dealers</a></div>
       <div><h4>Values</h4><a href="/what-is-my-car-worth/">Car values by model</a><a href="/credits.html">Photo credits</a><a href="about.html">About</a><a href="contact.html">Contact</a></div>
     </div>
     <div class="footer-bottom"><p>&copy; <span id="year"></span> listyourcar.ca — All rights reserved.</p></div>
   </footer>
 
-  <script src="js/data.js?v=37"></script>
+  <script src="js/data.js?v=43"></script>
   <script src="js/auction-data.js?v=37"></script>
   <script src="js/valuation.js?v=42"></script>
   <script src="js/store.js?v=37"></script>
@@ -221,7 +214,7 @@
   <script src="js/app.js?v=38"></script>
   <script src="js/dealers.js?v=37"></script>
   <script src="js/dealer-picker.js?v=37"></script>
-  <script src="js/auction.js?v=42"></script>
+  <script src="js/auction.js?v=43"></script>
   <script src="js/locator.js?v=37"></script>
 </body>
 </html>

@@ -147,7 +147,10 @@ export default async (req) => {
   ].filter((r) => r && r[1]);
   const contact = [["Name", name], ["Email", email], ["Phone", phone]].filter((r) => r[1]);
 
-  const headline = kind === "auction" ? "New auction listing" : "New request for dealer offers";
+  /* Auctions open May 1, 2027: until then sell.html sends no closing
+     time, and the listing is early access for the first auctions. */
+  const early = kind === "auction" && !when(terms.closesAt);
+  const headline = kind === "auction" ? (early ? "Auction early access (auctions open May 1, 2027)" : "New auction listing") : "New request for dealer offers";
   const subject = `${test ? "[TEST] " : ""}${headline}: ${vehicle}${km(car.mileage) ? " · " + km(car.mileage) : ""}${place ? " · " + place : ""}`;
   const pad = Math.max(...rows.concat(contact).map((r) => r[0].length)) + 2;
   const line = ([k, v]) => (k + ":").padEnd(pad) + v;

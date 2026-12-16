@@ -2,19 +2,19 @@
 
 > Canada's place to see what your car is worth and let dealers bid on it, instead of taking the first trade-in offer. For private owners selling a car anywhere in Canada, and for the dealerships that buy from them.
 
-The home page is a free value estimate: enter the year, make, model, kilometres and condition to see what a shopper pays a dealer, what a private sale brings, what dealers should bid against each other and what a typical trade-in offer looks like. It starts from what Ontario dealers list the same model year for (listings for 51 common models, read in December 2026) and adjusts for kilometres and condition; the site calls it an estimate, not an offer. From there an owner can list the car for auction with their own reserve and closing time, send it to the dealers near them who buy that kind of car, or sell it privately. The estimate, the dealer finder and private listings are free, and there is no charge to list at auction. Dealers pay nothing to be listed, to receive seller requests or to bid. Contact: contact@listyourcar.ca or the form at https://listyourcar.ca/contact.html.
+The home page is a free value estimate: enter the year, make, model, kilometres and condition to see what a shopper pays a dealer, what a private sale brings, what dealers should bid against each other and what a typical trade-in offer looks like. It starts from what Ontario dealers list the same model year for (listings for 51 common models, read in December 2026) and adjusts for kilometres and condition; the site calls it an estimate, not an offer. From there an owner can send it to the dealers near them who buy that kind of car, reaching several buyers directly, or sell it privately. Online auctions open May 1, 2027, with dealers and everyday car buyers bidding above the owner's own reserve; owners can get early access now. The estimate, the dealer finder and private listings are free, and there is no charge to list at auction. Dealers pay nothing to be listed, to receive seller requests or to bid. Contact: contact@listyourcar.ca or the form at https://listyourcar.ca/contact.html.
 
 ## What's it worth
-- [What's my car worth? (home page)](https://listyourcar.ca/): free estimate of four prices for one car, then a button to send it to dealers near you to bid
+- [What's my car worth? (home page)](https://listyourcar.ca/): free estimate of four prices for one car, then a button to send it to dealers near you; also the two ways to sell: reach several buyers directly now, online auctions from May 1, 2027
 - [Get started](https://listyourcar.ca/start.html): find out what your car is worth, or pick the dealers near you who buy your kind of car and send it to all of them in a few steps
-- [How it works](https://listyourcar.ca/how-it-works.html): start with the number, then get dealers bidding, run an auction or sell privately; also how the site ranks dealers and what that ranking leaves out
+- [How it works](https://listyourcar.ca/how-it-works.html): start with the number, then reach several dealers directly or sell privately, or from May 1, 2027 sell at online auction; also how the site ranks dealers and what that ranking leaves out
 - [Car values by model](https://listyourcar.ca/what-is-my-car-worth/): Canadian used-car values by make and model, trade-in value against what competitive bidding should get you, by year, distance and condition
 
-## Auctions
-- [Live auctions](https://listyourcar.ca/auctions.html): private Canadian cars sold to the highest bidder at a fixed closing time; every bid is public and every reserve is disclosed
-- [List for auction](https://listyourcar.ca/sell.html): list a car with your own reserve and closing time, see what it should fetch first, and let dealers and private buyers bid against each other
-- [Auctions by city](https://listyourcar.ca/car-auctions/): car auctions in eight major markets, with disclosed reserves and fixed closing times
-- [Sell by city](https://listyourcar.ca/sell-my-car/): selling by auction in Toronto, Vancouver, Montreal, Calgary, Ottawa, Edmonton, Winnipeg or Halifax
+## Auctions (open May 1, 2027)
+- [Online auctions](https://listyourcar.ca/auctions.html): online car auctions open May 1, 2027; dealers bid online and so can everyday car buyers, each car has a reserve and a fixed closing time; dealers can register now and everyday buyers can sign up to hear when auctions open
+- [Auction early access](https://listyourcar.ca/sell.html): give your car's details and your reserve to be in the first auctions; until then the site lets you reach several buyers directly
+- [Auctions by city](https://listyourcar.ca/car-auctions/): car auctions in eight major markets, opening May 1, 2027
+- [Sell by city](https://listyourcar.ca/sell-my-car/): selling in Toronto, Vancouver, Montreal, Calgary, Ottawa, Edmonton, Winnipeg or Halifax, directly to dealers now or at auction from May 1, 2027
 - [Skip the dealer](https://listyourcar.ca/skip-the-dealer/): sell straight to a private buyer or buy from the owner: trade-in, dealers bidding and a private sale side by side, checks before any money moves, and private-sale paperwork by province
 
 ## Find Buyers

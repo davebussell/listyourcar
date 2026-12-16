@@ -13,7 +13,7 @@ const CITIES = [
   {
     slug: "toronto", name: "Toronto", region: "Greater Toronto Area",
     province: "ON", provinceName: "Ontario", lat: 43.6532, lon: -79.3832, tz: "America/Toronto",
-    market: "The deepest used-car market in the country, and the most competitive bidding on this platform. Trucks and AWD SUVs move fastest; commuter sedans draw the widest dealer interest.",
+    market: "The deepest used-car market in the country. Trucks and AWD SUVs move fastest; commuter sedans draw the widest dealer interest.",
     paperwork: "Ontario requires the seller to buy a Used Vehicle Information Package (UVIP) from ServiceOntario and give it to the buyer — it is not optional. The buyer needs a Safety Standards Certificate to plate the car, and pays retail sales tax at registration on the greater of the purchase price or the province's wholesale value.",
     tip: "Order the UVIP before your auction closes. Having it in hand on closing day is the difference between handing over keys that week and chasing paperwork for ten days.",
   },
@@ -41,7 +41,7 @@ const CITIES = [
   {
     slug: "edmonton", name: "Edmonton", region: "Edmonton",
     province: "AB", provinceName: "Alberta", lat: 53.5461, lon: -113.4938, tz: "America/Edmonton",
-    market: "Work trucks, fleet-spec pickups and 4x4s dominate. Winter-ready vehicles with block heaters and good rubber consistently beat their estimate here.",
+    market: "Work trucks, fleet-spec pickups and 4x4s dominate. Winter-ready vehicles with block heaters and good rubber stand out here.",
     paperwork: "Alberta charges no provincial sales tax on private vehicle sales. A registry agent completes the transfer; bring photo ID, the signed bill of sale and the registration.",
     tip: "Include photos of the undercarriage. Northern buyers look for rust first and bid harder when they can see there isn't any.",
   },

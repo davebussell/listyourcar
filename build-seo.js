@@ -23,7 +23,7 @@ const { estimateValue } = window.LYC_VAL;
 
 const ROOT = __dirname;
 const ORIGIN = "https://listyourcar.ca";
-const V = 42;
+const V = 43;
 const THIS_YEAR = new Date().getFullYear();
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -71,10 +71,10 @@ ${jsonld.map((j) => `<script type="application/ld+json">${j}</script>`).join("\n
   <a class="skip" href="#main">Skip to the content</a>
 <header class="site-header">
   <div class="container nav">
-    <div class="nav-brand"><a href="/index.html" class="logo">List<span>Your</span>Car<span class="tld">.ca</span></a><span class="now-casting"><span class="live-dot"></span>Live bidding</span></div>
+    <div class="nav-brand"><a href="/index.html" class="logo">List<span>Your</span>Car<span class="tld">.ca</span></a><span class="now-casting">Auctions open May 1</span></div>
     <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span><span></span></button>
     <nav class="nav-links">
-      <a href="/auctions.html">Auctions</a>
+      <a href="/auctions.html">Auctions <span class="nav-soon">May 1</span></a>
       <a href="/find-buyers.html">Find Buyers</a>
       <a href="/">What's It Worth</a>
       <div class="nav-more">
@@ -86,7 +86,7 @@ ${jsonld.map((j) => `<script type="application/ld+json">${j}</script>`).join("\n
             <a href="/skip-the-dealer/">Skip the dealer</a>
           </div>
           <div class="nm-group"><span class="nm-label">Buying</span>
-            <a href="/auctions.html">Auctions</a>
+            <a href="/auctions.html">Auctions (opening May 1)</a>
             <a href="/find-buyers.html">Buyer map</a>
             <a href="/compare/">Compare dealers</a>
             <a href="/skip-the-dealer/#buyers">Buy from an owner</a>
@@ -109,10 +109,10 @@ ${body}
   <div class="footer-grid">
     <div>
       <a href="/index.html" class="logo">List<span>Your</span>Car<span class="tld">.ca</span></a>
-      <p class="muted" style="margin-top:1rem;max-width:32ch">List your car, set your reserve, and let dealers and private buyers bid it up. Canada-wide.</p>
+      <p class="muted" style="margin-top:1rem;max-width:32ch">Reach the buyers near your car directly today. Online auctions, open to dealers and everyday buyers, start May 1, 2027.</p>
     </div>
-    <div><h4>Sell</h4><a href="/">What's my car worth</a><a href="/sell.html">List for auction</a><a href="/sell-my-car/">Sell by city</a><a href="/skip-the-dealer/">Skip the dealer</a><a href="/how-it-works.html">How it works</a></div>
-    <div><h4>Buy</h4><a href="/auctions.html">Auctions</a><a href="/find-buyers.html">Buyer map</a><a href="/used-car-dealers/">Used car dealers</a><a href="/compare/">Compare dealers</a><a href="/car-auctions/">Auctions by city</a><a href="/dealers.html">For dealers</a></div>
+    <div><h4>Sell</h4><a href="/">What's my car worth</a><a href="/sell.html">Auction early access</a><a href="/sell-my-car/">Sell by city</a><a href="/skip-the-dealer/">Skip the dealer</a><a href="/how-it-works.html">How it works</a></div>
+    <div><h4>Buy</h4><a href="/auctions.html">Auctions (opening May 1)</a><a href="/find-buyers.html">Buyer map</a><a href="/used-car-dealers/">Used car dealers</a><a href="/compare/">Compare dealers</a><a href="/car-auctions/">Auctions by city</a><a href="/dealers.html">For dealers</a></div>
     <div><h4>Values</h4><a href="/what-is-my-car-worth/">Car values by model</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></div>
   </div>
   <div class="footer-bottom"><p>&copy; <span id="year"></span> listyourcar.ca — All rights reserved.</p></div>
@@ -192,10 +192,10 @@ CITIES_LOOP: for (const c of D.CITIES) {
   <div class="page-head">
     <span class="eyebrow">${esc(c.province)} · ${esc(c.region)}</span>
     <h1>Sell your car in ${esc(c.name)}</h1>
-    <p class="lead narrow">Skip the lowball trade-in. List your car, set a reserve and a closing time, and let verified ${esc(c.name)} dealers and private buyers bid against each other until the clock runs out.</p>
+    <p class="lead narrow">Skip the lowball trade-in. Reach several ${esc(c.name)} dealers directly today, or get on the list for online auctions opening May 1, 2027, where dealers and everyday car buyers bid until your closing time.</p>
     <div class="hero-actions">
       <a class="btn btn-primary" href="/?city=${c.slug}">What's my car worth?</a>
-      <a class="btn btn-ghost" href="/sell.html?city=${c.slug}">List it for auction</a>
+      <a class="btn btn-ghost" href="/start.html?path=dealers">Find buyers now</a>
     </div>
   </div>
 
@@ -217,9 +217,21 @@ CITIES_LOOP: for (const c of D.CITIES) {
   <section class="seo-block">
     <span class="index">02</span>
     <div>
-      <h2>Live auctions in ${esc(c.name)}</h2>
-      <div class="ac-grid" id="city-auctions"></div>
-      <p class="muted small" id="city-auctions-note"></p>
+      <h2>Two ways to sell in ${esc(c.name)}</h2>
+      <div class="two-paths">
+        <article class="tp-card is-now">
+          <span class="tp-when">Now</span>
+          <h3>Reach several buyers directly</h3>
+          <p>Pick the ${esc(c.name)} dealers who buy your kind of car and send each one the same message with your car's details. Their replies come straight to you.</p>
+          <div class="hero-actions"><a class="btn btn-primary" href="/start.html?path=dealers">Find buyers for my car</a></div>
+        </article>
+        <article class="tp-card is-soon">
+          <span class="tp-when">From May 1, 2027</span>
+          <h3>Online auctions</h3>
+          <p>Set a reserve and a closing time. Dealers bid online, and so can everyday car buyers. Get on the list now to be in the first auctions.</p>
+          <div class="hero-actions"><a class="btn btn-ghost" href="/sell.html?city=${c.slug}">Auction early access</a></div>
+        </article>
+      </div>
     </div>
   </section>
 
@@ -236,11 +248,11 @@ CITIES_LOOP: for (const c of D.CITIES) {
   <section class="seo-block">
     <span class="index">04</span>
     <div>
-      <h2>How it works</h2>
+      <h2>How auctions will work, from May 1, 2027</h2>
       <div class="steps">
         <div class="step"><span class="index">01</span><h3>Check the number</h3><p>Free Smart Estimate: trade-in value, auction range, and the gap between them.</p></div>
         <div class="step"><span class="index">02</span><h3>Set your terms</h3><p>Your reserve is the floor. Below it, nothing sells and nothing is owed.</p></div>
-        <div class="step"><span class="index">03</span><h3>Let them compete</h3><p>${esc(c.name)} dealers and private buyers bid in the open until your closing time.</p></div>
+        <div class="step"><span class="index">03</span><h3>Let them compete</h3><p>${esc(c.name)} dealers and everyday car buyers bid online until your closing time.</p></div>
         <div class="step"><span class="index">04</span><h3>Close and hand over</h3><p>Clear the reserve and it's a sale. You deal with the buyer directly.</p></div>
       </div>
     </div>
@@ -262,7 +274,7 @@ CITIES_LOOP: for (const c of D.CITIES) {
   shell({
     file: `sell-my-car/${c.slug}/index.html`,
     title: `Sell your car in ${c.name} — dealers bid, you set the reserve | listyourcar.ca`,
-    desc: `Sell your car in ${c.name} by auction. Dealers and private buyers bid against each other; you set the reserve and the closing time. Free estimate first — see what it should fetch.`,
+    desc: `Sell your car in ${c.name}: reach several dealers directly today, or sell at online auction from May 1, 2027, with dealers and everyday car buyers bidding above your reserve. Free estimate first.`,
     canonical: `${ORIGIN}/sell-my-car/${c.slug}/`,
     dataPage: "city",
     dataAttrs: ` data-city="${c.slug}"`,
@@ -285,19 +297,18 @@ for (const c of D.CITIES) {
   <div class="page-head">
     <span class="eyebrow">${esc(c.province)} · ${esc(c.region)}</span>
     <h1>Car auctions in ${esc(c.name)}</h1>
-    <p class="lead narrow">Private cars listed by the people who own them, with a disclosed reserve and a hard closing time. No wholesale middleman, and no buyer's premium guesswork — you see every competing bid.</p>
+    <p class="lead narrow">Online car auctions open May 1, 2027: private ${esc(c.name)} cars listed by the people who own them, each with a reserve and a set closing time, and dealers and everyday car buyers bidding online.</p>
     <div class="hero-actions">
-      <a class="btn btn-primary" href="/auctions.html?city=${c.slug}">Browse live lots</a>
-      <a class="btn btn-ghost" href="/dealers.html">Register as a dealer</a>
+      <a class="btn btn-primary" href="/dealers.html#claim">Register as a dealer</a>
+      <a class="btn btn-ghost" href="/auctions.html#buyers">Hear when auctions open</a>
     </div>
   </div>
 
   <section class="seo-block">
     <span class="index">01</span>
     <div>
-      <h2>Open now in ${esc(c.name)}</h2>
-      <div class="ac-grid" id="city-auctions"></div>
-      <p class="muted small" id="city-auctions-note"></p>
+      <h2>Opening May 1, 2027</h2>
+      <p class="muted">The first ${esc(c.name)} auctions open on May 1, 2027. Dealers can register now to be ready to bid from day one, and everyday car buyers can leave an email to hear when the first auctions open. Selling before then? You can already <a class="link-inline" href="/start.html?path=dealers">reach several buyers directly</a>.</p>
     </div>
   </section>
 
@@ -312,7 +323,7 @@ for (const c of D.CITIES) {
   <section class="seo-block">
     <span class="index">03</span>
     <div>
-      <h2>How bidding works</h2>
+      <h2>How bidding will work</h2>
       <div class="steps">
         <div class="step"><span class="index">01</span><h3>Every bid is public</h3><p>Amount, bidder type and timestamp. Dealers bid under their business name.</p></div>
         <div class="step"><span class="index">02</span><h3>Reserve is disclosed</h3><p>You always know whether the seller's floor has been cleared — before you bid.</p></div>
@@ -340,7 +351,7 @@ for (const c of D.CITIES) {
   shell({
     file: `car-auctions/${c.slug}/index.html`,
     title: `Car auctions in ${c.name} — bid on private inventory | listyourcar.ca`,
-    desc: `Live car auctions in ${c.name}. Private-seller vehicles with disclosed reserves and a fixed closing time. Every bid public, dealers and private buyers competing.`,
+    desc: `Car auctions in ${c.name} open May 1, 2027. Private-seller vehicles with a reserve and a fixed closing time, with dealers and everyday car buyers bidding online.`,
     canonical: `${ORIGIN}/car-auctions/${c.slug}/`,
     dataPage: "city",
     dataAttrs: ` data-city="${c.slug}"`,
@@ -404,7 +415,7 @@ for (const [make, model] of MODELS) {
     <p class="lead narrow">A ${refYear} ${esc(make)} ${esc(model)} in good condition with average distance is worth about <strong>${money(sample.tradeIn)}</strong> on trade-in — but should fetch <strong>${money(sample.bidLow)}–${money(sample.bidHigh)}</strong> when dealers and private buyers bid against each other. That gap is roughly ${money(sample.upside)}.</p>
     <div class="hero-actions">
       <a class="btn btn-primary" href="/?make=${encodeURIComponent(make)}&model=${encodeURIComponent(model)}">Value my ${esc(model)}</a>
-      <a class="btn btn-ghost" href="/sell.html?make=${encodeURIComponent(make)}&model=${encodeURIComponent(model)}">Sell it at auction</a>
+      <a class="btn btn-ghost" href="/start.html?path=dealers&make=${encodeURIComponent(make)}&model=${encodeURIComponent(model)}">Find buyers now</a>
     </div>
   </div>
 
@@ -507,7 +518,7 @@ function indexPage({ file, title, desc, canonical, h1, lead, eyebrow, items, ext
     <h2>Start with what it's worth.</h2>
     <div class="hero-actions" style="justify-content:center">
       <a class="btn btn-primary" href="/">Get my Smart Estimate</a>
-      <a class="btn btn-ghost" href="/auctions.html">See live auctions</a>
+      <a class="btn btn-ghost" href="/auctions.html">Auctions open May 1, 2027</a>
     </div>
   </section>
 </main>`;
@@ -518,10 +529,10 @@ function indexPage({ file, title, desc, canonical, h1, lead, eyebrow, items, ext
 indexPage({
   file: "sell-my-car/index.html",
   title: "Sell my car — by city, across Canada | listyourcar.ca",
-  desc: "Sell your car by auction in Toronto, Vancouver, Montreal, Calgary, Ottawa, Edmonton, Winnipeg or Halifax. Dealers and private buyers bid; you set the reserve.",
+  desc: "Sell your car in Toronto, Vancouver, Montreal, Calgary, Ottawa, Edmonton, Winnipeg or Halifax: reach several dealers directly today, or at online auction from May 1, 2027.",
   canonical: `${ORIGIN}/sell-my-car/`,
   eyebrow: "By city", h1: "Sell your car, wherever you are",
-  lead: "Pick your city for local market conditions, the provincial paperwork you'll need, and the dealers bidding there.",
+  lead: "Pick your city for local market conditions, the provincial paperwork you'll need, and the dealers who buy there.",
   items: D.CITIES.map((c) => `<a class="idx-card" href="/sell-my-car/${c.slug}/">
     <span class="idx-name">${esc(c.name)}</span>
     <span class="idx-meta">${esc(c.province)} · ${esc(c.region)}</span>
@@ -531,10 +542,10 @@ indexPage({
 indexPage({
   file: "car-auctions/index.html",
   title: "Car auctions in Canada — by city | listyourcar.ca",
-  desc: "Live car auctions across Canada. Private-seller inventory with disclosed reserves and fixed closing times, in eight major markets.",
+  desc: "Online car auctions across Canada open May 1, 2027. Private-seller cars with a reserve and a fixed closing time, with dealers and everyday car buyers bidding, in eight major markets.",
   canonical: `${ORIGIN}/car-auctions/`,
   eyebrow: "By city", h1: "Car auctions across Canada",
-  lead: "Private cars, disclosed reserves, a hard closing time, and every bid in the open. Choose your market.",
+  lead: "Online auctions open May 1, 2027: private cars, a reserve on every one, a set closing time, and dealers and everyday car buyers bidding. Choose your market.",
   items: D.CITIES.map((c) => `<a class="idx-card" href="/car-auctions/${c.slug}/">
     <span class="idx-name">${esc(c.name)}</span>
     <span class="idx-meta">${esc(c.province)} · ${esc(c.region)}</span>
@@ -664,10 +675,10 @@ const guides = require("./seo-dealer-guides.js")({ ROOT, ORIGIN, shell, track, e
     <span class="index">03</span>
     <div>
       <h2>Buying from an owner</h2>
-      <p class="muted">Every listing made here shows the asking price against our estimate for that car, and lets you email, call or text the owner — whichever they've allowed — or send an offer in one step. You can also bid on live auctions, where private buyers compete on equal terms with dealers.</p>
+      <p class="muted">Every listing made here shows the asking price against our estimate for that car, and lets you email, call or text the owner — whichever they've allowed — or send an offer in one step. From May 1, 2027, you'll also be able to bid in online auctions, where everyday buyers bid alongside dealers.</p>
       <div class="ud-prov"><h3>Before any money moves</h3><p class="muted">Check for a lien — a car sold with money owing can be repossessed from the new owner, and a vehicle history report includes a lien search. Have a mechanic you choose inspect it. See the car, the seller's ID and the ownership papers before paying anything, and never send a deposit for a car you haven't seen. Pay by bank draft or a transfer you can confirm with your own bank, and get a signed bill of sale.</p></div>
       <div class="hero-actions">
-        <a class="btn btn-ghost" href="/auctions.html">Browse live auctions</a>
+        <a class="btn btn-ghost" href="/auctions.html#buyers">Hear when auctions open</a>
         <a class="btn btn-ghost" href="/">Check what a car is worth</a>
       </div>
     </div>
