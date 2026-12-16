@@ -125,3 +125,6 @@ The GA4 tag is in the page source; Netlify's snippet injection adds Clarity only
 - "Send it to dealers near you" opens start.html?path=dealers with year, make, model, mileage and condition; start.js now
   takes condition from the URL. The old "Smart Estimate" section is now "Where the numbers come from".
 - Cache versions: build-seo.js V=41; styles, valuation and auction at ?v=41 everywhere.
+
+## Deploy log
+- 2026-12-16: dealers.html?dealer=ID#claim opens that dealer's own claim card (branch dealer-verify-link, for verify-your-listing emails), dealer-claim.js ?v=38. Git deploy `6b2205f6ddfdeabb89a5906b` from `27ac194`. Checked locally at 375 and 1280 (one h1, no sideways scroll, no script errors; ?dealer=d0 opens HGrégoire's card); live serves v=38.
