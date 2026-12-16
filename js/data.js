@@ -50,7 +50,7 @@ const CITIES = [
     province: "ON", provinceName: "Ontario", lat: 45.4215, lon: -75.6972, tz: "America/Toronto",
     market: "Steady, well-maintained government-town stock. Bidders here favour low-distance sedans and compact SUVs, and cross-river Quebec buyers add to the pool.",
     paperwork: "Ontario requires the seller to provide a Used Vehicle Information Package (UVIP) from ServiceOntario. The buyer needs a Safety Standards Certificate to plate the vehicle and pays retail sales tax at registration on the greater of the price paid or the province's wholesale value.",
-    tip: "Ottawa auctions draw Quebec bidders. If yours wins, the car leaves the province — factor the extra transfer steps into your handover plan.",
+    tip: "Ottawa sales often draw Quebec buyers. If yours goes to one, the car leaves the province, so factor the extra transfer steps into your handover plan.",
   },
   {
     slug: "winnipeg", name: "Winnipeg", region: "Winnipeg",

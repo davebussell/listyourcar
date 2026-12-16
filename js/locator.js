@@ -249,9 +249,9 @@ const Locator = (() => {
               (l.rural && l.precision === "district"
                 ? '<span class="loc-market">Placed to the postal district only — enter the full code for an exact match</span>'
                 : "") +
-              (l.market ? '<span class="loc-market">Auctions filed under ' + l.market.name + "</span>" : "") +
+              (l.market ? '<span class="loc-market">Nearest market: ' + l.market.name + "</span>" : "") +
             "</p>"
-          : '<p class="muted small">Set it once and the whole site follows — the auction book opens on your market, and listing a car knows where it is.</p>') +
+          : '<p class="muted small">Set it once and the whole site follows: dealers near you come first, and selling a car knows where it is.</p>') +
 
         '<div class="loc-actions">' +
           '<button type="button" class="btn btn-primary btn-sm" id="loc-detect">' +

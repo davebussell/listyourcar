@@ -402,7 +402,7 @@ const StartFlow = (() => {
         <ol class="flow-dealers">${rows}</ol>
 
         <div class="flow-after">
-          <p class="muted">Would rather they compete in the open, against private buyers too? <a class="link-inline" href="/sell.html">List it as an auction with a reserve →</a></p>
+          <p class="muted">Want dealers and everyday car buyers bidding against each other? Online auctions open May 1, 2027. <a class="link-inline" href="/sell.html">Get auction early access →</a></p>
         </div>`, { wide: true });
     },
   };
