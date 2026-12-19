@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Find Buyers pilot | List Your Car</title>
+<link rel="stylesheet" href="/css/styles.css">
+<style>
+body{margin:0}.pilot{width:min(44rem,calc(100% - 2rem));margin:2rem auto 4rem}.pilot form,.pilot ol{margin-block:1.25rem}.pilot label{display:block;font-weight:600;margin-top:1rem}.pilot input{width:100%;box-sizing:border-box;margin-top:.3rem;padding:.6rem;color:#222;background:#fff;border:1px solid #64748b;border-radius:.35rem}.pilot button{margin-top:.75rem}.pilot input:focus-visible,.pilot button:focus-visible,.pilot a:focus-visible{outline:3px solid currentColor;outline-offset:3px}.pilot li{margin-top:.85rem}.pilot [hidden]{display:none}
+</style>
+<script src="/js/verified-matches.js" defer></script>
+</head>
+<body>
+<main class="pilot">
+<p><a href="/">List Your Car</a> / Find Buyers pilot</p>
+<h1>Find potential buyers near you</h1>
+<p>See how many dealerships may fit your car within 150 km. Verify your email to see the closest names, estimated distances and why each was matched.</p>
+<p>These are directory matches, not dealer offers or confirmed buying capacity. Distances use approximate postal district locations, not driving routes.</p>
+<form id="search">
+<label for="area">First three characters of your Canadian postal code</label>
+<input id="area" name="area" required maxlength="3" autocomplete="off" placeholder="K1A">
+<label for="make">Car make</label>
+<input id="make" name="make" required maxlength="49" placeholder="Toyota">
+<button type="submit" class="btn btn-primary">Check nearby matches</button>
+</form>
+<p id="message" role="status" aria-live="polite"></p>
+<div id="gate" hidden>
+<p>We use your email to verify access and keep a short pilot record of verified searches. We don’t subscribe you to marketing or send your email or vehicle details to dealers.</p>
+<form id="send">
+<label for="email">Email address</label>
+<input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
+<button type="submit" class="btn btn-primary">Email me a code</button>
+</form>
+<form id="verify" hidden>
+<label for="code">Six-digit code</label>
+<input id="code" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required>
+<button type="submit" class="btn btn-primary">Verify and show buyers</button>
+</form>
+</div>
+<section id="results" hidden aria-labelledby="matches-title">
+<h2 id="matches-title" tabindex="-1">Nearest dealer matches</h2>
+<p id="snapshot"></p>
+<ol id="matches"></ol>
+<button id="logout" type="button" class="btn">Sign out of the pilot</button>
+</section>
+<noscript><p>Enable JavaScript to use this pilot.</p></noscript>
+</main>
+</body>
+</html>

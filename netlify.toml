@@ -99,3 +99,10 @@
 # Functions: send-to-dealers emails opted-in dealers (see the file's header).
 [functions]
   directory = "netlify/functions"
+
+# Keep test sources off the published pilot and limit function calls before execution.
+[[redirects]]
+  from = "/tests/*"
+  to = "/404.html"
+  status = 404
+  force = true
