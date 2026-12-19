@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Find Buyers pilot | List Your Car</title>
+<link rel="stylesheet" href="/css/styles.css">
+<style>
+body{margin:0}.pilot{width:min(44rem,calc(100% - 2rem));margin:2rem auto 4rem}.pilot form,.pilot ol{margin-block:1.25rem}.pilot label{display:block;font-weight:600;margin-top:1rem}.pilot input{width:100%;box-sizing:border-box;margin-top:.3rem;padding:.6rem;color:#222;background:#fff;border:1px solid #64748b;border-radius:.35rem}.pilot button{margin-top:.75rem}.pilot input:focus-visible,.pilot button:focus-visible,.pilot a:focus-visible{outline:3px solid currentColor;outline-offset:3px}.pilot li{margin-top:.85rem}.pilot [hidden]{display:none}
+.pilot .btn{white-space:normal;max-width:100%}.pilot a{text-decoration:underline;text-underline-offset:3px}
+.pilot ol{padding-left:1.5rem}.pilot li{border-bottom:1px solid var(--line);padding-bottom:.75rem;overflow-wrap:anywhere}
+.pilot summary{cursor:pointer;padding:.5rem 0}.pilot details p{margin:.4rem 0}.pilot details a{display:block;padding-block:.5rem}
+.pilot summary:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+</style>
+<script src="/js/verified-matches.js" defer></script>
+</head>
+<body>
+<main class="pilot" data-clarity-mask="true">
+<p><a href="/">List Your Car</a> / Find Buyers pilot</p>
+<button id="logout" type="button" class="btn btn-sm" hidden>Sign out of the pilot</button>
+<h1>Find potential buyers near you</h1>
+<p>See how many dealerships may fit your car within 150 km. Verify your email to see the closest names, estimated distances and why each was matched.</p>
+<p>Each match comes from the dealer directory. Contact the dealer to confirm current interest. We look up your three-character postal district with Zippopotam.us and estimate straight-line distances.</p>
+<form id="search">
+<label for="area">First three characters of your Canadian postal code</label>
+<input id="area" name="area" required maxlength="3" autocomplete="off" placeholder="K1A">
+<label for="make">Car make</label>
+<input id="make" name="make" required maxlength="49" placeholder="Toyota">
+<button type="submit" class="btn btn-primary">Check nearby matches</button>
+</form>
+<p id="message" role="status" aria-live="polite"></p>
+<div id="gate" hidden>
+<p class="muted small"><strong>Use of protected results:</strong> Signing in gives you access to these results to find buyers for your own vehicle. It does not give you permission to scrape or otherwise access protected results automatically, harvest data, copy it in bulk, redistribute or resell it, or use it to train models. Ask List Your Car for permission first. This does not limit your rights under applicable law or change your rights in your own materials or anyone else’s rights in theirs.</p>
+<p>Free sign-in lasts 30 minutes. We keep your email and last verified search time for seven days after your latest search. We count searches, repeat use, dealer views, website clicks and reported contacts. We don’t subscribe you to marketing or send your email or vehicle details to dealers.</p>
+<form id="send">
+<label for="email">Email address</label>
+<input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
+<button type="submit" class="btn btn-primary">Email me a code</button>
+</form>
+<form id="verify" hidden>
+<label for="code">Six-digit code</label>
+<input id="code" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required>
+<button type="submit" class="btn btn-primary">Verify and show buyers</button>
+</form>
+</div>
+<section id="results" hidden aria-labelledby="matches-title">
+<h2 id="matches-title" tabindex="-1">Nearest dealer matches</h2>
+<p id="snapshot"></p>
+<p>Open a dealer to see why it matched. You decide whether to visit its website or contact it. If you already reached out, you can mark that here. This only records a count and sends nothing to the dealer.</p>
+<p class="muted small"><strong>Use of protected results:</strong> Signing in gives you access to these results to find buyers for your own vehicle. It does not give you permission to scrape or otherwise access protected results automatically, harvest data, copy it in bulk, redistribute or resell it, or use it to train models. Ask List Your Car for permission first. This does not limit your rights under applicable law or change your rights in your own materials or anyone else’s rights in theirs.</p>
+<ol id="matches"></ol>
+</section>
+<noscript><p>Enable JavaScript to use this pilot.</p></noscript>
+</main>
+</body>
+</html>
