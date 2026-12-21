@@ -15,3 +15,5 @@
 .gate-float .gate-card { margin: 0; background: #fff; color: #141821; box-shadow: 0 10px 30px rgba(0,0,0,.22); position: relative; padding-right: 38px; }
 .gate-x { position: absolute; top: 6px; right: 8px; background: none; border: 0; font-size: 22px; line-height: 1; cursor: pointer; color: inherit; }
 .gate-min .gate-lead, .gate-min .gate-form { display: none; }
+.gate-min .gate-h { cursor: pointer; margin: 0; text-decoration: underline; }
+.gate-min .gate-card { padding-top: 10px; padding-bottom: 10px; }

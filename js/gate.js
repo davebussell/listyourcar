@@ -71,10 +71,15 @@
       if (!el.firstChild) {
         card(el);
         if (float) {
-          el.classList.add('gate-float');
+          el.classList.add('gate-float', 'gate-min');   // starts as a small bar; the title opens it
+          var hd = el.querySelector('.gate-h');
+          hd.setAttribute('role', 'button'); hd.tabIndex = 0;
+          var open = function () { el.classList.remove('gate-min'); };
+          hd.addEventListener('click', open);
+          hd.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); open(); } });
           var x = document.createElement('button');
           x.type = 'button'; x.className = 'gate-x'; x.setAttribute('aria-label', 'Hide'); x.textContent = '\u00d7';
-          x.addEventListener('click', function () { el.classList.toggle('gate-min'); });
+          x.addEventListener('click', function (ev) { ev.stopPropagation(); el.classList.toggle('gate-min'); });
           el.firstChild.insertBefore(x, el.firstChild.firstChild);
         }
       }
