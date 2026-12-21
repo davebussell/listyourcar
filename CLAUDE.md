@@ -45,6 +45,16 @@ Portfolio-wide rules and the registry of every site live in `davebussell/portfol
   query strings pass through and prefill the home estimate). Replaces the Dec 14 "Auctions (pilot)" label. Checked live at
   1280 and 500 px.
 - 2026-12-15: added /llms.txt (deploy `6b21d5b24c84eb7df415acef`, commit `f772a45`).
+- 2026-12-21 ~17:52 UTC: Git deploy `6b296782a2a4c45ce906d0c2` (`8c57a86`, merge of branch `free-account-gate`), Dave: "Start the
+  rollout" of free sign-in, with his rules: gate only the useful part (dealers), keep every page open, at most 30% of a page gated,
+  sign-in by emailed code. Visitors who aren't members get data/dealers.json without phone numbers (edge function
+  `netlify/edge-functions/dealer-contacts.js`; the page for dealers, /dealers.html, keeps them by referer); where a number is gated the
+  UI says "Verify your email to see it" and opens the card. Sign-in: `netlify/functions/gate.mjs` on /api/gate/* (code, verify, me,
+  check, view, logout), Netlify Blobs store `gate`, codes from contact@listyourcar.ca through Resend; the card and its words are in
+  `js/gate.js` (COPY) and `css/gate.css`, shown as a small bar on find-buyers, start, dealer and head-to-head. Checked live: anonymous
+  file has 0 phones, a code to dave@ arrived and signed in (4,195 phones), a view was counted, sign-out gates again. The static city
+  guides still show phone numbers (left open on purpose: search pages). Deploy previews have no RESEND_API_KEY, so codes only send in
+  production. Pre-existing: /dealer.html scrolls sideways at 375px (the dealer-facts list), also on the live site before this change.
 ## Forms
 - Every form (contact, sell/auction listings, bids, dealer claims) goes through `window.submitForm` in `js/config.js`. With
   `FORM_ENDPOINT` empty it posts to the Netlify Form `lead`, registered by the hidden form at the bottom of `index.html`. Its fields:
