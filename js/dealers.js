@@ -35,7 +35,7 @@ const DealerNet = (() => {
     if (_loading) return _loading;
     _loading = fetch(withV("/data/dealers.json"))
       .then((r) => { if (!r.ok) throw new Error("dealer data " + r.status); return r.json(); })
-      .then((d) => { _data = d; return d; })
+      .then((d) => { _data = d; if (d.gated) document.dispatchEvent(new Event("gate:show")); return d; })
       .catch((e) => { _loading = null; throw e; });
     return _loading;
   }

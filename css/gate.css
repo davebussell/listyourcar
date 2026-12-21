@@ -1,0 +1,17 @@
+/* the free-account gate (js/gate.js) */
+.gate-card { border: 1px solid rgba(0,0,0,.14); border-radius: 12px; padding: 16px 18px; margin: 14px 0; background: rgba(127,127,127,.06); }
+.gate-h { font-weight: 700; font-size: 1.05em; margin: 0 0 6px; }
+.gate-lead, .gate-fine { margin: 0 0 10px; font-size: .92em; }
+.gate-fine { opacity: .75; font-size: .82em; margin: 8px 0 0; }
+.gate-form label { display: block; font-size: .85em; margin-bottom: 4px; }
+.gate-row { display: flex; gap: 8px; }
+.gate-row input { flex: 1 1 auto; min-width: 0; padding: 10px 12px; border: 1px solid rgba(0,0,0,.25); border-radius: 8px; font: inherit; }
+.gate-row button { flex: none; padding: 10px 14px; border: 0; border-radius: 8px; font: inherit; font-weight: 600; cursor: pointer; background: #1d4ed8; color: #fff; }
+.gate-link { background: none; border: 0; padding: 6px 0 0; font: inherit; font-size: .85em; text-decoration: underline; cursor: pointer; color: inherit; }
+.gate-msg { margin: 8px 0 0; font-size: .88em; }
+.gate-msg.bad { color: #c0392b; }
+@media (max-width: 480px) { .gate-row { flex-wrap: wrap; } .gate-row button { width: 100%; } }
+.gate-float { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 900; max-width: 560px; margin: 0 auto; }
+.gate-float .gate-card { margin: 0; background: #fff; color: #141821; box-shadow: 0 10px 30px rgba(0,0,0,.22); position: relative; padding-right: 38px; }
+.gate-x { position: absolute; top: 6px; right: 8px; background: none; border: 0; font-size: 22px; line-height: 1; cursor: pointer; color: inherit; }
+.gate-min .gate-lead, .gate-min .gate-form { display: none; }
