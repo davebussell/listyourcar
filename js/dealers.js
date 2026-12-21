@@ -29,7 +29,7 @@ const DealerNet = (() => {
   // Dec 21, 2026: phone numbers are for free members (netlify/edge-functions/dealer-contacts.js).
   // Where a number is missing because of the gate, say so, and let a click open the sign-in card.
   window.LYCNoPhone = (cls) => window.LYC_PHONES_GATED
-    ? `<a href="#" class="${cls || "muted small"}" data-gate-open>Verify your email to see the phone number</a>`
+    ? `<a href="#" class="${cls || "muted small"}" style="white-space:normal" data-gate-open>Verify your email to see it</a>`
     : `<span class="${cls || "muted small"}">no phone on file</span>`;
   let _data = null;          // { positions:[[city,prov,lat,lon]], dealers:[[name,posIdx,postal,phone,web,staff,brands]], brands:[] }
   let _loading = null;
