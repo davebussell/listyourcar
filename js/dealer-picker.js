@@ -229,7 +229,7 @@ function createDealerPicker(host, opts = {}) {
         : d.spec ? d.spec + " specialist" : "independent";
       const contact = d.phone
         ? '<a href="tel:' + d.phone.replace(/[^0-9+]/g, "") + '" class="link-inline">' + d.phone + "</a>"
-        : '<span class="muted small">no phone on file</span>';
+        : (window.LYCNoPhone ? LYCNoPhone() : '<span class="muted small">no phone on file</span>');
       const web = d.website
         ? '<a href="https://' + d.website + '" target="_blank" rel="noopener" class="dealer-web">' + d.website + "</a>"
         : "";
