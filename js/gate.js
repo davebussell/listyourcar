@@ -89,6 +89,14 @@
     [].forEach.call(document.querySelectorAll('[data-gate-guest]'), function (el) { el.hidden = state.member; });
   }
   document.addEventListener('gate:show', function () { shown = true; apply(); });
+  // Any [data-gate-open] (e.g. "Verify your email to see it" where a detail is gated) opens the card.
+  document.addEventListener('click', function (ev) {
+    var t = ev.target.closest && ev.target.closest('[data-gate-open]');
+    if (!t) return;
+    ev.preventDefault(); shown = true; apply();
+    var c = document.querySelector('[data-gate-card]:not([hidden])');
+    if (c) { c.classList.remove('gate-min'); var i = c.querySelector('input'); if (i) i.focus(); }
+  });
   window.SiteGate = { isMember: function () { return state.member; }, refresh: apply };
   fetch('/api/gate/me', { credentials: 'same-origin', cache: 'no-store' })
     .then(function (r) { return r.ok ? r.json() : { member: false }; })

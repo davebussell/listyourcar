@@ -799,7 +799,7 @@ function renderDealerPanel(host, dealers, invite, citySlug) {
               <span class="dealer-meta">${d.city}, ${d.province}${d.postal ? " · " + d.postal : ""}</span>
             </span>
             <span class="dealer-contact">
-              ${d.phone ? `<a href="tel:${d.phone.replace(/[^0-9+]/g, "")}" class="link-inline">${d.phone}</a>` : `<span class="muted small">no phone on file</span>`}
+              ${d.phone ? `<a href="tel:${d.phone.replace(/[^0-9+]/g, "")}" class="link-inline">${d.phone}</a>` : (window.LYCNoPhone ? LYCNoPhone() : `<span class="muted small">no phone on file</span>`)}
               ${d.website ? `<a href="https://${d.website}" target="_blank" rel="noopener" class="dealer-web">${d.website}</a>` : ""}
             </span>
             <span class="dealer-km">${isLocal(d) ? `<span class="dealer-here">in city</span>` : `${Math.round(d.km)}<em>km</em>`}</span>
@@ -1249,7 +1249,7 @@ async function pageDealer() {
     <p class="lead">${d.city}, ${d.province}${d.postal ? " · " + d.postal : ""}${km != null ? " · " + (km < 1 ? "under 1" : Math.round(km)) + " km from you" : ""}</p>
     <div class="dealer-grid">
       <dl class="dealer-facts">
-        <div><dt>Phone</dt><dd>${tel ? `<a class="link-inline" href="tel:${tel}">${d.phone}</a>` : `<span class="muted">Not on file</span>`}</dd></div>
+        <div><dt>Phone</dt><dd>${tel ? `<a class="link-inline" href="tel:${tel}">${d.phone}</a>` : (window.LYC_PHONES_GATED ? LYCNoPhone("muted") : `<span class="muted">Not on file</span>`)}</dd></div>
         <div><dt>Website</dt><dd>${site ? `<a class="link-inline" href="${site}" target="_blank" rel="noopener">${d.website}</a>`
           : d.siteLost ? `<span class="muted">The address we had now belongs to someone else, so we don't link to it. Call ahead.</span>`
           : `<span class="muted">Not on file</span>`}</dd></div>

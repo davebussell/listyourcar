@@ -20,7 +20,11 @@ export default async (req, context) => {
   headers.set("vary", "Cookie");
   headers.delete("etag");
   headers.delete("last-modified");
-  if (member) return new Response(res.body, { status: 200, headers });
+  // The page for dealers (checking their own listing) keeps the numbers.
+  const ref = req.headers.get("referer") || "";
+  let fromDealerPage = false;
+  try { const u = new URL(ref); fromDealerPage = u.host === new URL(req.url).host && /^\/dealers(\.html)?$/.test(u.pathname); } catch {}
+  if (member || fromDealerPage) return new Response(res.body, { status: 200, headers });
   const data = await res.json();
   data.gated = true;
   data.dealers = data.dealers.map((row) => {

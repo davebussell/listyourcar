@@ -26,6 +26,11 @@ const DealerNet = (() => {
     catch { return ""; }
   })();
   const withV = (u) => (ASSET_V ? u + "?v=" + ASSET_V : u);
+  // Dec 21, 2026: phone numbers are for free members (netlify/edge-functions/dealer-contacts.js).
+  // Where a number is missing because of the gate, say so, and let a click open the sign-in card.
+  window.LYCNoPhone = (cls) => window.LYC_PHONES_GATED
+    ? `<a href="#" class="${cls || "muted small"}" data-gate-open>Verify your email to see the phone number</a>`
+    : `<span class="${cls || "muted small"}">no phone on file</span>`;
   let _data = null;          // { positions:[[city,prov,lat,lon]], dealers:[[name,posIdx,postal,phone,web,staff,brands]], brands:[] }
   let _loading = null;
   const _postalCache = {};   // FSA -> [lat,lon], so a retyped code costs nothing
@@ -35,7 +40,7 @@ const DealerNet = (() => {
     if (_loading) return _loading;
     _loading = fetch(withV("/data/dealers.json"))
       .then((r) => { if (!r.ok) throw new Error("dealer data " + r.status); return r.json(); })
-      .then((d) => { _data = d; if (d.gated) document.dispatchEvent(new Event("gate:show")); return d; })
+      .then((d) => { _data = d; if (d.gated) { window.LYC_PHONES_GATED = true; document.dispatchEvent(new Event("gate:show")); } return d; })
       .catch((e) => { _loading = null; throw e; });
     return _loading;
   }
