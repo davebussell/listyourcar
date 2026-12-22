@@ -58,7 +58,8 @@ Portfolio-wide rules and the registry of every site live in `davebussell/portfol
 ## Tools and signing (Dave, 2026-12-22, by voice: agreements for the transaction, signed by everyone, under a visible Tools menu)
 - LIVE since 2026-12-22 ~18:57 UTC (Dave: "Yes - push and continue to refine"): Git deploy `6b2ac8040d82d700816535dc` of `4ade044`. Checked live:
   new pages 200, a links test agreement signed and deleted, and a real email run to Dave's own two addresses (code, two invitations with plain
-  links, two "Signed by everyone" mails). Two checker rounds; emails carry no names since round 2. `seo-tools.js` (run by build-seo.js) writes /tools/, /tools/agreement/,
+  links, two "Signed by everyone" mails). Two checker rounds; emails carry no names since round 2 (Git deploy `6b2acb806fdb33900ffbce2e` of `d79c6eb`, retested live).
+  One signed TEST agreement (Dave Bussell and Test Buyer) was left in place so the links in his inbox open; it deletes itself in 12 months. `seo-tools.js` (run by build-seo.js) writes /tools/, /tools/agreement/,
   /tools/paperwork/ and /sign/ (noindex). The builder is `js/car-agreement.js`: sale, deposit, test drive, lending or renting a car.
 - Private car rentals stay off this site as a listing product (Dec 15). The lending agreement is only a document, asked for on Dec 22.
 - Signing: `netlify/functions/sign.mjs` + `sign-daily.mjs` (once a day), `netlify/lib/sign-core.mjs`, `js/sign.js`, `css/sign.css` are the SAME
