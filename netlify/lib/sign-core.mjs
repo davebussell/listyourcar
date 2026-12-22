@@ -9,7 +9,8 @@ import { SITE } from "./sign-site.mjs";
 export const MAX_BODY = 5_700_000;
 const MAX_PDF = 4 * 1024 * 1024, MAX_PEOPLE = 8, MAX_TEXT = 40000, KEEP_DAYS = 365;
 const EMAIL = /^[^\s@<>"',;]{1,64}@[A-Za-z0-9.-]{1,190}\.[A-Za-z]{2,24}$/;
-const NAME = /^[\p{L}\p{M}][\p{L}\p{M}'\u2019.\- ]*$/u;
+// Names never go into an email we send (only onto the agreement page, as plain text), so companies and initials are fine; links are not.
+const NAME = /^[\p{L}\p{M}\d][\p{L}\p{M}\d'\u2019.,&\- ]*$/u;
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 const sha = (x) => createHash("sha256").update(x).digest("hex");
 
@@ -42,7 +43,7 @@ export async function member(req) {
 
 /* Turns what the browser sent into an agreement record, or says what is wrong with it. */
 export function make(b, sender) {
-  const title = Object.hasOwn(SITE.kinds, String(b.kind)) ? SITE.kinds[b.kind] : null;
+  const title = typeof b.kind === "string" && Object.hasOwn(SITE.kinds, b.kind) ? SITE.kinds[b.kind] : null;
   if (!title) return { error: "Pick what kind of agreement this is." };
   const list = Array.isArray(b.people) ? b.people : [];
   if (list.length < 2) return { error: "An agreement needs at least two people to sign it." };
@@ -51,8 +52,7 @@ export function make(b, sender) {
   for (const p of list) {
     const name = line(p && p.name, 60), role = line(p && p.role, 40), email = line(p && p.email, 254);
     if (name.length < 2) return { error: "Everyone who signs needs a name." };
-    // Names go into emails we send, so they hold letters and name punctuation only: no digits, links or messages.
-    if (!NAME.test(name) || /\.[^\s]/.test(name) || name.split(" ").length > 6) return { error: `Check the name ${JSON.stringify(name)}. Use letters only, as it appears on their ID.` };
+    if (!NAME.test(name) || /www\.|https?/i.test(name)) return { error: `Check the name ${JSON.stringify(name)}. Use the name as it appears on their ID, without links or symbols.` };
     if (!SITE.roles[b.kind].includes(role)) return { error: `Say what ${name} is signing as.` };
     if (mail && !EMAIL.test(email)) return { error: `Check the email address for ${name}.` };
     people.push({ name, role, email: mail ? email : "", token: randomBytes(20).toString("hex") });
@@ -78,12 +78,15 @@ export function make(b, sender) {
     file = { name: line(b.file.name, 120).replace(/[\/\\<>"]/g, "") || "document.pdf", size: buf.length, sha: sha(buf) };
   }
   if (!file && text.length < 200) return { error: "The agreement is empty. Make it first." };
+  // The people who sign are the people the agreement names.
+  const unnamed = file ? null : people.find((p) => !text.includes(p.name));
+  if (unnamed) return { error: `${unnamed.name} isn't named in the agreement. Make the agreement again, then send it.` };
   const dates = (Array.isArray(b.dates) ? b.dates : []).slice(0, 12)
     .map((d) => ({ label: line(d && d.label, 80), date: String((d && d.date) || ""), time: /^\d{2}:\d{2}$/.test((d && d.time) || "") ? d.time : "" }))
     .filter((d) => d.label && realDay(d.date));
   return { pdf, rec: {
     id: randomBytes(10).toString("hex"), token: randomBytes(20).toString("hex"), kind: b.kind, title, text, file,
-    hash: sha(text + "\n" + (file ? file.sha : "")), people, dates, signBy, sendOn: sendOn > t ? sendOn : "",
+    hash: sha(text + "\n" + (file ? file.sha : "") + "\n" + people.map((p) => p.name + "|" + p.role).join("\n")), people, dates, signBy, sendOn: sendOn > t ? sendOn : "",
     delivery: mail ? "email" : "links", from: mail ? sender.email : "", created: new Date().toISOString(), keepUntil: addDays(t, KEEP_DAYS),
   } };
 }
@@ -124,10 +127,11 @@ export async function remove(s, id) {
 }
 
 /* ---------- mail ---------- */
-/* Never throws: a failed email must not look like a failed signature. One address gets at most 6 a day from this tool. */
+/* Never throws: a failed email must not look like a failed signature. One address gets at most 6 a day from this tool
+   (the maker's own confirmed address is not counted). */
 async function mail(rec, to, subject, text) {
   try {
-  if (await limited(store(), "to:" + to.toLowerCase(), 6, 86400)) { console.error("sign: daily limit for one address reached"); return false; }
+  if (to.toLowerCase() !== rec.from.toLowerCase() && await limited(store(), "to:" + to.toLowerCase(), 6, 86400)) { console.error("sign: daily limit for one address reached"); return false; }
   const r = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { authorization: "Bearer " + process.env.RESEND_API_KEY, "content-type": "application/json" },
@@ -137,7 +141,6 @@ async function mail(rec, to, subject, text) {
   return r.ok;
   } catch (e) { console.error("sign: a message could not be sent", e && e.message); return false; }
 }
-const others = (rec, i) => rec.people.filter((_, j) => j !== i).map((p) => p.name).join(", ");
 const foot = (rec) => `\n\nOnly open this link if you were expecting it. If you don't know ${rec.from}, ignore this email. The link is yours alone, so don't forward it.\n\n${SITE.name} · ${SITE.url}\nWe store the agreement and pass it between you. We aren't a party to it, and this isn't legal advice.`;
 
 export async function invite(s, rec) {
@@ -146,7 +149,7 @@ export async function invite(s, rec) {
   for (let i = 0; i < rec.people.length; i++) {
     const p = rec.people[i];
     const ok = await mail(rec, p.email, `${rec.title} for you to read and sign`,
-      `Hello ${p.name},\n\n${rec.from} made this on ${SITE.name} and asked you to read it and sign it: ${rec.title}.\nAlso signing: ${others(rec, i)}.\n\nRead it here, and sign only if you agree:\n${link(rec, i)}\n${rec.signBy ? `\nPlease sign by ${longDay(rec.signBy)}.` : ""}\nReply to this email to reach ${rec.from}.` + foot(rec));
+      `Hello,\n\n${rec.from} made this on ${SITE.name} and asked you to read it and sign it: ${rec.title}. ${rec.people.length - 1 === 1 ? "One other person signs" : rec.people.length - 1 + " other people sign"} it too.\n\nRead it here, and sign only if you agree:\n${link(rec, i)}\n${rec.signBy ? `\nPlease sign by ${longDay(rec.signBy)}.` : ""}\nReply to this email to reach ${rec.from}.` + foot(rec));
     if (!ok) failed.push(p.name);
   }
   return failed;
@@ -156,14 +159,22 @@ export async function remind(rec, st) {
   for (let i = 0; i < rec.people.length; i++) {
     if (st.people[i].signedAt) continue;
     const ok = await mail(rec, rec.people[i].email, `Reminder: ${rec.title} is waiting for you`,
-      `Hello ${rec.people[i].name},\n\nThe agreement ${rec.from} asked you to sign is still waiting for you: ${rec.title}.\n\n${link(rec, i)}\n${rec.signBy ? `\nPlease sign by ${longDay(rec.signBy)}.` : ""}\nIf you don't want to sign, open the link and choose "I don't agree", so nobody is left waiting.` + foot(rec));
+      `Hello,\n\nThe agreement ${rec.from} asked you to sign is still waiting for you: ${rec.title}.\n\n${link(rec, i)}\n${rec.signBy ? `\nPlease sign by ${longDay(rec.signBy)}.` : ""}\nIf you don't want to sign, open the link and choose "I don't agree", so nobody is left waiting.` + foot(rec));
     if (!ok) failed.push(rec.people[i].name);
   }
   return failed;
 }
-export async function finished(rec) {
+/* Tells everyone it is fully signed. Keeps track of who has been told in c/<id>, so a failed send is tried again
+   (now, and by the daily job for a few days) without anyone being told twice. */
+export async function finished(s, rec) {
+  const c = (await s.get("c/" + rec.id, { type: "json" })) || { told: [], tries: 0 };
+  if (c.told.length >= rec.people.length || c.tries >= 5) return true;
+  c.tries++;
   for (let i = 0; i < rec.people.length; i++) {
-    await mail(rec, rec.people[i].email, `Signed by everyone: ${rec.title}`,
-      `Hello ${rec.people[i].name},\n\nEveryone has signed: ${rec.title}.\n\nOpen the signed copy, then print it or save it as a PDF for your records:\n${link(rec, i)}\n\nWe keep it until ${longDay(rec.keepUntil)}, and the person who made it can delete it sooner. Save your own copy today.` + foot(rec));
+    if (c.told.includes(i)) continue;
+    if (await mail(rec, rec.people[i].email, `Signed by everyone: ${rec.title}`,
+      `Hello,\n\nEveryone has signed: ${rec.title}.\n\nOpen the signed copy, then print it or save it as a PDF for your records:\n${link(rec, i)}\n\nWe keep it until ${longDay(rec.keepUntil)}, and the person who made it can delete it sooner. Save your own copy today.` + foot(rec))) c.told.push(i);
   }
+  await s.setJSON("c/" + rec.id, c).catch(() => {});
+  return c.told.length >= rec.people.length;
 }

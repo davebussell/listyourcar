@@ -105,10 +105,7 @@ export default async (req, context) => {
       if (img && (!/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(img) || img.length > 120000)) return bad("That drawing couldn't be saved. Clear it and try again, or sign with your typed name.");
       await s.setJSON(`s/${id}/${who}`, { at, name, img, hash: rec.hash });
       const after = await C.view(s, rec, who);
-      if (after.status === "signed" && rec.delivery === "email" && !(await s.get("c/" + id, { type: "json" }))) {
-        await C.finished(rec, after);
-        await s.setJSON("c/" + id, { at }).catch(() => {});
-      }
+      if (after.status === "signed" && rec.delivery === "email") await C.finished(s, rec);
       return json(after);
     }
     if (!manager) return bad("Only the person who made this agreement can do that.", 403);

@@ -78,7 +78,7 @@
     }
     if (k === "testdrive" || k === "lend") {
       H(k === "lend" ? "When" : "The drive");
-      P("The driver has the car from " + at("start", "startTime", "[date]") + " until " + (v("start") && v("end") && v("end") + v("endTime") < v("start") + v("startTime") ? "[a date after the start]" : at("end", "endTime", "[date]")) + ".");
+      P("The driver has the car from " + at("start", "startTime", "[date]") + " until " + (v("start") && v("end") && (v("end") < v("start") || (v("end") === v("start") && v("startTime") && v("endTime") && v("endTime") < v("startTime"))) ? "[a date after the start]" : at("end", "endTime", "[date]")) + ".");
       if (v("area")) P("Where it can go: " + v("area") + ".");
       P("Only the driver named here may drive it. They have a valid licence, and won't drive after drinking or using drugs.");
       if (on("licence")) P("The owner has seen the driver's licence.");

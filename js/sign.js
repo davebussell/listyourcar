@@ -146,7 +146,7 @@
       var d = $(".sk-done", el);
       d.innerHTML = "<h3></h3><p></p><div data-links></div><h3>Your link</h3><p>Keep this one for yourself. It shows who has signed, and lets you cancel or delete the agreement. There's no other way back to it, so save it now.</p>";
       $("h3", d).textContent = j.delivery === "email" ? (j.sendOn ? "It goes out on " + day(j.sendOn) + "." : "Sent. Everyone has their own link by email.") : "Send each person their own link.";
-      $("p", d).textContent = j.failed && j.failed.length ? "We couldn't email " + j.failed.join(", ") + ". Check the address, delete this one and send it again."
+      $("p", d).textContent = j.failed && j.failed.length ? "We couldn't email " + j.failed.join(", ") + ". The address may be wrong, or it has had several of these today. Delete this one from your link below and send it again, or pass them the link yourself."
         : j.delivery === "email" ? "Replies come straight to you, and everyone gets an email once it's fully signed." : "The link is how we know who is signing, so give each one only to the person named on it. One of them may be yours. We don't send anyone a message when it's signed, so check your own link below.";
       j.people.forEach(function (p) { if (p.link && j.delivery === "links") $("[data-links]", d).appendChild(linkRow(p.name, p.role, p.link)); });
       d.appendChild(linkRow("Follow this agreement", "", j.manage, true));
@@ -291,14 +291,15 @@
         });
       });
     }
-    /* While signatures are still coming in, look again every 30 seconds. Never while this person still has the
+    /* While signatures are still coming in, look again every minute. Never while this person still has the
        signing form open (it would wipe what they typed) or a confirm step armed. */
+    var polls = 0, quiet = function () { return !V || !key || document.hidden || !/waiting|scheduled/.test(V.status) || $("form.sk-panel", app) || /again to do it|One moment/.test(app.textContent); };
     setInterval(function () {
-      if (!V || !key || document.hidden || !/waiting|scheduled/.test(V.status) || $("form.sk-panel", app) || /again to do it/.test(app.textContent)) return;
+      if (quiet() || ++polls > 30) return;   // a minute apart, for half an hour of looking at the page
       api("view", key).then(function (j) {
-        if (j._ok && JSON.stringify([j.status, j.people.map(function (p) { return [p.signedAt, p.declinedAt, p.openedAt]; })]) !== JSON.stringify([V.status, V.people.map(function (p) { return [p.signedAt, p.declinedAt, p.openedAt]; })])) draw(j);
+        if (j._ok && !quiet() && JSON.stringify([j.status, j.people.map(function (p) { return [p.signedAt, p.declinedAt, p.openedAt]; })]) !== JSON.stringify([V.status, V.people.map(function (p) { return [p.signedAt, p.declinedAt, p.openedAt]; })])) draw(j);
       });
-    }, 30000);
+    }, 60000);
     window.addEventListener("hashchange", function () { if (location.hash.length > 60) start(); });
     start();
   }

@@ -14,6 +14,7 @@ export default async () => {
       if (rec.keepUntil < today) { await C.remove(s, rec.id); n.deleted++; continue; }
       if (rec.delivery !== "email" || !C.mailOn()) continue;
       const st = await C.view(s, rec, "m");
+      if (st.status === "signed") { await C.finished(s, rec); continue; }
       if (st.status === "scheduled" && rec.sendOn <= today) { n.failed += (await C.invite(s, rec)).length; n.sent++; continue; }
       if (st.status === "waiting" && rec.signBy === soon && !(await s.get("n/" + rec.id, { type: "json" }))) {
         await s.setJSON("n/" + rec.id, { at: new Date().toISOString() });
