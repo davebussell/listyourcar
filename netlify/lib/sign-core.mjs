@@ -9,6 +9,7 @@ import { SITE } from "./sign-site.mjs";
 export const MAX_BODY = 5_700_000;
 const MAX_PDF = 4 * 1024 * 1024, MAX_PEOPLE = 8, MAX_TEXT = 40000, KEEP_DAYS = 365;
 const EMAIL = /^[^\s@<>"',;]{1,64}@[A-Za-z0-9.-]{1,190}\.[A-Za-z]{2,24}$/;
+const NAME = /^[\p{L}\p{M}][\p{L}\p{M}'\u2019.\- ]*$/u;
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 const sha = (x) => createHash("sha256").update(x).digest("hex");
 
@@ -41,20 +42,23 @@ export async function member(req) {
 
 /* Turns what the browser sent into an agreement record, or says what is wrong with it. */
 export function make(b, sender) {
-  const title = SITE.kinds[b.kind];
+  const title = Object.hasOwn(SITE.kinds, String(b.kind)) ? SITE.kinds[b.kind] : null;
   if (!title) return { error: "Pick what kind of agreement this is." };
   const list = Array.isArray(b.people) ? b.people : [];
   if (list.length < 2) return { error: "An agreement needs at least two people to sign it." };
   if (list.length > MAX_PEOPLE) return { error: `Up to ${MAX_PEOPLE} people can sign one agreement.` };
   const people = [], mail = !!sender;
   for (const p of list) {
-    const name = line(p && p.name, 80), role = line(p && p.role, 40), email = line(p && p.email, 254);
+    const name = line(p && p.name, 60), role = line(p && p.role, 40), email = line(p && p.email, 254);
     if (name.length < 2) return { error: "Everyone who signs needs a name." };
-    // Names and roles go into emails we send, so they can't carry a link or a pitch.
-    if (/https?:|www\.|[\/\\@<>{}]|\.(com|ca|net|org|io)\b/i.test(name + " " + role)) return { error: "Names and roles can't include links or symbols." };
+    // Names go into emails we send, so they hold letters and name punctuation only: no digits, links or messages.
+    if (!NAME.test(name) || /\.[^\s]/.test(name) || name.split(" ").length > 6) return { error: `Check the name ${JSON.stringify(name)}. Use letters only, as it appears on their ID.` };
+    if (!SITE.roles[b.kind].includes(role)) return { error: `Say what ${name} is signing as.` };
     if (mail && !EMAIL.test(email)) return { error: `Check the email address for ${name}.` };
     people.push({ name, role, email: mail ? email : "", token: randomBytes(20).toString("hex") });
   }
+  const missing = SITE.need[b.kind].find((r) => !people.some((p) => p.role === r));
+  if (missing) return { error: `The ${missing.toLowerCase()} has to sign too.` };
   if (mail && new Set(people.map((p) => p.email.toLowerCase())).size !== people.length) return { error: "Each person needs their own email address, so each signature is their own." };
   const t = today(), signBy = String(b.signBy || ""), sendOn = mail ? String(b.sendOn || "") : "";
   for (const [d, label] of [[signBy, "sign by"], [sendOn, "send on"]]) {
@@ -120,7 +124,10 @@ export async function remove(s, id) {
 }
 
 /* ---------- mail ---------- */
+/* Never throws: a failed email must not look like a failed signature. One address gets at most 6 a day from this tool. */
 async function mail(rec, to, subject, text) {
+  try {
+  if (await limited(store(), "to:" + to.toLowerCase(), 6, 86400)) { console.error("sign: daily limit for one address reached"); return false; }
   const r = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { authorization: "Bearer " + process.env.RESEND_API_KEY, "content-type": "application/json" },
@@ -128,6 +135,7 @@ async function mail(rec, to, subject, text) {
   });
   if (!r.ok) console.error("sign: Resend refused a message", r.status);
   return r.ok;
+  } catch (e) { console.error("sign: a message could not be sent", e && e.message); return false; }
 }
 const others = (rec, i) => rec.people.filter((_, j) => j !== i).map((p) => p.name).join(", ");
 const foot = (rec) => `\n\nOnly open this link if you were expecting it. If you don't know ${rec.from}, ignore this email. The link is yours alone, so don't forward it.\n\n${SITE.name} · ${SITE.url}\nWe store the agreement and pass it between you. We aren't a party to it, and this isn't legal advice.`;

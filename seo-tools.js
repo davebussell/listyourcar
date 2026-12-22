@@ -3,13 +3,13 @@
    Writes /tools/ (the hub), /tools/agreement/ (the builder, js/car-agreement.js),
    /tools/paperwork/ (what each province asks for) and /sign/ (js/sign.js, noindex).
 
-   Every rule in PROV comes from the official page linked beside it, read on CHECKED.
+   Every rule in PROV comes from the page linked beside it, read on CHECKED (Saskatchewan's is PLEA, not SGI).
    Recheck the page before changing the date.
    ============================================================ */
 const CHECKED = "December 22, 2026";
 const PROV = {
   ontario: { name: "Ontario", ink: "ServiceOntario asks for an original bill of sale signed by both of you, so print this one and sign it in pen too. The bill of sale inside the information package also works.",
-    points: ["The seller must buy the Used Vehicle Information Package (UVIP) and give it to the buyer.", "The seller signs the Application for Transfer on the back of the ownership permit and keeps the licence plates.", "The bill of sale has to be an original, signed and dated by both of you. It can be handwritten.", "The buyer registers the car within 6 days, and pays the sales tax then, not to the seller.", "A safety standards certificate is needed in some cases. The seller can sell without one if you both know it."],
+    points: ["The seller must buy the Used Vehicle Information Package (UVIP) and give it to the buyer.", "The seller signs the Application for Transfer on the back of the ownership permit and keeps the licence plates.", "The bill of sale has to be an original, signed and dated by both of you. It can be handwritten.", "The buyer registers the car within 6 days, and pays the sales tax then, not to the seller.", "A safety standards certificate from a licensed mechanic is part of the paperwork where one is required. Ask ServiceOntario about your car."],
     src: [["Ontario: buy or sell a used vehicle", "https://www.ontario.ca/page/buy-or-sell-used-vehicle-ontario"]] },
   "british-columbia": { name: "British Columbia", ink: "ICBC doesn't accept electronic signatures on its Transfer/Tax Form (APV9T). Sign that form in pen. This agreement sits beside it.",
     points: ["You both complete and sign the Transfer/Tax Form (APV9T), all four pages, in pen.", "The seller signs the vehicle registration and gives it to the buyer.", "Take both to an Autoplan broker to change the owner. Going together is simplest."],
@@ -18,13 +18,13 @@ const PROV = {
     points: ["A bill of sale is needed to change the owner. Alberta publishes a standard form (REG3126).", "It must have both people's full names and addresses, the VIN, the make, model, style, colour and year, the price, and both signatures.", "The buyer should ask a registry agent for a lien search on the VIN before paying."],
     src: [["Alberta: standard bill of sale", "https://www.alberta.ca/standard-bill-sale"], ["Alberta: buying from a private seller", "https://www.alberta.ca/buying-vehicle-private-seller"]] },
   quebec: { name: "Quebec", ink: "This agreement is the sales contract between you. The transfer itself happens at the SAAQ or on SAAQclic.",
-    points: ["The SAAQ recommends a sales contract, because the registration certificate isn't proof of ownership.", "Many passenger vehicles under 25 years old can be transferred online: the seller starts it on SAAQclic and the buyer accepts it. The buyer shouldn't drive away before that.", "The buyer should check for debts on the car in the RDPRM register."],
-    src: [["SAAQ: transferring a vehicle between individuals (PDF)", "https://saaq.gouv.qc.ca/blob/saaq/documents/publications/transferring-vehicle-between-individuals.pdf"]] },
+    points: ["The SAAQ recommends a sales contract, because the registration certificate isn't proof of ownership.", "Many passenger vehicles under 25 years old can be transferred online: the seller starts it on SAAQclic and the buyer accepts it. The buyer shouldn't drive away before that.", "Otherwise, you normally go together to an SAAQ service centre.", "The buyer should check for debts on the car in the RDPRM register."],
+    src: [["SAAQ: transferring a vehicle between individuals (PDF)", "https://saaq.gouv.qc.ca/blob/saaq/documents/publications/transferring-vehicle-between-individuals.pdf"], ["CAA-Québec: private sales at the SAAQ (French)", "https://www.caaquebec.com/fr/salle-de-presse/nouvelles/vente-de-vehicule-d-occasion-usage-prudent-de-la-procuration-et-conseils-pratiques"]] },
   manitoba: { name: "Manitoba", ink: "Ask your Autopac agent whether they take an electronic signature before you go. If you're not sure, print this and sign it in pen.",
     points: ["Every seller and every buyer must sign the bill of sale. You can write your own or use MPI's.", "The seller completes and signs the Transfer of Ownership Document on the back of the registration.", "The buyer needs a valid Certificate of Inspection to register the car."],
     src: [["MPI: buying and selling a vehicle", "https://www.mpi.mb.ca/Pages/buy-sell-vehicle.aspx"], ["MPI: bill of sale (PDF)", "https://www.mpi.mb.ca/en/PDFs/BillofSaleSample.pdf"]] },
   saskatchewan: { name: "Saskatchewan", ink: "Ask SGI or your motor licence issuer whether they take an electronic signature before you go.",
-    points: ["The buyer collects the bill of sale and the Transfer of Ownership attached to the seller's registration certificate."],
+    points: ["The buyer collects the bill of sale and the Transfer of Ownership attached to the seller's registration certificate.", "This comes from PLEA, a public legal education group. Confirm it with SGI, which runs the registry."],
     src: [["PLEA Saskatchewan: buying a used vehicle", "https://plea.org/consumer-protection-1/vehicles/buying-a-used-vehicle"]] },
   "new-brunswick": { name: "New Brunswick", ink: "Ask Service New Brunswick whether they take an electronic signature before you go.",
     points: ["A bill of sale is required for every change of owner. The province has a template, but you don't have to use it.", "The registered owner signs both pages of the registration certificate, with the buyer's name and address on the transfer part."],
@@ -41,7 +41,7 @@ const PROV = {
 const TOOLS = [
   ["Agreements", [
     ["Agreement builder", "/tools/agreement/", "Sell a car, hold one with a deposit, let someone test drive it or lend it out. Fill it in, print it, or have everyone sign online."],
-    ["Paperwork by province", "/tools/paperwork/", "What the seller and the buyer each sign and bring, with the official page for each rule."],
+    ["Paperwork by province", "/tools/paperwork/", "What the seller and the buyer each sign and bring, with the page each rule comes from."],
   ]],
   ["Price", [
     ["What's it worth", "/", "What a dealer would ask, what a private sale brings and what dealers should pay."],
@@ -107,7 +107,7 @@ module.exports = ({ ROOT, ORIGIN, shell, track, esc, breadcrumbLd }) => {
     <p class="field-note is-error" id="ag-vin" hidden>A VIN has 17 characters and never uses the letters I, O or Q. Check it against the ownership.</p>
     <h2>The terms</h2>
     <div data-kind="sale deposit">
-      ${row(f("Price, $", "price", { num: 1 }), f("Deposit paid, $", "deposit", { num: 1, opt: "leave empty for none" }))}
+      ${row(f("Price, $", "price", { num: 1 }), f("Deposit paid, $", "deposit", { num: 1, opt: "for a sale, leave empty if none" }))}
       ${f("How the money is paid", "paid", { ph: "e.g. bank draft at the handover" })}
     </div>
     <div data-kind="sale">
@@ -132,7 +132,7 @@ module.exports = ({ ROOT, ORIGIN, shell, track, esc, breadcrumbLd }) => {
       ${row(f("Starts, date", "start", { type: "date" }), f("Time", "startTime", { type: "time", opt: true }))}
       ${row(f("Back by, date", "end", { type: "date" }), f("Time", "endTime", { type: "time", opt: true }))}
       ${f("Where it can go", "area", { opt: true, ph: "e.g. within Ottawa; no highways" })}
-      ${tick("licence", "The owner has seen the driver's valid licence", "", true)}
+      ${tick("licence", "The owner has seen the driver's valid licence")}
       ${tick("insOwner", "The owner has asked their insurer and knows this driver is covered")}
     </div>
     <div data-kind="lend">
@@ -169,7 +169,7 @@ module.exports = ({ ROOT, ORIGIN, shell, track, esc, breadcrumbLd }) => {
   shell({
     file: "tools/paperwork/index.html", dataPage: "static", canonical: `${ORIGIN}/tools/paperwork/`,
     title: "Private car sale paperwork by province | listyourcar.ca",
-    desc: "What the seller and the buyer each sign and bring in a private car sale, province by province, with the official page for each rule and where a pen signature is needed.",
+    desc: "What the seller and the buyer each sign and bring in a private car sale, province by province, with the page each rule comes from and where a pen signature is needed.",
     body: `<main class="container section" id="main">
   ${crumbs("Paperwork by province")}
   <div class="page-head"><h1>What each province needs when a car changes hands.</h1>

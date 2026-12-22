@@ -96,7 +96,7 @@
     <p class="field-note is-error" id="ag-vin" hidden>A VIN has 17 characters and never uses the letters I, O or Q. Check it against the ownership.</p>
     <h2>The terms</h2>
     <div data-kind="sale deposit">
-      <div class="form-row"><label>Price, $<input name="price" type="text" inputmode="numeric" autocomplete="off" placeholder="" /></label><label>Deposit paid, $ <em>(leave empty for none)</em><input name="deposit" type="text" inputmode="numeric" autocomplete="off" placeholder="" /></label></div>
+      <div class="form-row"><label>Price, $<input name="price" type="text" inputmode="numeric" autocomplete="off" placeholder="" /></label><label>Deposit paid, $ <em>(for a sale, leave empty if none)</em><input name="deposit" type="text" inputmode="numeric" autocomplete="off" placeholder="" /></label></div>
       <label>How the money is paid<input name="paid" type="text" autocomplete="off" placeholder="e.g. bank draft at the handover" /></label>
     </div>
     <div data-kind="sale">
@@ -121,7 +121,7 @@
       <div class="form-row"><label>Starts, date<input name="start" type="date" autocomplete="off" placeholder="" /></label><label>Time <em>(optional)</em><input name="startTime" type="time" autocomplete="off" placeholder="" /></label></div>
       <div class="form-row"><label>Back by, date<input name="end" type="date" autocomplete="off" placeholder="" /></label><label>Time <em>(optional)</em><input name="endTime" type="time" autocomplete="off" placeholder="" /></label></div>
       <label>Where it can go <em>(optional)</em><input name="area" type="text" autocomplete="off" placeholder="e.g. within Ottawa; no highways" /></label>
-      <label class="ag-tick"><input type="checkbox" name="licence" checked /> <span>The owner has seen the driver's valid licence</span></label>
+      <label class="ag-tick"><input type="checkbox" name="licence" /> <span>The owner has seen the driver's valid licence</span></label>
       <label class="ag-tick"><input type="checkbox" name="insOwner" /> <span>The owner has asked their insurer and knows this driver is covered</span></label>
     </div>
     <div data-kind="lend">

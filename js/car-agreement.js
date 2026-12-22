@@ -9,7 +9,8 @@
   var v = function (n) { return String((form.elements[n] || {}).value || "").trim(); }, on = function (n) { return form.elements[n].checked; };
   var kind = function () { return form.querySelector("[name=kind]:checked").value; };
   var names = function (n) { return v(n).split(/\s*,\s*|\s+and\s+/).filter(Boolean); };
-  var cash = function (n) { var x = Number(v(n).replace(/[^0-9.]/g, "")); return x > 0 ? "$" + x.toLocaleString("en-CA", { minimumFractionDigits: x % 1 ? 2 : 0, maximumFractionDigits: 2 }) : ""; };
+  /* An amount we can't read ("25k") becomes a blank to fill in, never a guess. */
+  var cash = function (n) { if (v(n) && !/^\$?\s*[\d,\s]+(\.\d{1,2})?$/.test(v(n))) return "[amount in dollars]"; var x = Number(v(n).replace(/[^0-9.]/g, "")); return x > 0 ? "$" + x.toLocaleString("en-CA", { minimumFractionDigits: x % 1 ? 2 : 0, maximumFractionDigits: 2 }) : ""; };
   var day = function (n) { return v(n) ? new Date(v(n) + "T12:00:00").toLocaleDateString("en-CA", { weekday: "long", year: "numeric", month: "long", day: "numeric" }) : ""; };
   var at = function (d, t, blank) { return (day(d) || blank) + (v(t) ? " at " + new Date("2000-01-01T" + v(t)).toLocaleTimeString("en-CA", { hour: "numeric", minute: "2-digit" }) : ""); };
   var WORDS = {
@@ -26,7 +27,8 @@
   function build(people) {
     var k = kind(), w = WORDS[k], L = [], n = 0, prov = PROV[v("province")];
     var H = function (t) { L.push("", (++n) + ". " + t.toUpperCase(), ""); }, P = function (t) { L.push(t); };
-    var A = names("owner").join(" and ") || "[" + w.a + "'s name]", B = names("other").join(" and ") || "[" + w.b + "'s name]";
+    var who = function (n, role) { return people ? people.filter(function (p) { return p.role === role; }).map(function (p) { return p.name; }) : names(n); };
+    var A = who("owner", w.a).join(" and ") || "[" + w.a + "'s name]", B = who("other", w.b).join(" and ") || "[" + w.b + "'s name]";
     P(w.title.toUpperCase());
     P([v("city"), v("province") === "other" ? "" : prov.name].filter(Boolean).join(", "));
     H("Who this is between");
@@ -40,7 +42,7 @@
     if (k === "sale" || k === "deposit") {
       H("Price");
       P("The price is " + (cash("price") || "[amount]") + ".");
-      if (cash("deposit")) P("The buyer has paid a deposit of " + cash("deposit") + ", which counts toward the price.");
+      if (cash("deposit") || k === "deposit") P("The buyer has paid a deposit of " + (cash("deposit") || "[deposit amount]") + ", which counts toward the price.");
       P("How it's paid: " + (v("paid") || "[for example, bank draft at the handover]") + ". The money goes directly from the buyer to the seller.");
       P("Any sales tax and registration fees are the buyer's, paid when they register the car.");
     }
@@ -55,7 +57,7 @@
       P({ none: "The seller knows of no accidents.", yes: "The car has been in at least one accident, described below.", unsure: "The seller doesn't know whether it has been in an accident." }[v("accidents")]);
       P({ clean: "As far as the seller knows, it has never been branded salvage, rebuilt or irreparable.", rebuilt: "It is branded rebuilt.", salvage: "It is branded salvage.", unsure: "The seller doesn't know whether it has ever been branded salvage or rebuilt." }[v("brand")]);
       P("As far as the seller knows, the odometer reading above is true.");
-      P("Accidents, repairs and problems the seller knows about: " + (v("issues") || "none") + ".");
+      P("Accidents, repairs and problems the seller knows about: " + (v("issues") || (v("accidents") === "yes" ? "[describe the accident]" : "none")) + ".");
       P({ none: "It is sold without a safety certificate.", included: "The seller provides a valid safety certificate at the handover.", buyer: "The buyer is responsible for getting the safety certificate." }[v("safety")]);
       H("Condition");
       if (on("asis")) P("The car is sold as is. The seller gives no warranty, and repairs after the handover are the buyer's. This doesn't cover anything untrue in section " + (n - 1) + ", or a serious problem the seller knew about and didn't mention.");
@@ -70,13 +72,13 @@
       P("The seller keeps the car for the buyer until the end of " + (day("hold") || "[date]") + ", and won't sell it or promise it to anyone else before then.");
       var c = [on("cInspect") && "a mechanic chosen by the buyer inspects the car and the buyer is satisfied", on("cLien") && "a lien search shows no money owing", on("cLoan") && "the buyer's loan is approved"].filter(Boolean);
       if (c.length) { P("The buyer completes the purchase if:"); c.forEach(function (x) { P("- " + x + "."); }); P("The buyer arranges these before that date. If one isn't met, the deposit goes back in full within 3 days."); }
-      P({ conditions: "If every condition is met and the buyer still doesn't buy, the seller keeps the deposit.", full: "If the buyer changes their mind for any reason, the deposit goes back in full within 3 days.", kept: "If the buyer changes their mind" + (c.length ? " for any other reason" : "") + ", the seller keeps the deposit." }[v("back")]);
+      P({ conditions: c.length ? "If every condition is met and the buyer still doesn't buy, the seller keeps the deposit." : "If the buyer changes their mind, the seller keeps the deposit.", full: "If the buyer changes their mind for any reason, the deposit goes back in full within 3 days.", kept: "If the buyer changes their mind" + (c.length ? " for any other reason" : "") + ", the seller keeps the deposit." }[v("back")]);
       P("If the seller doesn't sell the car to the buyer at this price, the deposit goes back in full within 3 days.");
       P("When you complete the sale, sign a sale agreement as well.");
     }
     if (k === "testdrive" || k === "lend") {
       H(k === "lend" ? "When" : "The drive");
-      P("The driver has the car from " + at("start", "startTime", "[date]") + " until " + at("end", "endTime", "[date]") + ".");
+      P("The driver has the car from " + at("start", "startTime", "[date]") + " until " + (v("start") && v("end") && v("end") + v("endTime") < v("start") + v("startTime") ? "[a date after the start]" : at("end", "endTime", "[date]")) + ".");
       if (v("area")) P("Where it can go: " + v("area") + ".");
       P("Only the driver named here may drive it. They have a valid licence, and won't drive after drinking or using drugs.");
       if (on("licence")) P("The owner has seen the driver's licence.");
@@ -92,7 +94,8 @@
       H("Insurance, damage and tickets");
       P(on("insOwner") ? "The owner has asked their insurer and says this driver is covered for this use." : "The owner has not confirmed insurance for this driver. Neither of us should start until the owner's insurer has said this driver is covered.");
       P("Tickets, tolls and parking from this time are the driver's.");
-      P("If the car is damaged or stolen, the driver tells the owner right away and pays what insurance doesn't cover, unless someone else was at fault and pays.");
+      P("If the car is damaged or stolen, the driver tells the owner right away and pays for damage they caused that insurance doesn't cover. They don't pay for theft, weather or damage someone else caused, if they took reasonable care of the car.");
+      if (on("insOwner")) P("If the owner was wrong about the insurance, the owner bears the loss that insurance would have covered.");
       P("If it breaks down through no fault of the driver, the owner pays for the repair. The driver doesn't have it repaired without the owner's agreement.");
       if (k === "testdrive") P("This isn't a promise to buy or to sell.");
     }
@@ -103,7 +106,7 @@
     P("We have read this agreement, we understand it, and we agree to it.");
     if (people) { P("Signed electronically by:"); people.forEach(function (p) { P("- " + p.name + (p.role ? ", " + p.role.toLowerCase() : "")); }); }
     else signers().forEach(function (p) { P(""); P((p.name || "[" + p.role + "]") + "  ____________________________   Date: ____________"); });
-    L.push("", "Made with the free agreement builder at listyourcar.ca, which is not a party to it. General information, not legal advice. The province's own transfer forms still have to be signed.");
+    L.push("", "Made with the free agreement builder at listyourcar.ca, which is not a party to it. General information, not legal advice." + (k === "sale" ? " The province's own transfer forms still have to be signed." : ""));
     return L.join("\n");
   }
   function signers() {
@@ -123,7 +126,7 @@
     e.preventDefault();
     $("#ag-text").textContent = build();
     var k = kind();
-    $("#ag-ink").innerHTML = k === "testdrive" || k === "lend" ? "" : "<p><strong></strong> <span></span></p>";
+    $("#ag-ink").innerHTML = k !== "sale" ? "" : "<p><strong></strong> <span></span></p>";
     if ($("#ag-ink p")) { $("#ag-ink strong").textContent = PROV[v("province")].name + ":"; $("#ag-ink span").textContent = PROV[v("province")].ink; }
     $("[data-cal]", out).hidden = !dates().some(function (d) { return d.date; });
     out.hidden = false; signBox.hidden = true;
@@ -143,7 +146,7 @@
     if (gaps.length) { $("#ag-ink").innerHTML = "<p class='field-note is-error' role='alert'></p>"; $("#ag-ink p").textContent = "Fill in the blanks first, so nobody signs an unfinished agreement: " + gaps.filter(function (x, i) { return gaps.indexOf(x) === i; }).join(", ") + "."; return; }
     var w = WORDS[kind()];
     signBox.hidden = false;
-    window.SignKit.panel(signBox, { kind: kind, roles: [w.a, w.b, "Witness"], getPeople: signers, getText: build, getDates: dates });
+    window.SignKit.panel(signBox, { kind: kind, roles: [w.a, w.b], getPeople: signers, getText: build, getDates: dates });
     signBox.scrollIntoView({ block: "start" });
   });
   /* A link from a listing or the estimate can fill in the car: ?year=&make=&model=&mileage=&kind= */

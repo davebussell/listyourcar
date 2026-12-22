@@ -106,8 +106,8 @@ export default async (req, context) => {
       await s.setJSON(`s/${id}/${who}`, { at, name, img, hash: rec.hash });
       const after = await C.view(s, rec, who);
       if (after.status === "signed" && rec.delivery === "email" && !(await s.get("c/" + id, { type: "json" }))) {
-        await s.setJSON("c/" + id, { at });
         await C.finished(rec, after);
+        await s.setJSON("c/" + id, { at }).catch(() => {});
       }
       return json(after);
     }

@@ -54,7 +54,7 @@
     el.setAttribute("data-clarity-mask", "true");
     el.innerHTML =
       '<h2 class="sk-h">Get it signed</h2>' +
-      '<p class="sk-lead">Each person gets their own private link, reads the same agreement on their phone or computer, and signs it. When everyone has signed, you all have the signed copy.</p>' +
+      '<p class="sk-lead">Each person gets their own private link, reads the same agreement on their phone or computer, and signs it. Once everyone has signed, each link opens the signed copy to print or save.</p>' +
       '<form novalidate><fieldset class="sk-set"><legend>Who signs</legend><div class="sk-people"></div>' +
       '<button type="button" class="sk-link" data-add>Add another person</button></fieldset>' +
       '<fieldset class="sk-set" data-how hidden><legend>How they get it</legend>' +
@@ -147,7 +147,7 @@
       d.innerHTML = "<h3></h3><p></p><div data-links></div><h3>Your link</h3><p>Keep this one for yourself. It shows who has signed, and lets you cancel or delete the agreement. There's no other way back to it, so save it now.</p>";
       $("h3", d).textContent = j.delivery === "email" ? (j.sendOn ? "It goes out on " + day(j.sendOn) + "." : "Sent. Everyone has their own link by email.") : "Send each person their own link.";
       $("p", d).textContent = j.failed && j.failed.length ? "We couldn't email " + j.failed.join(", ") + ". Check the address, delete this one and send it again."
-        : j.delivery === "email" ? "Replies come straight to you." : "The link is how we know who is signing, so give each one only to the person named on it. One of them may be yours.";
+        : j.delivery === "email" ? "Replies come straight to you, and everyone gets an email once it's fully signed." : "The link is how we know who is signing, so give each one only to the person named on it. One of them may be yours. We don't send anyone a message when it's signed, so check your own link below.";
       j.people.forEach(function (p) { if (p.link && j.delivery === "links") $("[data-links]", d).appendChild(linkRow(p.name, p.role, p.link)); });
       d.appendChild(linkRow("Follow this agreement", "", j.manage, true));
       d.hidden = false; d.focus();
@@ -192,7 +192,7 @@
       $(".sk-title", app).textContent = v.title;
       var left = v.people.filter(function (p) { return !p.signedAt; }).map(function (p) { return p.name; });
       $("[data-sum]", app).textContent = v.status === "signed" ? "Print it or save it as a PDF now. We keep it until " + day(v.keepUntil) + ", and the person who made it can delete it sooner."
-        : canSign ? "Hello " + mine.name + ". Read the whole agreement below. If you agree, sign at the bottom." + (v.signBy ? " Please sign by " + day(v.signBy) + "." : "")
+        : canSign ? "Hello " + mine.name + ". Read the whole agreement below. If you agree, sign at the bottom." + (v.signBy ? " Please sign by " + day(v.signBy) + "." : "") + " The person who made it can see that you've opened it."
         : v.status === "waiting" ? "Still to sign: " + left.join(", ") + "." + (v.signBy ? " Sign by " + day(v.signBy) + "." : "")
         : v.status === "scheduled" ? "It goes out on " + day(v.sendOn) + "." : v.status === "declined" ? "Nobody else can sign this one. Agree on the changes and make a new one." : "Nobody can sign this one any more.";
       $(".sk-body", app).textContent = v.text;

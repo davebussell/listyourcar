@@ -17,6 +17,11 @@ The home page is a free value estimate: enter the year, make, model, kilometres 
 - [Sell by city](https://listyourcar.ca/sell-my-car/): selling in Toronto, Vancouver, Montreal, Calgary, Ottawa, Edmonton, Winnipeg or Halifax, directly to dealers now or at auction from May 1, 2027
 - [Skip the dealer](https://listyourcar.ca/skip-the-dealer/): sell straight to a private buyer or buy from the owner: trade-in, dealers bidding and a private sale side by side, checks before any money moves, and private-sale paperwork by province
 
+## Tools
+- [All tools](https://listyourcar.ca/tools/): agreements, prices and buyer finders in one place
+- [Agreement builder](https://listyourcar.ca/tools/agreement/): a plain-language agreement for a private car sale, a deposit, a test drive or lending a car, to print or have everyone sign online
+- [Paperwork by province](https://listyourcar.ca/tools/paperwork/): what the seller and the buyer each sign and bring in a private sale, with sources, and where a pen signature is needed
+
 ## Find Buyers
 - [Find Buyers: every dealership in Canada, mapped](https://listyourcar.ca/find-buyers.html): an interactive map of the 4,337 franchised and independent dealerships in the buyer network; pin a postal code to see which of them would be called for your car
 - [Compare dealers](https://listyourcar.ca/compare/): 118 head-to-head comparisons of rival dealerships across 12 Canadian cities: which is the likelier buyer for your car and which is the better place to buy your next one

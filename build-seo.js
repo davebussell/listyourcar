@@ -707,7 +707,7 @@ require("./seo-tools.js")({ ROOT, ORIGIN, shell, track, esc, breadcrumbLd });
     <div>
       <h2>Private-sale paperwork by province</h2>
       ${paperwork}
-      <p class="muted small">Rules change; confirm with your provincial registry before the handover. <a class="link" href="/tools/paperwork/">The full list, with sources</a></p>
+      <p class="muted small">Rules change; confirm with your provincial registry before the handover. <a class="link" href="/tools/paperwork/">What each province asks you to sign, with sources</a></p>
       <div class="hero-actions"><a class="btn btn-ghost" href="/tools/agreement/">Make the sale agreement</a></div>
     </div>
   </section>

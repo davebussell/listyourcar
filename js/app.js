@@ -69,7 +69,7 @@ function initChrome() {
   }));
   if (menus.length) {
     document.addEventListener("click", (e) => { menus.forEach((m) => { if (!m.el.contains(e.target)) close(m); }); });
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape") menus.forEach(close); });
+    document.addEventListener("keydown", (e) => { if (e.key !== "Escape") return; const open = menus.find((m) => m.el.getAttribute("aria-expanded") === "true"); menus.forEach(close); if (open) open.btn.focus(); });
   }
 
   initImageFallback();
