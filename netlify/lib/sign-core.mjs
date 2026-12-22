@@ -167,7 +167,9 @@ export async function remind(rec, st) {
 /* Tells everyone it is fully signed. Keeps track of who has been told in c/<id>, so a failed send is tried again
    (now, and by the daily job for a few days) without anyone being told twice. */
 export async function finished(s, rec) {
-  const c = (await s.get("c/" + rec.id, { type: "json" })) || { told: [], tries: 0 };
+  const old = await s.get("c/" + rec.id, { type: "json" });
+  if (old && !old.told) return true;   // told before 2026-12-22, when this record was only a date
+  const c = old || { told: [], tries: 0 };
   if (c.told.length >= rec.people.length || c.tries >= 5) return true;
   c.tries++;
   for (let i = 0; i < rec.people.length; i++) {
