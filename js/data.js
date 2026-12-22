@@ -28,8 +28,8 @@ const CITIES = [
     slug: "montreal", name: "Montreal", region: "Greater Montreal",
     province: "QC", provinceName: "Quebec", lat: 45.5019, lon: -73.5674, tz: "America/Toronto",
     market: "A big, price-sensitive market with heavy winter wear on older stock — which means well-kept examples stand out sharply and bid up. Listing details in French widens your bidder pool.",
-    paperwork: "Quebec transfers happen at the SAAQ, and both the seller and buyer generally need to be present. Quebec sales tax is calculated on the higher of the agreed price or the vehicle's estimated value, so an unusually low sale price does not reduce the buyer's tax bill.",
-    tip: "Because the SAAQ needs you both there, agree the appointment slot when you accept the bid — not after.",
+    paperwork: "Quebec transfers go through the SAAQ: in person, with both the seller and the buyer generally present, or online through SAAQclic for many passenger vehicles. Quebec sales tax is calculated on the higher of the agreed price or the vehicle's estimated value, so an unusually low sale price does not reduce the buyer's tax bill.",
+    tip: "If you are going to the SAAQ in person, you both need to be there, so agree the appointment slot when you accept the bid — not after.",
   },
   {
     slug: "calgary", name: "Calgary", region: "Calgary",

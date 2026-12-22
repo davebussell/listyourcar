@@ -278,6 +278,9 @@ const StartFlow = (() => {
         <div class="flow-howto">
           <p><strong>Selling privately${paper ? " in " + esc(paper.provinceName) : ""}:</strong> ${paper ? esc(paper.paperwork) : "Check your province's transfer rules before the handover: a signed bill of sale, the registration and any required inspection."} Meet in daylight, take payment by bank draft you can verify with the issuing bank, and never hand over the keys before the money clears.</p>
         </div>
+        <div class="flow-howto">
+          <p><strong>Found your buyer?</strong> Put the deal in writing and have you both sign it, on paper or online. <a class="link-inline" href="/tools/agreement/?kind=sale&amp;year=${encodeURIComponent(S.car.year || "")}&amp;make=${encodeURIComponent(S.car.make || "")}&amp;model=${encodeURIComponent(S.car.model || "")}&amp;mileage=${encodeURIComponent(S.car.mileage || "")}">Make the sale agreement →</a> <a class="link-inline" href="/tools/agreement/?kind=testdrive">Test drive agreement →</a></p>
+        </div>
         <div class="flow-after">
           <p class="muted">Want dealers to compete as well? <a class="link-inline" href="/start.html?path=dealers">Get dealers bidding on it →</a></p>
         </div>`);

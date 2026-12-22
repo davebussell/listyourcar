@@ -135,7 +135,7 @@ function pageListing() {
         <li>Check for a lien before you pay. A car sold with money owing on it can be repossessed from the new owner. A vehicle history report includes a lien search.</li>
         <li>Have it inspected by a mechanic you choose. A seller who refuses an inspection is telling you something.</li>
         <li>See the car, and the seller's ID and ownership papers, before any money moves. Never send a deposit for a car you haven't seen.</li>
-        <li>Pay by bank draft or a transfer you can confirm with your own bank, and get a signed bill of sale.</li>
+        <li>Pay by bank draft or a transfer you can confirm with your own bank, and get a signed bill of sale. <a class="link-inline" href="/tools/agreement/?kind=sale&amp;year=${encodeURIComponent(L.year)}&amp;make=${encodeURIComponent(L.make)}&amp;model=${encodeURIComponent(L.model)}&amp;mileage=${encodeURIComponent(L.km == null ? "" : L.km)}">Make a sale agreement for this car</a></li>
       </ul>
     </section>
     <section class="cta section-line">

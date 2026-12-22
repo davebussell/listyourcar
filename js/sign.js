@@ -291,6 +291,14 @@
         });
       });
     }
+    /* While signatures are still coming in, look again every 30 seconds. Never while this person still has the
+       signing form open (it would wipe what they typed) or a confirm step armed. */
+    setInterval(function () {
+      if (!V || !key || document.hidden || !/waiting|scheduled/.test(V.status) || $("form.sk-panel", app) || /again to do it/.test(app.textContent)) return;
+      api("view", key).then(function (j) {
+        if (j._ok && JSON.stringify([j.status, j.people.map(function (p) { return [p.signedAt, p.declinedAt, p.openedAt]; })]) !== JSON.stringify([V.status, V.people.map(function (p) { return [p.signedAt, p.declinedAt, p.openedAt]; })])) draw(j);
+      });
+    }, 30000);
     window.addEventListener("hashchange", function () { if (location.hash.length > 60) start(); });
     start();
   }
