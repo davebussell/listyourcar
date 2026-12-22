@@ -1,0 +1,60 @@
+/* sign.css: the signing form and the /sign/ page (js/sign.js). Same file on listyourspace.ca and listyourcar.ca:
+   colours, buttons and type come from each site's own styles.css. */
+.sk-panel { border: 1px solid var(--ink); background: #fff; padding: clamp(1.25rem, 3vw, 2.25rem); margin-top: 2rem; max-width: 52rem; }
+.sk-panel [hidden], .sk-doc [hidden] { display: none !important; }
+.sk-h { font-size: clamp(1.4rem, 2.4vw, 1.9rem); margin: 0 0 0.75rem; }
+.sk-lead { font-size: 1.0625rem; line-height: 1.55; color: var(--ink-2); max-width: 62ch; margin: 0 0 1.5rem; }
+.sk-set { border: 0; padding: 0; margin: 0 0 1.75rem; min-width: 0; }
+.sk-set legend, .sk-lab { font-size: 1rem; font-weight: 600; margin: 0 0 0.75rem; padding: 0; }
+.sk-f { display: block; font-size: 0.875rem; color: var(--ink-2); flex: 1 1 12rem; min-width: 0; margin: 0 0 1rem; }
+.sk-f span, .sk-lab span { font-weight: 400; color: var(--ink-2); }
+.sk-f input, .sk-f select, .sk-f textarea, .sk-linkrow input { display: block; width: 100%; margin-top: 0.35rem; padding: 0.7rem 0.75rem; font: inherit; font-size: 1rem; color: var(--ink); background: #fff; border: 1px solid #8c887d; border-radius: 0; }
+.sk-panel :is(input, select, textarea, button, a, canvas):focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
+.sk-row, .sk-person { display: flex; flex-wrap: wrap; gap: 0 1rem; align-items: end; }
+.sk-row .btn { margin-bottom: 1rem; }
+.sk-person { border-top: 1px solid var(--line); padding-top: 1rem; }
+.sk-person .sk-link { margin-bottom: 1.4rem; }
+.sk-link { background: none; border: 0; padding: 0.4rem 0; font: inherit; font-size: 0.9375rem; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; color: var(--ink); }
+.sk-radio, .sk-tick { display: flex; gap: 0.7rem; align-items: flex-start; padding: 0.35rem 0; font-size: 1rem; line-height: 1.5; cursor: pointer; }
+.sk-radio input, .sk-tick input { width: 1.15rem; height: 1.15rem; margin: 0.2rem 0 0; flex: none; accent-color: var(--ink); }
+.sk-tick { margin: 1rem 0 1.5rem; }
+.sk-verify { background: var(--paper-2); padding: 1rem 1.1rem 0.25rem; margin-bottom: 1.5rem; }
+.sk-verify p { margin: 0 0 1rem; font-size: 0.9375rem; line-height: 1.5; }
+.sk-msg { min-height: 1.5em; margin: 0.9rem 0 0; font-size: 0.9375rem; }
+.sk-msg.is-bad { color: #b31217; }
+.sk-fine { font-size: 0.8125rem; line-height: 1.5; color: var(--ink-2); margin: 0.75rem 0 0; }
+.sk-done:focus { outline: none; }
+.sk-done h3 { font-size: 1.2rem; margin: 0 0 0.5rem; }
+.sk-done > p { margin: 0 0 1rem; line-height: 1.55; }
+.sk-done [data-links] { margin-bottom: 2rem; }
+.sk-linkrow { border-top: 1px solid var(--line); padding: 1rem 0; }
+.sk-linkrow p { margin: 0; }
+.sk-linkrow p span { color: var(--ink-2); margin-left: 0.4rem; }
+.sk-linkrow input { font-size: 0.875rem; }
+.sk-acts { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.8rem; }
+.sk-page { max-width: 56rem; }
+.sk-status { display: inline-block; border: 1px solid var(--ink); padding: 0.3rem 0.7rem; font-size: 0.875rem; margin: 0 0 1.25rem; }
+.sk-status.is-signed { background: #1a6b36; border-color: #1a6b36; color: #fff; }
+.sk-status:is(.is-declined, .is-expired, .is-cancelled) { border-color: #b31217; color: #b31217; }
+.sk-title { font-size: clamp(1.9rem, 4.5vw, 3.25rem); margin: 0 0 1rem; text-wrap: balance; }
+.sk-doc { background: #fff; border: 1px solid var(--line); padding: clamp(1.25rem, 4vw, 3rem); }
+.sk-body { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.6; font-size: 1rem; }
+.sk-file { border: 1px solid var(--ink); padding: 1.25rem; }
+.sk-file p { margin: 0 0 0.9rem; overflow-wrap: anywhere; }
+.sk-sigs h2, .sk-rec h2 { font-size: 1.25rem; margin: 2.5rem 0 0.75rem; }
+.sk-sig { display: inline-block; vertical-align: top; width: min(100%, 20rem); margin: 0 1.5rem 1.5rem 0; }
+.sk-mark { height: 5.5rem; border-bottom: 1px solid var(--ink); display: flex; align-items: flex-end; font: italic 1.75rem/1.2 Georgia, "Times New Roman", serif; padding-bottom: 0.3rem; overflow: hidden; }
+.sk-mark img { max-height: 100%; max-width: 100%; }
+.sk-who, .sk-when { margin: 0.4rem 0 0; font-size: 0.9375rem; }
+.sk-who span, .sk-when { color: var(--ink-2); }
+.sk-when { font-size: 0.8125rem; overflow-wrap: anywhere; }
+.sk-rec dl { margin: 0; font-size: 0.8125rem; line-height: 1.5; }
+.sk-rec dt { font-weight: 600; margin-top: 0.6rem; }
+.sk-rec dd { margin: 0; overflow-wrap: anywhere; color: var(--ink-2); }
+.sk-pad { display: block; width: 100%; height: auto; aspect-ratio: 10 / 3; border: 1px solid #8c887d; background: #fff; touch-action: none; cursor: crosshair; }
+@media print {
+  body.sign-page :is(.site-header, .site-footer, .no-print, .skip) { display: none !important; }
+  body.sign-page, body.sign-page .sk-doc { background: #fff; border: 0; padding: 0; margin: 0; }
+  .sk-body { font-size: 10.5pt; }
+  .sk-sig { break-inside: avoid; }
+}

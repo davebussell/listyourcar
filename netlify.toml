@@ -99,3 +99,11 @@
 # Functions: send-to-dealers emails opted-in dealers (see the file's header).
 [functions]
   directory = "netlify/functions"
+
+# Agreements for signing (2026-12-22): private links, so never cached, indexed or passed on.
+[[headers]]
+  for = "/sign/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Referrer-Policy = "no-referrer"
+    Cache-Control = "no-store"

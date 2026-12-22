@@ -23,7 +23,7 @@ const { estimateValue } = window.LYC_VAL;
 
 const ROOT = __dirname;
 const ORIGIN = "https://listyourcar.ca";
-const V = 43;
+const V = 44;
 const THIS_YEAR = new Date().getFullYear();
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -77,6 +77,22 @@ ${jsonld.map((j) => `<script type="application/ld+json">${j}</script>`).join("\n
       <a href="/auctions.html">Auctions <span class="nav-soon">May 1</span></a>
       <a href="/find-buyers.html">Find Buyers</a>
       <a href="/">What's It Worth</a>
+      <div class="nav-more nav-tools">
+        <button type="button" class="nav-more-btn" aria-expanded="false" aria-haspopup="true">Tools <span class="caret">▾</span></button>
+        <div class="nav-more-menu">
+          <div class="nm-group"><span class="nm-label">Agreements</span>
+            <a href="/tools/agreement/">Agreement builder and signing</a>
+            <a href="/tools/paperwork/">Paperwork by province</a>
+          </div>
+          <div class="nm-group"><span class="nm-label">Price and buyers</span>
+            <a href="/">What's it worth</a>
+            <a href="/find-buyers.html">Buyer map</a>
+            <a href="/compare/">Dealer head to head</a>
+            <a href="/start.html?path=private">Private listing maker</a>
+          </div>
+          <div class="nm-group"><a href="/tools/">All tools</a></div>
+        </div>
+      </div>
       <div class="nav-more">
         <button type="button" class="nav-more-btn" aria-expanded="false" aria-haspopup="true">More <span class="caret">▾</span></button>
         <div class="nav-more-menu">
@@ -113,7 +129,7 @@ ${body}
     </div>
     <div><h4>Sell</h4><a href="/">What's my car worth</a><a href="/sell.html">Auction early access</a><a href="/sell-my-car/">Sell by city</a><a href="/skip-the-dealer/">Skip the dealer</a><a href="/how-it-works.html">How it works</a></div>
     <div><h4>Buy</h4><a href="/auctions.html">Auctions (opening May 1)</a><a href="/find-buyers.html">Buyer map</a><a href="/used-car-dealers/">Used car dealers</a><a href="/compare/">Compare dealers</a><a href="/car-auctions/">Auctions by city</a><a href="/dealers.html">For dealers</a></div>
-    <div><h4>Values</h4><a href="/what-is-my-car-worth/">Car values by model</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></div>
+    <div><h4>Tools</h4><a href="/tools/agreement/">Agreement builder</a><a href="/tools/paperwork/">Paperwork by province</a><a href="/tools/">All tools</a><a href="/what-is-my-car-worth/">Car values by model</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></div>
   </div>
   <div class="footer-bottom"><p>&copy; <span id="year"></span> listyourcar.ca — All rights reserved.</p></div>
 </footer>
@@ -617,6 +633,8 @@ try {
 const h2h = require("./seo-h2h.js")({ ROOT, ORIGIN, shell, track, esc, breadcrumbLd });
 const guides = require("./seo-dealer-guides.js")({ ROOT, ORIGIN, shell, track, esc, breadcrumbLd, h2h });
 
+require("./seo-tools.js")({ ROOT, ORIGIN, shell, track, esc, breadcrumbLd });
+
 /* ============================================================
    4c. Skip the dealer — selling to, and buying from, a person
    ============================================================ */
@@ -676,7 +694,7 @@ const guides = require("./seo-dealer-guides.js")({ ROOT, ORIGIN, shell, track, e
     <div>
       <h2>Buying from an owner</h2>
       <p class="muted">Every listing made here shows the asking price against our estimate for that car, and lets you email, call or text the owner — whichever they've allowed — or send an offer in one step. From May 1, 2027, you'll also be able to bid in online auctions, where everyday buyers bid alongside dealers.</p>
-      <div class="ud-prov"><h3>Before any money moves</h3><p class="muted">Check for a lien — a car sold with money owing can be repossessed from the new owner, and a vehicle history report includes a lien search. Have a mechanic you choose inspect it. See the car, the seller's ID and the ownership papers before paying anything, and never send a deposit for a car you haven't seen. Pay by bank draft or a transfer you can confirm with your own bank, and get a signed bill of sale.</p></div>
+      <div class="ud-prov"><h3>Before any money moves</h3><p class="muted">Check for a lien — a car sold with money owing can be repossessed from the new owner, and a vehicle history report includes a lien search. Have a mechanic you choose inspect it. See the car, the seller's ID and the ownership papers before paying anything, and never send a deposit for a car you haven't seen. Pay by bank draft or a transfer you can confirm with your own bank, and get a signed bill of sale. The <a class="link" href="/tools/agreement/">agreement builder</a> makes one you can both sign.</p></div>
       <div class="hero-actions">
         <a class="btn btn-ghost" href="/auctions.html#buyers">Hear when auctions open</a>
         <a class="btn btn-ghost" href="/">Check what a car is worth</a>
@@ -689,7 +707,8 @@ const guides = require("./seo-dealer-guides.js")({ ROOT, ORIGIN, shell, track, e
     <div>
       <h2>Private-sale paperwork by province</h2>
       ${paperwork}
-      <p class="muted small">Rules change; confirm with your provincial registry before the handover.</p>
+      <p class="muted small">Rules change; confirm with your provincial registry before the handover. <a class="link" href="/tools/paperwork/">The full list, with sources</a></p>
+      <div class="hero-actions"><a class="btn btn-ghost" href="/tools/agreement/">Make the sale agreement</a></div>
     </div>
   </section>
 

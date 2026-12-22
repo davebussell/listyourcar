@@ -21,7 +21,7 @@
   <meta name="twitter:title" content="Sell your car to the highest bidder" />
   <meta name="twitter:description" content="Reach several buyers near you directly today. From May 1, 2027, online auctions where dealers and everyday car buyers bid." />
   <meta name="twitter:image" content="https://listyourcar.ca/assets/cars/model3.jpg" />
-  <link rel="stylesheet" href="css/styles.css?v=43" />
+  <link rel="stylesheet" href="css/styles.css?v=44" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"listyourcar.ca","url":"https://listyourcar.ca/","description":"See what your car is worth and reach several buyers near you directly. Online car auctions, open to dealers and everyday buyers, launch May 1, 2027.","areaServed":{"@type":"Country","name":"Canada"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"listyourcar.ca","url":"https://listyourcar.ca/"}</script>
 </head>
@@ -35,6 +35,22 @@
         <a href="auctions.html">Auctions <span class="nav-soon">May 1</span></a>
         <a href="find-buyers.html">Find Buyers</a>
         <a href="/">What's It Worth</a>
+        <div class="nav-more nav-tools">
+          <button type="button" class="nav-more-btn" aria-expanded="false" aria-haspopup="true">Tools <span class="caret">▾</span></button>
+          <div class="nav-more-menu">
+            <div class="nm-group"><span class="nm-label">Agreements</span>
+              <a href="/tools/agreement/">Agreement builder and signing</a>
+              <a href="/tools/paperwork/">Paperwork by province</a>
+            </div>
+            <div class="nm-group"><span class="nm-label">Price and buyers</span>
+              <a href="/">What's it worth</a>
+              <a href="/find-buyers.html">Buyer map</a>
+              <a href="/compare/">Dealer head to head</a>
+              <a href="/start.html?path=private">Private listing maker</a>
+            </div>
+            <div class="nm-group"><a href="/tools/">All tools</a></div>
+          </div>
+        </div>
         <div class="nav-more">
           <button type="button" class="nav-more-btn" aria-expanded="false" aria-haspopup="true">More <span class="caret">▾</span></button>
           <div class="nav-more-menu">
@@ -139,6 +155,19 @@
     </div>
   </section>
 
+  <!-- TOOLS: the site is a place to sell and a set of tools (Dave, 2026-12-22) -->
+  <section class="section section-line" id="tools">
+    <div class="container">
+      <div class="section-head reveal"><h2>Tools for the rest of the deal</h2><a href="/tools/" class="link">All tools</a></div>
+      <div class="tool-list reveal">
+        <a class="tool-row" href="/tools/agreement/"><h3>Agreement builder</h3><p>Write up a sale, a deposit, a test drive or a loan of the car, then send it to everyone to sign online.</p></a>
+        <a class="tool-row" href="/tools/paperwork/"><h3>Paperwork by province</h3><p>What the seller and the buyer each sign and bring when a car changes hands.</p></a>
+        <a class="tool-row" href="/find-buyers.html"><h3>Buyer map</h3><p>The dealers near a postal code that buy cars.</p></a>
+        <a class="tool-row" href="/start.html?path=private"><h3>Private listing maker</h3><p>One page for your car, with a link you can share anywhere.</p></a>
+      </div>
+    </div>
+  </section>
+
   <!-- THE ESTIMATE PITCH -->
   <section class="section section-line">
     <div class="container editorial">
@@ -213,7 +242,7 @@
       </div>
       <div><h4>Sell</h4><a href="/">What's my car worth</a><a href="sell.html">Auction early access</a><a href="/sell-my-car/">Sell by city</a><a href="/skip-the-dealer/">Skip the dealer</a><a href="how-it-works.html">How it works</a></div>
       <div><h4>Buy</h4><a href="auctions.html">Auctions (opening May 1)</a><a href="find-buyers.html">Buyer map</a><a href="/used-car-dealers/">Used car dealers</a><a href="/compare/">Compare dealers</a><a href="/car-auctions/">Auctions by city</a><a href="dealers.html">For dealers</a></div>
-      <div><h4>Values</h4><a href="/what-is-my-car-worth/">Car values by model</a><a href="/credits.html">Photo credits</a><a href="about.html">About</a><a href="contact.html">Contact</a></div>
+      <div><h4>Tools</h4><a href="/tools/agreement/">Agreement builder</a><a href="/tools/paperwork/">Paperwork by province</a><a href="/tools/">All tools</a><a href="/what-is-my-car-worth/">Car values by model</a><a href="/credits.html">Photo credits</a><a href="about.html">About</a><a href="contact.html">Contact</a></div>
     </div>
     <div class="footer-bottom"><p>&copy; <span id="year"></span> listyourcar.ca — All rights reserved.</p></div>
   </footer>
@@ -224,7 +253,7 @@
   <script src="js/store.js?v=37"></script>
   <script src="js/config.js?v=37"></script>
   <script src="js/analytics.js?v=37"></script>
-  <script src="js/app.js?v=37"></script>
+  <script src="js/app.js?v=44"></script>
   <script src="js/auction.js?v=43"></script>
   <script src="js/locator.js?v=43"></script>
 <!-- Registers the Netlify Form "lead" that js/config.js posts to. Keep the field names in sync. -->

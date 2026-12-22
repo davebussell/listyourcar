@@ -55,6 +55,18 @@ Portfolio-wide rules and the registry of every site live in `davebussell/portfol
   file has 0 phones, a code to dave@ arrived and signed in (4,195 phones), a view was counted, sign-out gates again. The static city
   guides still show phone numbers (left open on purpose: search pages). Deploy previews have no RESEND_API_KEY, so codes only send in
   production. Pre-existing: /dealer.html scrolls sideways at 375px (the dealer-facts list), also on the live site before this change.
+## Tools and signing (Dave, 2026-12-22, by voice: agreements for the transaction, signed by everyone, under a visible Tools menu)
+- Built on branch `agreement-tools`, NOT live until Dave says yes. `seo-tools.js` (run by build-seo.js) writes /tools/, /tools/agreement/,
+  /tools/paperwork/ and /sign/ (noindex). The builder is `js/car-agreement.js`: sale, deposit, test drive, lending or renting a car.
+- Private car rentals stay off this site as a listing product (Dec 15). The lending agreement is only a document, asked for on Dec 22.
+- Signing: `netlify/functions/sign.mjs` + `sign-daily.mjs` (once a day), `netlify/lib/sign-core.mjs`, `js/sign.js`, `css/sign.css` are the SAME
+  files as in listyourspace (change both). What differs is `netlify/lib/sign-site.mjs`. Storage: Netlify Blobs store "agreements", 12 months.
+- Email goes out only for someone who confirmed their own address with the free-account code (gate.mjs), with fixed wording and no free text,
+  so the tool can't be used to send strangers anything. The maker never sees the other people's links in email mode.
+- Rules on /tools/paperwork/ were read on 2026-12-22 and each links its page. PEI and the territories are not researched, and say so.
+  ICBC refuses electronic signatures on APV9T; ServiceOntario wants an original bill of sale.
+- "What's It Worth" leaves the top row between 1261 and 1500 px to make room; it is in Tools and the logo goes there.
+
 ## Forms
 - Every form (contact, sell/auction listings, bids, dealer claims) goes through `window.submitForm` in `js/config.js`. With
   `FORM_ENDPOINT` empty it posts to the Netlify Form `lead`, registered by the hidden form at the bottom of `index.html`. Its fields:

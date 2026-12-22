@@ -59,18 +59,17 @@ function initChrome() {
     });
   }
 
-  // "More" disclosure — click to open, outside-click or Esc to close.
-  const more = $(".nav-more");
-  if (more) {
-    const btn = $(".nav-more-btn", more);
-    const close = () => { more.removeAttribute("aria-expanded"); btn.setAttribute("aria-expanded", "false"); };
-    btn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      if (more.getAttribute("aria-expanded") === "true") close();
-      else { more.setAttribute("aria-expanded", "true"); btn.setAttribute("aria-expanded", "true"); }
-    });
-    document.addEventListener("click", (e) => { if (!more.contains(e.target)) close(); });
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
+  // Menu disclosures ("Tools", "More"): click to open, outside-click or Esc to close, one open at a time.
+  const menus = $$(".nav-more").map((el) => ({ el, btn: $(".nav-more-btn", el) }));
+  const close = (m) => { m.el.removeAttribute("aria-expanded"); m.btn.setAttribute("aria-expanded", "false"); };
+  menus.forEach((m) => m.btn.addEventListener("click", () => {
+    const open = m.el.getAttribute("aria-expanded") === "true";
+    menus.forEach(close);
+    if (!open) { m.el.setAttribute("aria-expanded", "true"); m.btn.setAttribute("aria-expanded", "true"); }
+  }));
+  if (menus.length) {
+    document.addEventListener("click", (e) => { menus.forEach((m) => { if (!m.el.contains(e.target)) close(m); }); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") menus.forEach(close); });
   }
 
   initImageFallback();
