@@ -152,7 +152,7 @@ function metroOfPosition(pos) {
   return slug;
 }
 
-module.exports = function buildDealerGuides({ ROOT, ORIGIN, shell, track, esc, breadcrumbLd, h2h = { byMetro: {} } }) {
+module.exports = function buildDealerGuides({ ROOT, ORIGIN, shell, track, esc, breadcrumbLd, h2h = { byMetro: {} }, modelLinks = () => "" }) {
   const bundle = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "dealers.json"), "utf8"));
   /* The buyer's take comes from js/dealers.js — the same function the
      browser runs — so a page and the live site never disagree. */
@@ -451,6 +451,11 @@ module.exports = function buildDealerGuides({ ROOT, ORIGIN, shell, track, esc, b
   </section>
 
   <p class="muted small ud-note">Dealer details come from our dealer network and may be out of date — call ahead before you visit. Figures on this page were computed from that network when it was last built.</p>
+
+  <section class="linkfarm">
+    <h2>Trade-in values before you go</h2>
+    <div class="lf-links">${modelLinks(METROS.indexOf(m))}</div>
+  </section>
 
   <section class="linkfarm">
     <h2>Used car dealers in other cities</h2>

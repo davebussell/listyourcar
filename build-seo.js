@@ -183,6 +183,8 @@ const MODELS = [
   ["Tesla", "Model 3"], ["Tesla", "Model Y"],
   ["Volkswagen", "Tiguan"], ["Volkswagen", "Golf"],
 ];
+/* Models first sold in Canada inside the ten-year table: no values for years they did not exist. */
+const FIRST_SOLD = { "Tesla Model 3": 2018, "Tesla Model Y": 2020 };
 
 /* ============================================================
    1. Sell my car in <city>
@@ -385,7 +387,8 @@ for (const [make, model] of MODELS) {
 
   // Value by model year, at distance typical for the age.
   const years = [];
-  for (let y = THIS_YEAR - 1; y >= THIS_YEAR - 10; y--) {
+  const firstYear = Math.max(THIS_YEAR - 10, FIRST_SOLD[`${make} ${model}`] || 0);
+  for (let y = THIS_YEAR - 1; y >= firstYear; y--) {
     const age = THIS_YEAR - y;
     const km = age * 16000;
     const e = estimateValue({ make, model, year: y, mileage: km, condition: "good" });
@@ -417,7 +420,11 @@ for (const [make, model] of MODELS) {
   }).join("");
 
   const sample = estimateValue({ make, model, year: refYear, mileage: 5 * 16000, condition: "good" });
-  const others = MODELS.filter(([mk, md]) => !(mk === make && md === model))
+  // The same make first, then the next models round the list, so every value page is linked from about 14 others. (Until
+  // 2026-12-23 this was always the first 14 of the list, and 16 pages had one link in all: Google had indexed 4 of 31.)
+  const at = MODELS.findIndex(([mk, md]) => mk === make && md === model);
+  const ring = MODELS.slice(at + 1).concat(MODELS.slice(0, at));
+  const others = ring.filter(([mk]) => mk === make).concat(ring.filter(([mk]) => mk !== make))
     .slice(0, 14)
     .map(([mk, md]) => `<a href="/what-is-my-car-worth/${slugify(mk + "-" + md)}/">${esc(mk)} ${esc(md)} value</a>`).join("");
   const cityLinks = D.CITIES.map((c) => `<a href="/sell-my-car/${c.slug}/">Sell a ${esc(make)} ${esc(model)} in ${esc(c.name)}</a>`).join("");
@@ -508,8 +515,9 @@ for (const [make, model] of MODELS) {
 
   shell({
     file: `what-is-my-car-worth/${slug}/index.html`,
-    title: `What is a ${make} ${model} worth? ${THIS_YEAR} Canadian values | listyourcar.ca`,
-    desc: `${make} ${model} values in Canada by year, distance and condition. See trade-in value versus what competitive bidding should get you — a ${refYear} is worth about ${money(sample.tradeIn)} on trade, ${money(sample.bidLow)}–${money(sample.bidHigh)} at auction.`,
+    // People search "<year> <model> trade in value" (Search Console, 2026-12-23).
+    title: `${make} ${model} trade-in value in Canada, ${firstYear} to ${THIS_YEAR - 1}`,
+    desc: `What a ${make} ${model} is worth in Canada by year and km. A ${refYear} with 80,000 km: about ${money(sample.tradeIn)} on trade-in, up to ${money(sample.privateHigh)} sold privately.`,
     canonical: `${ORIGIN}/what-is-my-car-worth/${slug}/`,
     dataPage: "model",
     body,
@@ -630,8 +638,11 @@ try {
 /* ============================================================
    4b. Used car dealers by metro — see seo-dealer-guides.js
    ============================================================ */
+/* Ten value pages, starting somewhere else on each page that asks, so the links spread over all of them. */
+const modelLinks = (n) => Array.from({ length: 10 }, (_, k) => MODELS[(n * 7 + k * 3) % MODELS.length])
+  .map(([mk, md]) => `<a href="/what-is-my-car-worth/${slugify(mk + "-" + md)}/">${esc(mk)} ${esc(md)} trade-in value</a>`).join("");
 const h2h = require("./seo-h2h.js")({ ROOT, ORIGIN, shell, track, esc, breadcrumbLd });
-const guides = require("./seo-dealer-guides.js")({ ROOT, ORIGIN, shell, track, esc, breadcrumbLd, h2h });
+const guides = require("./seo-dealer-guides.js")({ ROOT, ORIGIN, shell, track, esc, breadcrumbLd, h2h, modelLinks });
 
 require("./seo-tools.js")({ ROOT, ORIGIN, shell, track, esc, breadcrumbLd });
 
@@ -746,14 +757,29 @@ const core = [
   [`${ORIGIN}/about.html`, "0.4"],
   [`${ORIGIN}/contact.html`, "0.4"],
 ];
+/* A date Google can trust: it moves only when the page's own content does (scripts, styles and ?v= versions ignored).
+   Until 2026-12-23 every build stamped all 225 addresses with the same day. Kept in data/lastmod.json. */
 const today = new Date().toISOString().slice(0, 10);
+const LM = path.join(ROOT, "data", "lastmod.json");
+const seen = fs.existsSync(LM) ? JSON.parse(fs.readFileSync(LM, "utf8")) : {};
+const lastmod = {};
+const dateOf = (loc) => {
+  const rel = loc.slice(ORIGIN.length + 1);
+  const html = fs.readFileSync(path.join(ROOT, rel === "" || rel.endsWith("/") ? rel + "index.html" : rel), "utf8");
+  const own = (/<title>[\s\S]*?<\/title>/.exec(html) || [""])[0] + (/<main[\s\S]*<\/main>/.exec(html) || [html])[0].replace(/\?v=\d+/g, "").replace(/\s+/g, " ");
+  const h = require("crypto").createHash("sha1").update(own).digest("hex").slice(0, 12);
+  lastmod[loc] = seen[loc] && seen[loc].h === h ? seen[loc] : { d: seen[loc] ? today : SEED_DAY, h };
+  return lastmod[loc].d;
+};
+const SEED_DAY = process.env.LASTMOD_SEED || today;
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${core.map(([loc, p]) => `  <url><loc>${loc}</loc><lastmod>${today}</lastmod><priority>${p}</priority></url>`).join("\n")}
-${urls.map((u) => `  <url><loc>${u.loc}</loc><lastmod>${today}</lastmod><priority>${u.priority}</priority></url>`).join("\n")}
+${core.map(([loc, p]) => `  <url><loc>${loc}</loc><lastmod>${dateOf(loc)}</lastmod><priority>${p}</priority></url>`).join("\n")}
+${urls.map((u) => `  <url><loc>${u.loc}</loc><lastmod>${dateOf(u.loc)}</lastmod><priority>${u.priority}</priority></url>`).join("\n")}
 </urlset>
 `;
 fs.writeFileSync(path.join(ROOT, "sitemap.xml"), sitemap);
+fs.writeFileSync(LM, JSON.stringify(lastmod, null, 1) + "\n");
 
 console.log(`Generated ${count} SEO pages`);
 console.log(`  sell-my-car/       ${D.CITIES.length} cities + index`);

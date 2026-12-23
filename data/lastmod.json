@@ -1,0 +1,902 @@
+{
+ "https://listyourcar.ca/": {
+  "d": "2026-12-23",
+  "h": "33c5ad241912"
+ },
+ "https://listyourcar.ca/start.html": {
+  "d": "2026-12-15",
+  "h": "608b5fde6e62"
+ },
+ "https://listyourcar.ca/sell.html": {
+  "d": "2026-12-16",
+  "h": "0cd3a000d71a"
+ },
+ "https://listyourcar.ca/auctions.html": {
+  "d": "2026-12-16",
+  "h": "5e36eef3e112"
+ },
+ "https://listyourcar.ca/find-buyers.html": {
+  "d": "2026-12-16",
+  "h": "c424c6e02353"
+ },
+ "https://listyourcar.ca/how-it-works.html": {
+  "d": "2026-12-16",
+  "h": "81b940195054"
+ },
+ "https://listyourcar.ca/dealers.html": {
+  "d": "2026-12-16",
+  "h": "84dbcdd6a943"
+ },
+ "https://listyourcar.ca/about.html": {
+  "d": "2026-12-16",
+  "h": "143c316cd3f3"
+ },
+ "https://listyourcar.ca/contact.html": {
+  "d": "2026-12-15",
+  "h": "03f818a6990a"
+ },
+ "https://listyourcar.ca/sell-my-car/toronto/": {
+  "d": "2026-12-16",
+  "h": "666da635d5fe"
+ },
+ "https://listyourcar.ca/sell-my-car/vancouver/": {
+  "d": "2026-12-16",
+  "h": "059a581b3f1e"
+ },
+ "https://listyourcar.ca/sell-my-car/montreal/": {
+  "d": "2026-12-22",
+  "h": "2155e1938c6d"
+ },
+ "https://listyourcar.ca/sell-my-car/calgary/": {
+  "d": "2026-12-16",
+  "h": "d09471197580"
+ },
+ "https://listyourcar.ca/sell-my-car/edmonton/": {
+  "d": "2026-12-16",
+  "h": "b416a5b6a208"
+ },
+ "https://listyourcar.ca/sell-my-car/ottawa/": {
+  "d": "2026-12-16",
+  "h": "3adc1b5e2d52"
+ },
+ "https://listyourcar.ca/sell-my-car/winnipeg/": {
+  "d": "2026-12-16",
+  "h": "a0accbc568e5"
+ },
+ "https://listyourcar.ca/sell-my-car/halifax/": {
+  "d": "2026-12-16",
+  "h": "3bbe8ae18f88"
+ },
+ "https://listyourcar.ca/car-auctions/toronto/": {
+  "d": "2026-12-16",
+  "h": "09296154c710"
+ },
+ "https://listyourcar.ca/car-auctions/vancouver/": {
+  "d": "2026-12-16",
+  "h": "63e4f69f4e76"
+ },
+ "https://listyourcar.ca/car-auctions/montreal/": {
+  "d": "2026-12-22",
+  "h": "da2cc942822d"
+ },
+ "https://listyourcar.ca/car-auctions/calgary/": {
+  "d": "2026-12-16",
+  "h": "d169a39f0ee6"
+ },
+ "https://listyourcar.ca/car-auctions/edmonton/": {
+  "d": "2026-12-16",
+  "h": "62202d801ff9"
+ },
+ "https://listyourcar.ca/car-auctions/ottawa/": {
+  "d": "2026-12-16",
+  "h": "7b5cc86209b2"
+ },
+ "https://listyourcar.ca/car-auctions/winnipeg/": {
+  "d": "2026-12-16",
+  "h": "4d451ce6a4d9"
+ },
+ "https://listyourcar.ca/car-auctions/halifax/": {
+  "d": "2026-12-16",
+  "h": "7e2835b48b72"
+ },
+ "https://listyourcar.ca/what-is-my-car-worth/toyota-rav4/": {
+  "d": "2026-12-23",
+  "h": "da08daeccebe"
+ },
+ "https://listyourcar.ca/what-is-my-car-worth/toyota-corolla/": {
+  "d": "2026-12-23",
+  "h": "21bef70c8afc"
+ },
+ "https://listyourcar.ca/what-is-my-car-worth/toyota-camry/": {
+  "d": "2026-12-23",
+  "h": "a753cdbe8ef5"
+ },
+ "https://listyourcar.ca/what-is-my-car-worth/toyota-tacoma/": {
+  "d": "2026-12-23",
+  "h": "317928c0c281"
+ },
+ "https://listyourcar.ca/what-is-my-car-worth/toyota-highlander/": {
+  "d": "2026-12-23",
+  "h": "56ed18efc40e"
+ },
+ "https://listyourcar.ca/what-is-my-car-worth/honda-civic/": {
+  "d": "2026-12-23",
+  "h": "072471472210"
+ },
+ "https://listyourcar.ca/what-is-my-car-worth/honda-cr-v/": {
+  "d": "2026-12-23",
+  "h": "b3bdfc567eee"
+ },
+ "https://listyourcar.ca/what-is-my-car-worth/honda-accord/": {
+  "d": "2026-12-23",
+  "h": "08df4b808c3c"
+ },
+ "https://listyourcar.ca/what-is-my-car-worth/ford-f-150/": {
+  "d": "2026-12-23",
+  "h": "40f362a11f84"
+ },
+ "https://listyourcar.ca/what-is-my-car-worth/ford-escape/": {
+  "d": "2026-12-23",
+  "h": "1128ec99561d"
+ },
+ "https://listyourcar.ca/what-is-my-car-worth/ford-explorer/": {
+  "d": "2026-12-23",
+  "h": "d1cd13c9b1fd"
+ },
+ "https://listyourcar.ca/what-is-my-car-worth/chevrolet-silverado/": {
+  "d": "2026-12-23",
+  "h": "b4860602f615"
+ },
+ "https://listyourcar.ca/what-is-my-car-worth/chevrolet-equinox/": {
+  "d": "2026-12-23",
+  "h": "d2fadd9e1ee1"
+ },
+ "https://listyourcar.ca/what-is-my-car-worth/mazda-cx-5/": {
+  "d": "2026-12-23",
+  "h": "b0e43124cf78"
+ },
+ "https://listyourcar.ca/what-is-my-car-worth/mazda-mazda3/": {
+  "d": "2026-12-23",
+  "h": "0f4f28fd29ce"
+ },
+ "https://listyourcar.ca/what-is-my-car-worth/hyundai-tucson/": {
+  "d": "2026-12-23",
+  "h": "47c72062e20e"
+ },
+ "https://listyourcar.ca/what-is-my-car-worth/hyundai-elantra/": {
+  "d": "2026-12-23",
+  "h": "f1acee52fc84"
+ },
+ "https://listyourcar.ca/what-is-my-car-worth/kia-sportage/": {
+  "d": "2026-12-23",
+  "h": "7bcbd26250d4"
+ },
+ "https://listyourcar.ca/what-is-my-car-worth/kia-sorento/": {
+  "d": "2026-12-23",
+  "h": "360d2ac1c8cd"
+ },
+ "https://listyourcar.ca/what-is-my-car-worth/nissan-rogue/": {
+  "d": "2026-12-23",
+  "h": "f0734bbc324d"
+ },
+ "https://listyourcar.ca/what-is-my-car-worth/subaru-outback/": {
+  "d": "2026-12-23",
+  "h": "9ec4747d7f31"
+ },
+ "https://listyourcar.ca/what-is-my-car-worth/subaru-forester/": {
+  "d": "2026-12-23",
+  "h": "636e20db9453"
+ },
+ "https://listyourcar.ca/what-is-my-car-worth/subaru-crosstrek/": {
+  "d": "2026-12-23",
+  "h": "347087f7fcd5"
+ },
+ "https://listyourcar.ca/what-is-my-car-worth/jeep-wrangler/": {
+  "d": "2026-12-23",
+  "h": "4d4de08006a6"
+ },
+ "https://listyourcar.ca/what-is-my-car-worth/jeep-grand-cherokee/": {
+  "d": "2026-12-23",
+  "h": "d6a067fa6cd3"
+ },
+ "https://listyourcar.ca/what-is-my-car-worth/ram-1500/": {
+  "d": "2026-12-23",
+  "h": "b8c112ce0d7a"
+ },
+ "https://listyourcar.ca/what-is-my-car-worth/gmc-sierra/": {
+  "d": "2026-12-23",
+  "h": "69c70d302031"
+ },
+ "https://listyourcar.ca/what-is-my-car-worth/tesla-model-3/": {
+  "d": "2026-12-23",
+  "h": "79b7cbe06280"
+ },
+ "https://listyourcar.ca/what-is-my-car-worth/tesla-model-y/": {
+  "d": "2026-12-23",
+  "h": "f7ff72616cb1"
+ },
+ "https://listyourcar.ca/what-is-my-car-worth/volkswagen-tiguan/": {
+  "d": "2026-12-23",
+  "h": "d640817524ff"
+ },
+ "https://listyourcar.ca/what-is-my-car-worth/volkswagen-golf/": {
+  "d": "2026-12-23",
+  "h": "bfea99a7b037"
+ },
+ "https://listyourcar.ca/sell-my-car/": {
+  "d": "2026-12-16",
+  "h": "6e0eb1c74d48"
+ },
+ "https://listyourcar.ca/car-auctions/": {
+  "d": "2026-12-16",
+  "h": "df4a8f170de5"
+ },
+ "https://listyourcar.ca/what-is-my-car-worth/": {
+  "d": "2026-12-16",
+  "h": "2bdbccaf297f"
+ },
+ "https://listyourcar.ca/credits.html": {
+  "d": "2026-12-15",
+  "h": "65741739a219"
+ },
+ "https://listyourcar.ca/compare/don-valley-north-toyota-vs-markville-toyota/": {
+  "d": "2026-12-15",
+  "h": "91d38effe943"
+ },
+ "https://listyourcar.ca/compare/parkway-honda-vs-roadsport-honda/": {
+  "d": "2026-12-15",
+  "h": "ebacbd1a605d"
+ },
+ "https://listyourcar.ca/compare/kennedy-ford-sales-vs-oak-land-ford-lincoln/": {
+  "d": "2026-12-15",
+  "h": "d08bd51236a8"
+ },
+ "https://listyourcar.ca/compare/401-dixie-kia-vs-airport-kia/": {
+  "d": "2026-12-15",
+  "h": "7bc6db2e804c"
+ },
+ "https://listyourcar.ca/compare/gyro-mazda-vs-yorkdale-dufferin-mazda/": {
+  "d": "2026-12-15",
+  "h": "8bb370a39c71"
+ },
+ "https://listyourcar.ca/compare/eastside-chevrolet-buick-gmc-vs-markville-chevrolet/": {
+  "d": "2026-12-15",
+  "h": "1d1fde17ba17"
+ },
+ "https://listyourcar.ca/compare/downtown-subaru-vs-scarboro-subaru/": {
+  "d": "2026-12-15",
+  "h": "95468df02d86"
+ },
+ "https://listyourcar.ca/compare/maple-volkswagen-vs-volkswagen-richmond-hill/": {
+  "d": "2026-12-15",
+  "h": "b47a02a43357"
+ },
+ "https://listyourcar.ca/compare/mercedes-benz-markham-vs-mercedes-benz-thornhill/": {
+  "d": "2026-12-15",
+  "h": "328082545cbb"
+ },
+ "https://listyourcar.ca/compare/lexus-of-richmond-hill-vs-lexus-of-vaughan/": {
+  "d": "2026-12-15",
+  "h": "d2ab5f816b3f"
+ },
+ "https://listyourcar.ca/compare/alix-toyota-vs-chasse-toyota/": {
+  "d": "2026-12-15",
+  "h": "12c49d11e1f9"
+ },
+ "https://listyourcar.ca/compare/honda-des-sources-vs-spinelli-honda/": {
+  "d": "2026-12-15",
+  "h": "8ff7989559d7"
+ },
+ "https://listyourcar.ca/compare/montmorency-ford-vs-olivier-ford/": {
+  "d": "2026-12-15",
+  "h": "101cb1bf7fb8"
+ },
+ "https://listyourcar.ca/compare/albi-hyundai-laval-vs-chomedey-hyundai/": {
+  "d": "2026-12-15",
+  "h": "73e20217ff3e"
+ },
+ "https://listyourcar.ca/compare/lallier-kia-de-laval-vs-spinelli-kia/": {
+  "d": "2026-12-15",
+  "h": "18910f06a801"
+ },
+ "https://listyourcar.ca/compare/mazda-gabriel-anjou-vs-mazda-pointe-aux-trembles/": {
+  "d": "2026-12-15",
+  "h": "4414877162bd"
+ },
+ "https://listyourcar.ca/compare/longueuil-nissan-vs-nissan-prestige/": {
+  "d": "2026-12-15",
+  "h": "9acdae6493eb"
+ },
+ "https://listyourcar.ca/compare/albi-chevrolet-buick-gmc-vs-le-relais-chevrolet/": {
+  "d": "2026-12-15",
+  "h": "94fd91f24e90"
+ },
+ "https://listyourcar.ca/compare/subaru-des-sources-vs-subaru-montreal/": {
+  "d": "2026-12-15",
+  "h": "7d939d831214"
+ },
+ "https://listyourcar.ca/compare/campbell-and-cameron-volkswagen-vs-volkswagen-des-sources/": {
+  "d": "2026-12-15",
+  "h": "cb849d683cb6"
+ },
+ "https://listyourcar.ca/compare/granville-toyota-vs-regency-toyota/": {
+  "d": "2026-12-15",
+  "h": "e6f63fc03140"
+ },
+ "https://listyourcar.ca/compare/carter-honda-vs-kingsway-honda/": {
+  "d": "2026-12-15",
+  "h": "f69eb5451579"
+ },
+ "https://listyourcar.ca/compare/mainland-ford-vs-titanium-ford/": {
+  "d": "2026-12-15",
+  "h": "5df003fc5dfd"
+ },
+ "https://listyourcar.ca/compare/downtown-kia-vs-north-shore-kia/": {
+  "d": "2026-12-15",
+  "h": "3fb484becdaa"
+ },
+ "https://listyourcar.ca/compare/destination-mazda-vs-morrey-mazda-of-the-northshore/": {
+  "d": "2026-12-15",
+  "h": "c9a14ce9b41f"
+ },
+ "https://listyourcar.ca/compare/applewood-nissan-richmond-vs-southside-nissan/": {
+  "d": "2026-12-15",
+  "h": "04521cd1a4bf"
+ },
+ "https://listyourcar.ca/compare/go-north-surrey-gm-vs-maple-ridge-chevrolet-buick-gmc/": {
+  "d": "2026-12-15",
+  "h": "9b41e5f6e401"
+ },
+ "https://listyourcar.ca/compare/docksteader-subaru-vs-richmond-subaru/": {
+  "d": "2026-12-15",
+  "h": "4d4ec1520795"
+ },
+ "https://listyourcar.ca/compare/capilano-volkswagen-vs-openroad-volkswagen/": {
+  "d": "2026-12-15",
+  "h": "ad5a81bd7fa2"
+ },
+ "https://listyourcar.ca/compare/jim-pattison-chrysler-jeep-dodge-surrey-vs-maple-ridge-chrysler-jeep-dodge/": {
+  "d": "2026-12-15",
+  "h": "07c5bc19c6c8"
+ },
+ "https://listyourcar.ca/compare/brian-jessel-bmw-vs-park-shore-bmw/": {
+  "d": "2026-12-15",
+  "h": "5664d7b49bb4"
+ },
+ "https://listyourcar.ca/compare/mercedes-benz-boundary-vs-mercedes-benz-vancouver/": {
+  "d": "2026-12-15",
+  "h": "ff74892b0c70"
+ },
+ "https://listyourcar.ca/compare/openroad-lexus-richmond-vs-regency-lexus/": {
+  "d": "2026-12-15",
+  "h": "68ac50b82e35"
+ },
+ "https://listyourcar.ca/compare/toyota-gatineau-vs-villa-toyota/": {
+  "d": "2026-12-15",
+  "h": "aeb4fd421f00"
+ },
+ "https://listyourcar.ca/compare/gatineau-honda-vs-lallier-honda-hull/": {
+  "d": "2026-12-15",
+  "h": "230a81657253"
+ },
+ "https://listyourcar.ca/compare/campbell-ford-vs-lincoln-heights-ford/": {
+  "d": "2026-12-15",
+  "h": "0931e61feef7"
+ },
+ "https://listyourcar.ca/compare/hull-hyundai-vs-hyundai-gatineau/": {
+  "d": "2026-12-15",
+  "h": "eb735e8a7a1e"
+ },
+ "https://listyourcar.ca/compare/bank-street-kia-vs-kia-on-hunt-club/": {
+  "d": "2026-12-15",
+  "h": "c2fe65aa6643"
+ },
+ "https://listyourcar.ca/compare/argus-mazda-vs-elite-mazda/": {
+  "d": "2026-12-15",
+  "h": "8787f793f186"
+ },
+ "https://listyourcar.ca/compare/concession-nissan-vs-hull-nissan/": {
+  "d": "2026-12-15",
+  "h": "97a51d73ed8c"
+ },
+ "https://listyourcar.ca/compare/dilawri-chevrolet-buick-gmc-vs-surgenor-gatineau-chevrolet-cadillac/": {
+  "d": "2026-12-15",
+  "h": "026bf7970ee3"
+ },
+ "https://listyourcar.ca/compare/otto-s-subaru-vs-subaru-outaouais/": {
+  "d": "2026-12-15",
+  "h": "35e6afc522c7"
+ },
+ "https://listyourcar.ca/compare/bytek-volkswagen-vs-hunt-club-volkswagen/": {
+  "d": "2026-12-15",
+  "h": "57c484c68720"
+ },
+ "https://listyourcar.ca/compare/kollbec-gatineau-chrysler-jeep-vs-ottawa-st-laurent-jeep-and-ram/": {
+  "d": "2026-12-15",
+  "h": "6b4e9f22c2b4"
+ },
+ "https://listyourcar.ca/compare/elite-bmw-vs-otto-s-bmw/": {
+  "d": "2026-12-15",
+  "h": "52c57d334906"
+ },
+ "https://listyourcar.ca/compare/mercedes-benz-gatineau-vs-mercedes-benz-ottawa-downtown/": {
+  "d": "2026-12-15",
+  "h": "b5188aa3cab2"
+ },
+ "https://listyourcar.ca/compare/bel-air-lexus-vs-tony-graham-lexus/": {
+  "d": "2026-12-15",
+  "h": "3caddf3cf431"
+ },
+ "https://listyourcar.ca/compare/country-hills-toyota-vs-stampede-toyota/": {
+  "d": "2026-12-15",
+  "h": "fadfec434356"
+ },
+ "https://listyourcar.ca/compare/calgary-honda-vs-wheaton-honda-west/": {
+  "d": "2026-12-15",
+  "h": "cb44a64e7592"
+ },
+ "https://listyourcar.ca/compare/hyundai-gallery-vs-precision-hyundai/": {
+  "d": "2026-12-15",
+  "h": "f9b1cd6e3787"
+ },
+ "https://listyourcar.ca/compare/north-hill-mazda-vs-sunridge-mazda/": {
+  "d": "2026-12-15",
+  "h": "0d30d25aea3a"
+ },
+ "https://listyourcar.ca/compare/brasso-nissan-vs-fish-creek-nissan/": {
+  "d": "2026-12-15",
+  "h": "44124da164a6"
+ },
+ "https://listyourcar.ca/compare/gsl-gm-city-vs-shaganappi-gm/": {
+  "d": "2026-12-15",
+  "h": "b9b60aff4b4d"
+ },
+ "https://listyourcar.ca/compare/centaur-subaru-vs-subaru-calgary/": {
+  "d": "2026-12-15",
+  "h": "cc95b9ab351f"
+ },
+ "https://listyourcar.ca/compare/northland-volkswagen-vs-taza-park-volkswagen/": {
+  "d": "2026-12-15",
+  "h": "602876b71a09"
+ },
+ "https://listyourcar.ca/compare/courtesy-chrysler-dodge-jeep-ram-vs-tower-chrysler-dodge-jeep-ram/": {
+  "d": "2026-12-15",
+  "h": "a2790097ca61"
+ },
+ "https://listyourcar.ca/compare/bmw-gallery-vs-calgary-bmw/": {
+  "d": "2026-12-15",
+  "h": "e5f1da91706b"
+ },
+ "https://listyourcar.ca/compare/lone-star-mercedes-benz-vs-mercedes-benz-downtown-calgary/": {
+  "d": "2026-12-15",
+  "h": "ea77cf568157"
+ },
+ "https://listyourcar.ca/compare/lexus-of-calgary-vs-lexus-of-royal-oak/": {
+  "d": "2026-12-15",
+  "h": "c7700dda0f59"
+ },
+ "https://listyourcar.ca/compare/gateway-toyota-vs-toyota-on-the-trail/": {
+  "d": "2026-12-15",
+  "h": "92db6f57f5c0"
+ },
+ "https://listyourcar.ca/compare/alberta-honda-vs-st-albert-honda/": {
+  "d": "2026-12-15",
+  "h": "5c5d133f70ed"
+ },
+ "https://listyourcar.ca/compare/dk-ford-vs-nisku-ford/": {
+  "d": "2026-12-15",
+  "h": "67d4be8326e8"
+ },
+ "https://listyourcar.ca/compare/go-hyundai-vs-west-edmonton-hyundai/": {
+  "d": "2026-12-15",
+  "h": "270e47fa9341"
+ },
+ "https://listyourcar.ca/compare/go-kia-south-vs-kia-west-edmonton/": {
+  "d": "2026-12-15",
+  "h": "3934bbf64336"
+ },
+ "https://listyourcar.ca/compare/go-mazda-vs-sundance-mazda/": {
+  "d": "2026-12-15",
+  "h": "e66876f0eb9b"
+ },
+ "https://listyourcar.ca/compare/ericksen-nissan-vs-go-nissan-south/": {
+  "d": "2026-12-15",
+  "h": "f39f262f5e31"
+ },
+ "https://listyourcar.ca/compare/northgate-chevrolet-buick-gmc-vs-ron-hodgson-chevrolet-buick-gmc/": {
+  "d": "2026-12-15",
+  "h": "9e52155977d5"
+ },
+ "https://listyourcar.ca/compare/norden-volkswagen-vs-west-edmonton-volkswagen/": {
+  "d": "2026-12-15",
+  "h": "5be3cd592c2e"
+ },
+ "https://listyourcar.ca/compare/bavaria-bmw-vs-edmonton-bmw/": {
+  "d": "2026-12-15",
+  "h": "ba54ee8b0d0f"
+ },
+ "https://listyourcar.ca/compare/mercedes-benz-edmonton-west-vs-mercedes-benz-heritagevalley/": {
+  "d": "2026-12-15",
+  "h": "e642117a17ae"
+ },
+ "https://listyourcar.ca/compare/lexus-of-edmonton-vs-lexus-south-pointe/": {
+  "d": "2026-12-15",
+  "h": "5bda7e4599b3"
+ },
+ "https://listyourcar.ca/compare/boulevard-toyota-vs-levis-toyota/": {
+  "d": "2026-12-15",
+  "h": "b16d50774d20"
+ },
+ "https://listyourcar.ca/compare/honda-charlesbourg-vs-levy-honda/": {
+  "d": "2026-12-15",
+  "h": "e35e9689e3ca"
+ },
+ "https://listyourcar.ca/compare/desjardins-ford-ste-foy-vs-levis-ford/": {
+  "d": "2026-12-15",
+  "h": "3827b546f781"
+ },
+ "https://listyourcar.ca/compare/hyundai-val-belair-vs-ste-foy-hyundai/": {
+  "d": "2026-12-15",
+  "h": "2beb9f1a1781"
+ },
+ "https://listyourcar.ca/compare/kia-quebec-vs-kia-ste-foy/": {
+  "d": "2026-12-15",
+  "h": "ba81cc6d1788"
+ },
+ "https://listyourcar.ca/compare/levis-mazda-vs-mazda-chatel/": {
+  "d": "2026-12-15",
+  "h": "086b8b33f674"
+ },
+ "https://listyourcar.ca/compare/capitale-nissan-vs-paquet-nissan/": {
+  "d": "2026-12-15",
+  "h": "b204588ef112"
+ },
+ "https://listyourcar.ca/compare/fournier-chevrolet-buick-gmc-cadillac-vs-marlin-chevrolet-buick-gmc/": {
+  "d": "2026-12-15",
+  "h": "8a088b7fd839"
+ },
+ "https://listyourcar.ca/compare/desjardins-subaru-vs-levis-subaru/": {
+  "d": "2026-12-15",
+  "h": "cb69ff7152cb"
+ },
+ "https://listyourcar.ca/compare/laval-volkswagen-ltee-vs-rinfret-volkswagen/": {
+  "d": "2026-12-15",
+  "h": "86261bafadff"
+ },
+ "https://listyourcar.ca/compare/bmw-levis-vs-bmw-ville-de-quebec/": {
+  "d": "2026-12-15",
+  "h": "675fb0892c3a"
+ },
+ "https://listyourcar.ca/compare/crown-toyota-vs-mcphillips-toyota/": {
+  "d": "2026-12-15",
+  "h": "0c8c4395e1de"
+ },
+ "https://listyourcar.ca/compare/birchwood-honda-regent-vs-winnipeg-honda/": {
+  "d": "2026-12-15",
+  "h": "a6c64471b3e9"
+ },
+ "https://listyourcar.ca/compare/birchwood-hyundai-vs-focus-hyundai/": {
+  "d": "2026-12-15",
+  "h": "3f980378c25b"
+ },
+ "https://listyourcar.ca/compare/jim-gauthier-kia-vs-winnipeg-kia/": {
+  "d": "2026-12-15",
+  "h": "3e163b2a72cb"
+ },
+ "https://listyourcar.ca/compare/crown-mazda-vs-gerry-gordon-s-mazda/": {
+  "d": "2026-12-15",
+  "h": "ee2702cf8a37"
+ },
+ "https://listyourcar.ca/compare/crown-nissan-vs-mcphillips-nissan/": {
+  "d": "2026-12-15",
+  "h": "947a72d5190e"
+ },
+ "https://listyourcar.ca/compare/jim-gauthier-chevrolet-vs-murray-chevrolet/": {
+  "d": "2026-12-15",
+  "h": "9227e30dc5f8"
+ },
+ "https://listyourcar.ca/compare/auto-haus-vw-vs-st-james-volkswagen/": {
+  "d": "2026-12-15",
+  "h": "5a7d3c39eb5f"
+ },
+ "https://listyourcar.ca/compare/eastern-chrysler-dodge-jeep-vs-winnipeg-dodge-chrysler-jeep-ram/": {
+  "d": "2026-12-15",
+  "h": "7fa219446b64"
+ },
+ "https://listyourcar.ca/compare/red-hill-toyota-vs-upper-james-toyota/": {
+  "d": "2026-12-15",
+  "h": "a5cd19945d26"
+ },
+ "https://listyourcar.ca/compare/halton-honda-vs-sterling-honda/": {
+  "d": "2026-12-15",
+  "h": "b0a0b1711f7d"
+ },
+ "https://listyourcar.ca/compare/discovery-ford-vs-terrace-ford/": {
+  "d": "2026-12-15",
+  "h": "84955952bf06"
+ },
+ "https://listyourcar.ca/compare/hamilton-hyundai-vs-mountain-hyundai/": {
+  "d": "2026-12-15",
+  "h": "06ad05acdf6d"
+ },
+ "https://listyourcar.ca/compare/kia-of-hamilton-vs-leggat-kia/": {
+  "d": "2026-12-15",
+  "h": "65f64c5245e3"
+ },
+ "https://listyourcar.ca/compare/leggat-mazda-of-burlington-vs-mazda-of-hamilton/": {
+  "d": "2026-12-15",
+  "h": "961759ed539c"
+ },
+ "https://listyourcar.ca/compare/parkway-nissan-vs-plaza-nissan/": {
+  "d": "2026-12-15",
+  "h": "c049b3004c40"
+ },
+ "https://listyourcar.ca/compare/leggat-chevrolet-cadillac-buick-gmc-vs-wills-chevrolet-buick-gmc/": {
+  "d": "2026-12-15",
+  "h": "3a9972bbbc71"
+ },
+ "https://listyourcar.ca/compare/cambridge-toyota-vs-forbes-waterloo-toyota/": {
+  "d": "2026-12-15",
+  "h": "08a9b462f63b"
+ },
+ "https://listyourcar.ca/compare/kitchener-honda-vs-waterloo-honda/": {
+  "d": "2026-12-15",
+  "h": "012a38a225e2"
+ },
+ "https://listyourcar.ca/compare/cambridge-kia-vs-kitchener-kia/": {
+  "d": "2026-12-15",
+  "h": "1a5a696c3c44"
+ },
+ "https://listyourcar.ca/compare/forbes-waterloo-mazda-vs-kieswetter-mazda/": {
+  "d": "2026-12-15",
+  "h": "3daffb467440"
+ },
+ "https://listyourcar.ca/compare/greg-vann-nissan-vs-waterloo-nissan/": {
+  "d": "2026-12-15",
+  "h": "194e308a7fe9"
+ },
+ "https://listyourcar.ca/compare/bennett-gm-vs-scherer-chevrolet-buick-gmc/": {
+  "d": "2026-12-15",
+  "h": "6491780cb7fd"
+ },
+ "https://listyourcar.ca/compare/crosby-volkswagen-audi-vs-volkswagen-waterloo/": {
+  "d": "2026-12-15",
+  "h": "3fd0f9e4ed50"
+ },
+ "https://listyourcar.ca/compare/north-london-toyota-vs-toyota-town/": {
+  "d": "2026-12-15",
+  "h": "0f16c1b8dbce"
+ },
+ "https://listyourcar.ca/compare/london-honda-vs-westgate-honda/": {
+  "d": "2026-12-15",
+  "h": "f0a4f67c61a0"
+ },
+ "https://listyourcar.ca/compare/courtesy-ford-lincoln-sales-vs-oakridge-ford/": {
+  "d": "2026-12-15",
+  "h": "a8f475f63a56"
+ },
+ "https://listyourcar.ca/compare/finch-hyundai-vs-london-airport-hyundai/": {
+  "d": "2026-12-15",
+  "h": "894f88e5e27f"
+ },
+ "https://listyourcar.ca/compare/forest-city-mazda-vs-leavens-mazda/": {
+  "d": "2026-12-15",
+  "h": "f3df3350a3b8"
+ },
+ "https://listyourcar.ca/compare/dale-downie-nissan-vs-finch-nissan/": {
+  "d": "2026-12-15",
+  "h": "efb826cae384"
+ },
+ "https://listyourcar.ca/compare/finch-chevrolet-vs-ray-cullen-chevrolet-buick-gmc/": {
+  "d": "2026-12-15",
+  "h": "74c4c826b901"
+ },
+ "https://listyourcar.ca/compare/finch-chrysler-dodge-jeep-ram-vs-leavens-chrysler-dodge-jeep-ram/": {
+  "d": "2026-12-15",
+  "h": "c054e7a9fb5f"
+ },
+ "https://listyourcar.ca/compare/macphee-ford-vs-steele-ford-lincoln/": {
+  "d": "2026-12-15",
+  "h": "4b9e1c395133"
+ },
+ "https://listyourcar.ca/compare/city-mazda-vs-steele-mazda/": {
+  "d": "2026-12-15",
+  "h": "6101dd658f7e"
+ },
+ "https://listyourcar.ca/compare/o-regan-s-chevrolet-buick-gmc-vs-steele-chevrolet-buick-gmc/": {
+  "d": "2026-12-15",
+  "h": "60b62f4962c6"
+ },
+ "https://listyourcar.ca/compare/hillcrest-volkswagen-vs-steele-volkswagen/": {
+  "d": "2026-12-15",
+  "h": "8b94dc0739ec"
+ },
+ "https://listyourcar.ca/compare/": {
+  "d": "2026-12-15",
+  "h": "4e4ff4d27d1a"
+ },
+ "https://listyourcar.ca/used-car-dealers/toronto/": {
+  "d": "2026-12-23",
+  "h": "c217bfb8a1df"
+ },
+ "https://listyourcar.ca/used-car-dealers/montreal/": {
+  "d": "2026-12-23",
+  "h": "e7124da3dfea"
+ },
+ "https://listyourcar.ca/used-car-dealers/vancouver/": {
+  "d": "2026-12-23",
+  "h": "3669ce6f2e49"
+ },
+ "https://listyourcar.ca/used-car-dealers/ottawa-gatineau/": {
+  "d": "2026-12-23",
+  "h": "caae93c9ac71"
+ },
+ "https://listyourcar.ca/used-car-dealers/calgary/": {
+  "d": "2026-12-23",
+  "h": "f3646e39b98b"
+ },
+ "https://listyourcar.ca/used-car-dealers/edmonton/": {
+  "d": "2026-12-23",
+  "h": "90f04f6db13e"
+ },
+ "https://listyourcar.ca/used-car-dealers/quebec-city/": {
+  "d": "2026-12-23",
+  "h": "a5601e8ce8ac"
+ },
+ "https://listyourcar.ca/used-car-dealers/winnipeg/": {
+  "d": "2026-12-23",
+  "h": "a253c723fb07"
+ },
+ "https://listyourcar.ca/used-car-dealers/hamilton/": {
+  "d": "2026-12-23",
+  "h": "57ce0d4f6a5c"
+ },
+ "https://listyourcar.ca/used-car-dealers/kitchener-cambridge-waterloo/": {
+  "d": "2026-12-23",
+  "h": "4f7a6c898516"
+ },
+ "https://listyourcar.ca/used-car-dealers/london/": {
+  "d": "2026-12-23",
+  "h": "0fe30d1edf75"
+ },
+ "https://listyourcar.ca/used-car-dealers/halifax/": {
+  "d": "2026-12-23",
+  "h": "5e2876545a13"
+ },
+ "https://listyourcar.ca/used-car-dealers/st-catharines-niagara/": {
+  "d": "2026-12-23",
+  "h": "ddd995093ecc"
+ },
+ "https://listyourcar.ca/used-car-dealers/windsor/": {
+  "d": "2026-12-23",
+  "h": "bf00cdc38260"
+ },
+ "https://listyourcar.ca/used-car-dealers/oshawa/": {
+  "d": "2026-12-23",
+  "h": "f08df6200ce1"
+ },
+ "https://listyourcar.ca/used-car-dealers/victoria/": {
+  "d": "2026-12-23",
+  "h": "9d3dc0807821"
+ },
+ "https://listyourcar.ca/used-car-dealers/saskatoon/": {
+  "d": "2026-12-23",
+  "h": "788caa7a91cd"
+ },
+ "https://listyourcar.ca/used-car-dealers/regina/": {
+  "d": "2026-12-23",
+  "h": "057b6fb16cea"
+ },
+ "https://listyourcar.ca/used-car-dealers/sherbrooke/": {
+  "d": "2026-12-23",
+  "h": "acc5e453e697"
+ },
+ "https://listyourcar.ca/used-car-dealers/kelowna/": {
+  "d": "2026-12-23",
+  "h": "129333f35c68"
+ },
+ "https://listyourcar.ca/used-car-dealers/barrie/": {
+  "d": "2026-12-23",
+  "h": "e4d31bbcb504"
+ },
+ "https://listyourcar.ca/used-car-dealers/st-johns/": {
+  "d": "2026-12-23",
+  "h": "5d2e3f1eb454"
+ },
+ "https://listyourcar.ca/used-car-dealers/abbotsford-mission/": {
+  "d": "2026-12-23",
+  "h": "ed5d9b32b480"
+ },
+ "https://listyourcar.ca/used-car-dealers/kingston/": {
+  "d": "2026-12-23",
+  "h": "b1680e77df9c"
+ },
+ "https://listyourcar.ca/used-car-dealers/guelph/": {
+  "d": "2026-12-23",
+  "h": "b3e4719dd60e"
+ },
+ "https://listyourcar.ca/used-car-dealers/saguenay/": {
+  "d": "2026-12-23",
+  "h": "76b5ae55aed2"
+ },
+ "https://listyourcar.ca/used-car-dealers/moncton/": {
+  "d": "2026-12-23",
+  "h": "0e73647eb965"
+ },
+ "https://listyourcar.ca/used-car-dealers/trois-rivieres/": {
+  "d": "2026-12-23",
+  "h": "74a12bc34e83"
+ },
+ "https://listyourcar.ca/used-car-dealers/brantford/": {
+  "d": "2026-12-23",
+  "h": "290f3bd64d23"
+ },
+ "https://listyourcar.ca/used-car-dealers/saint-john/": {
+  "d": "2026-12-23",
+  "h": "20b79bca1397"
+ },
+ "https://listyourcar.ca/used-car-dealers/lethbridge/": {
+  "d": "2026-12-23",
+  "h": "115edd9f51a0"
+ },
+ "https://listyourcar.ca/used-car-dealers/thunder-bay/": {
+  "d": "2026-12-23",
+  "h": "b83740cf5bde"
+ },
+ "https://listyourcar.ca/used-car-dealers/nanaimo/": {
+  "d": "2026-12-23",
+  "h": "6f42a2a571cb"
+ },
+ "https://listyourcar.ca/used-car-dealers/peterborough/": {
+  "d": "2026-12-23",
+  "h": "a9f0871abf20"
+ },
+ "https://listyourcar.ca/used-car-dealers/kamloops/": {
+  "d": "2026-12-23",
+  "h": "e7096e15ba9b"
+ },
+ "https://listyourcar.ca/used-car-dealers/belleville-quinte-west/": {
+  "d": "2026-12-23",
+  "h": "85ca4daac43a"
+ },
+ "https://listyourcar.ca/used-car-dealers/chilliwack/": {
+  "d": "2026-12-23",
+  "h": "089a261ee887"
+ },
+ "https://listyourcar.ca/used-car-dealers/greater-sudbury/": {
+  "d": "2026-12-23",
+  "h": "c47ca282cde3"
+ },
+ "https://listyourcar.ca/used-car-dealers/red-deer/": {
+  "d": "2026-12-23",
+  "h": "8508ec6b901a"
+ },
+ "https://listyourcar.ca/used-car-dealers/fredericton/": {
+  "d": "2026-12-23",
+  "h": "cabdbdbc412a"
+ },
+ "https://listyourcar.ca/used-car-dealers/drummondville/": {
+  "d": "2026-12-23",
+  "h": "8ef7053e91b4"
+ },
+ "https://listyourcar.ca/used-car-dealers/": {
+  "d": "2026-12-15",
+  "h": "ce5b40f4eb8b"
+ },
+ "https://listyourcar.ca/tools/": {
+  "d": "2026-12-22",
+  "h": "a953e8709fbb"
+ },
+ "https://listyourcar.ca/tools/agreement/": {
+  "d": "2026-12-22",
+  "h": "cff45274baa2"
+ },
+ "https://listyourcar.ca/tools/paperwork/": {
+  "d": "2026-12-22",
+  "h": "ea7c8f18ce6c"
+ },
+ "https://listyourcar.ca/skip-the-dealer/": {
+  "d": "2026-12-22",
+  "h": "4df06d4ad399"
+ }
+}
