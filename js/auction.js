@@ -270,7 +270,14 @@ function pageAuctions() {
     });
     if (sent && sent.ok) {
       window.Analytics?.track("auction_notify", { city: city.toLowerCase() });
-      form.innerHTML = `<p class="lead">You're on the list. We'll email ${email.replace(/</g, "&lt;")} when the first auctions open.</p>`;
+      form.innerHTML = `<div role="status" tabindex="-1" class="launch-done"><p class="lead">You're on the buyer list. We'll email ${email.replace(/</g, "&lt;")} when the first auctions open, on May 1, 2027.</p>
+        <p>Looking for a car before then?</p>
+        <div class="hero-actions">
+          <a class="btn btn-ghost" href="/used-car-dealers/">Used car dealers by city</a>
+          <a class="btn btn-ghost" href="/skip-the-dealer/#buyers">Buy from an owner safely</a>
+        </div>
+        <p class="muted small">Selling your current car too? <a class="link-inline" href="start.html?path=dealers">Send it to several buyers now</a>.</p></div>`;
+      form.firstElementChild.focus();
     } else {
       btn.disabled = false;
       msg.textContent = "That didn't go through. Try again, or email contact@listyourcar.ca.";

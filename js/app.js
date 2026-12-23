@@ -153,27 +153,132 @@ function animateCount(el) {
 }
 
 /* ============================================================
-   Contact form (posts via config.js, falls back to demo mode)
+   Contact form (contact.html). One form, one intake and one ending
+   per topic. Links can open it on a topic: contact.html?subject=dealer
+   (also ?topic=), and prefill &dealership=, &car= or &about=.
+   Posts via config.js to the Netlify Form "lead", kind unchanged.
    ============================================================ */
-function initDemoForms() {
+const CONTACT_TOPICS = {
+  selling: {
+    label: "Selling my car", ask: "Your question *", button: "Send my question",
+    tip: `Want offers now? You don't need to write to us: <a class="link-inline" href="start.html?path=dealers">send your car to several buyers near you</a>.`,
+    done: (f) => ({
+      head: `Thanks, ${f.name}. We have your question about selling ${f.car ? "your " + f.car : "your car"}.`,
+      text: `We read every message and reply to ${f.email}. You don't have to wait for us to start:`,
+      next: [["start.html?path=dealers", "Find buyers for my car"], ["/", "See what it's worth"], ["how-it-works.html", "How selling works"]],
+    }),
+  },
+  buying: {
+    label: "Buying a car", ask: "Your question *", button: "Send my question",
+    done: (f) => ({
+      head: `Thanks, ${f.name}. We have your question about buying a car.`,
+      text: `We read every message and reply to ${f.email}. In the meantime:`,
+      next: [["auctions.html#buyers", "Hear when auctions open"], ["/skip-the-dealer/#buyers", "What to check when you buy from an owner"], ["/used-car-dealers/", "Used car dealers by city"]],
+    }),
+  },
+  dealer: {
+    label: "Adding my dealership", ask: "Anything else we should know?", optional: true, button: "Send my dealership's details",
+    tip: `More than 4,300 dealers are already in our network. <a class="link-inline" href="dealers.html#claim">Check for yours first</a>: if it's there, you can tell us right away where seller requests should go.`,
+    done: (f) => ({
+      head: `Thanks, ${f.name}. We have the details for ${f.dealership}.`,
+      text: `A person checks each dealership before it's added, and we'll write to ${f.email} about yours. Once it's in, sellers near you can pick you, and you choose where their requests go on the For dealers page.`,
+      next: [["find-buyers.html", "See the buyer map sellers use"], ["auctions.html", "How auctions will work"]],
+    }),
+  },
+  "dealer-question": {
+    label: "A question from a dealership", ask: "Your question *", button: "Send my question",
+    tip: `To correct your listing, or to start or stop seller requests, <a class="link-inline" href="dealers.html#claim">find your dealership here</a> instead.`,
+    done: (f) => ({
+      head: `Thanks, ${f.name}. We have your question from ${f.dealership}.`,
+      text: `We read every message and reply to ${f.email}. In the meantime:`,
+      next: [["dealers.html#claim", "Check what sellers see about you"], ["auctions.html", "How auctions will work"]],
+    }),
+  },
+  correction: {
+    label: "Something on the site is wrong", ask: "What's wrong, and what should it say? *", button: "Report it",
+    done: (f) => ({
+      head: `Thanks for telling us, ${f.name}.`,
+      text: `We'll look into it and correct what's wrong. If we have a question, we'll write to ${f.email}.`,
+      next: [["/tools/", "See all the tools"], ["index.html", "Back to the home page"]],
+    }),
+  },
+  other: {
+    label: "Something else", ask: "Message *", button: "Send message",
+    done: (f) => ({
+      head: `Thanks, ${f.name}. We have your message.`,
+      text: `We read every message and reply to ${f.email}.`,
+      next: [["how-it-works.html", "How the site works"], ["/tools/", "See all the tools"]],
+    }),
+  },
+};
+
+function initContactForm() {
   const f = document.getElementById("contact-page-form");
   if (!f) return;
+  const esc = (s) => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const btn = $('button[type="submit"]', f), err = $("#contact-err"), tip = $("#contact-tip"), done = $("#contact-done");
+  const topicOf = () => CONTACT_TOPICS[f.topic.value];
+
+  // Show the chosen topic's questions; the rest are hidden and disabled, so they are never sent.
+  const show = () => {
+    const t = topicOf();
+    $$("[data-topics]", f).forEach((box) => {
+      const on = box.dataset.topics.split(" ").includes(f.topic.value);
+      box.hidden = !on;
+      $$("input", box).forEach((i) => { i.disabled = !on; });
+    });
+    $("#contact-message-label").textContent = t ? t.ask : "Message *";
+    f.message.required = !(t && t.optional);
+    btn.textContent = t ? t.button : "Send message";
+    tip.innerHTML = (t && t.tip) || "";
+    tip.hidden = !tip.innerHTML;
+  };
+
+  const q = qs();
+  const wanted = String(q.get("subject") || q.get("topic") || "").toLowerCase();
+  if (Object.prototype.hasOwnProperty.call(CONTACT_TOPICS, wanted)) f.topic.value = wanted;
+  show();
+  [["dealership", "dealership"], ["car", "car"], ["about", "about_page"]].forEach(([key, name]) => {
+    const v = (q.get(key) || "").slice(0, 200);
+    if (v) $$(`[name="${name}"]`, f).forEach((i) => { i.value = v; });
+  });
+  f.topic.addEventListener("change", show);
+
   f.addEventListener("submit", async (e) => {
     e.preventDefault();
-    const btn = f.querySelector('button[type="submit"]');
-    const payload = { _subject: "listyourcar.ca contact form", ...Object.fromEntries(new FormData(f)) };
-    if (btn) { btn.disabled = true; btn.textContent = "Sending…"; }
-    const r = await window.submitForm(payload);
-    if (btn) { btn.disabled = false; btn.textContent = "Send message"; }
-    if (r.demo) {
-      alert("Thanks! Demo mode — set FORM_ENDPOINT in js/config.js to receive submissions for real.");
-    } else if (r.ok) {
-      alert("Thanks! Your message has been sent.");
-    } else {
-      alert("Sorry, something went wrong sending your message. Please email contact@listyourcar.ca.");
+    const t = topicOf();
+    if (!t) { err.textContent = "Choose what it's about."; f.topic.focus(); return; }
+    err.textContent = "";
+    const v = {};
+    new FormData(f).forEach((val, key) => { v[key] = String(val).trim(); });
+    // The lead email shows subject and message, so the topic and its answers go in both.
+    const answers = [
+      ["Dealership", v.dealership], ["Where", v.dealer_city], ["Website", v.dealer_website], ["Phone", v.phone], ["Makes", v.makes],
+      ["Car", v.car], ["City", v.city], ["Page or dealer", v.about_page],
+    ].filter(([, a]) => a).map(([k, a]) => `${k}: ${a}`);
+    const detail = v.dealership || v.car || v.about_page || v.subject;
+    btn.disabled = true; btn.textContent = "Sending…";
+    const r = await window.submitForm({
+      ...v,
+      _subject: "listyourcar.ca contact form",
+      subject: t.label + (detail ? ": " + detail : ""),
+      message: [answers.join("\n"), v.message].filter(Boolean).join("\n\n"),
+    });
+    btn.disabled = false; btn.textContent = t.button;
+    if (!r.ok) {
+      err.innerHTML = `That didn't go through, so we haven't received it. Try again, or email <a class="link-inline" href="mailto:contact@listyourcar.ca">contact@listyourcar.ca</a>.`;
       return;
     }
+    const safe = Object.fromEntries(Object.entries(v).map(([k, a]) => [k, esc(a)]));
+    const end = t.done(safe);
+    done.innerHTML = `<h2>${end.head}</h2><p>${end.text}</p>
+      <div class="hero-actions">${end.next.map(([href, text], i) => `<a class="btn ${i ? "btn-ghost" : "btn-primary"}" href="${href}">${text}</a>`).join("")}</div>`;
     f.reset();
+    f.hidden = true;
+    $("#contact-lead").hidden = true;
+    done.hidden = false;
+    done.focus();
+    done.scrollIntoView({ block: "center" });
   });
 }
 
@@ -182,7 +287,7 @@ function initDemoForms() {
    ============================================================ */
 document.addEventListener("DOMContentLoaded", () => {
   initChrome();
-  initDemoForms();
+  initContactForm();
   const page = document.body.dataset.page;
   ({
     home:      () => window.homeAuctions && window.homeAuctions(),

@@ -17,7 +17,7 @@
   <meta name="twitter:title" content="Contact" />
   <meta name="twitter:description" content="Get in touch with listyourcar.ca." />
   <meta name="twitter:image" content="https://listyourcar.ca/assets/cars/model3.jpg" />
-  <link rel="stylesheet" href="css/styles.css?v=44" />
+  <link rel="stylesheet" href="css/styles.css?v=47" />
 </head>
 <body data-page="contact">
   <a class="skip" href="#main">Skip to the content</a>
@@ -73,15 +73,50 @@
 
   <main class="container section narrow" id="main">
     <h1>Contact us</h1>
-    <p class="lead">Questions, feedback, or need a hand? Send us a message.</p>
+    <p class="lead" id="contact-lead">Questions, feedback, or need a hand? Tell us what it's about and we'll only ask what we need.</p>
 
     <form id="contact-page-form" class="form-card">
-      <label>Name *<input type="text" name="name" required /></label>
-      <label>Email *<input type="email" name="email" required /></label>
-      <label>Subject<input type="text" name="subject" /></label>
-      <label>Message *<textarea name="message" rows="6" required></textarea></label>
+      <label>What's it about? *<select name="topic" required>
+        <option value="">Choose one</option>
+        <option value="selling">Selling my car</option>
+        <option value="buying">Buying a car</option>
+        <option value="dealer">Adding my dealership</option>
+        <option value="dealer-question">A question from a dealership</option>
+        <option value="correction">Something on the site is wrong</option>
+        <option value="other">Something else</option>
+      </select></label>
+      <p class="contact-tip" id="contact-tip" aria-live="polite" hidden></p>
+      <label>Name *<input type="text" name="name" autocomplete="name" required /></label>
+      <label>Email *<input type="email" name="email" autocomplete="email" required /></label>
+      <!-- Shown per topic by initContactForm() in js/app.js; hidden fields are disabled, so they are never sent. -->
+      <div data-topics="dealer dealer-question" hidden>
+        <label>Dealership name *<input type="text" name="dealership" autocomplete="organization" required disabled /></label>
+      </div>
+      <div data-topics="dealer" hidden>
+        <label>City and province *<input type="text" name="dealer_city" placeholder="Barrie, Ontario" required disabled /></label>
+        <label>Dealership website<input type="text" name="dealer_website" inputmode="url" autocomplete="url" placeholder="yourdealership.ca" disabled /></label>
+        <label>Dealership phone<input type="tel" name="phone" autocomplete="tel" disabled /></label>
+        <label>Makes you sell or buy<input type="text" name="makes" placeholder="Honda, Acura, or all makes" disabled /></label>
+      </div>
+      <div data-topics="selling" hidden>
+        <label>Your car<input type="text" name="car" placeholder="2019 Toyota RAV4" disabled /></label>
+        <label>City<input type="text" name="city" autocomplete="address-level2" placeholder="Ottawa" disabled /></label>
+      </div>
+      <div data-topics="buying" hidden>
+        <label>Car you're asking about<input type="text" name="car" placeholder="2019 Toyota RAV4, or a link to it" disabled /></label>
+        <label>City<input type="text" name="city" autocomplete="address-level2" placeholder="Ottawa" disabled /></label>
+      </div>
+      <div data-topics="correction" hidden>
+        <label>Which page or dealer?<input type="text" name="about_page" placeholder="A link, or the name on the page" disabled /></label>
+      </div>
+      <div data-topics="other" hidden>
+        <label>Subject<input type="text" name="subject" disabled /></label>
+      </div>
+      <label><span id="contact-message-label">Message *</span><textarea name="message" rows="6" required></textarea></label>
+      <p class="flow-error" id="contact-err" role="alert"></p>
       <button type="submit" class="btn btn-primary btn-block">Send message</button>
     </form>
+    <div id="contact-done" class="contact-done" tabindex="-1" hidden></div>
 
     <div class="contact-info">
       <p><strong>Email:</strong> <a href="mailto:contact@listyourcar.ca">contact@listyourcar.ca</a></p>
@@ -108,7 +143,7 @@
   <script src="js/store.js?v=37"></script>
   <script src="js/config.js?v=37"></script>
   <script src="js/analytics.js?v=37"></script>
-  <script src="js/app.js?v=44"></script>
+  <script src="js/app.js?v=47"></script>
   <script src="js/auction.js?v=43"></script>
   <script src="js/locator.js?v=43"></script>
 </body>

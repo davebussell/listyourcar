@@ -37,6 +37,12 @@ function initDealerClaim() {
       : fold(d.name).includes(t))).slice(0, 8);
   }
 
+  // A dealership we don't have yet: the contact form opens on "Adding my dealership", with the name typed here.
+  const addLink = (q) => {
+    const name = String(q || "").trim();
+    return "contact.html?subject=dealer" + (name && !/^[a-z]\d/i.test(name) ? "&amp;dealership=" + encodeURIComponent(name) : "");
+  };
+
   function renderSearch(q, results) {
     host.innerHTML = `
       <label class="flow-f claim-search"><span>Dealership name or postal code</span>
@@ -49,7 +55,7 @@ function initDealerClaim() {
           <span class="take-chip take-${t.tier}">${t.label}</span>
         </button></li>`;
       }).join("")}</ul>
-      ${q.trim().length >= 2 && !results.length ? `<p class="muted">No match in our network. <a class="link-inline" href="contact.html?subject=dealer">Tell us about your dealership</a> and we'll add it.</p>` : ""}`;
+      ${q.trim().length >= 2 ? `<p class="muted">${results.length ? "Not one of these?" : "No match in our network."} <a class="link-inline" href="${addLink(q)}">Tell us about your dealership</a> and we'll look at adding it.</p>` : ""}`;
     const input = document.getElementById("claim-q");
     input.addEventListener("input", () => {
       const v = input.value, pos = input.selectionStart;
@@ -103,6 +109,8 @@ function initDealerClaim() {
     document.getElementById("claim-optout").addEventListener("click", () => submit(form, "opt-out"));
   }
 
+  const next = (links) => `<ul class="claim-next">${links.map(([href, text]) => `<li><a class="link-inline" href="${href}">${text}</a></li>`).join("")}</ul>`;
+
   async function submit(form, action) {
     const err = document.getElementById("claim-err");
     const f = Object.fromEntries(new FormData(form));
@@ -135,8 +143,8 @@ function initDealerClaim() {
     if (r.ok) {
       form.hidden = true;
       done.innerHTML = action === "opt-in"
-        ? `<div class="claim-ok"><strong>Thanks — we have it.</strong> We'll check it and turn it on. Once it's live, sellers who pick ${esc(d.name)} can email ${esc(email)} in one click.</div>`
-        : `<div class="claim-ok"><strong>Done.</strong> We'll stop sending seller requests to ${esc(d.name)}.</div>`;
+        ? `<div class="claim-ok"><strong>Thanks — we have it.</strong> We'll check it and turn it on. Once it's live, sellers who pick ${esc(d.name)} can email ${esc(email)} in one click.${next([["dealer.html?id=" + encodeURIComponent(d.id), "See your page the way sellers do"], ["auctions.html", "How auctions will work from May 1, 2027"]])}</div>`
+        : `<div class="claim-ok"><strong>Done.</strong> We'll stop sending seller requests to ${esc(d.name)}. If you change your mind, find your dealership here again and give us an address.</div>`;
     } else if (r.demo) {
       // No form service is connected yet: say so plainly rather than pretend.
       done.innerHTML = `<div class="claim-note"><strong>We couldn't send this yet.</strong> Dealer sign-ups aren't switched on at our end, so nothing was received. Please try again soon, or reach us through the <a class="link-inline" href="contact.html?subject=dealer">contact page</a>.</div>`;

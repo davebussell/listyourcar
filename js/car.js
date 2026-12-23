@@ -28,7 +28,7 @@
     let c = null;
     try { const r = await fetch(api(id)); if (r.ok) c = await r.json(); } catch { c = null; }
     if (!c) {
-      wrap.innerHTML = `<h1 class="ad-title">We couldn't find that car</h1><p class="muted">The link may be mistyped, or the seller has withdrawn it. <a class="link" href="/contact.html">Ask us about it</a>.</p>`;
+      wrap.innerHTML = `<h1 class="ad-title">We couldn't find that car</h1><p class="muted">The link may be mistyped, or the seller has withdrawn it. <a class="link" href="/contact.html?subject=buying">Ask us about it</a>.</p>`;
       return;
     }
     const v = c.car || {}, loc = c.location || {}, t = c.terms || {};
