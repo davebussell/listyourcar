@@ -164,3 +164,10 @@ The GA4 tag is in the page source; Netlify's snippet injection adds Clarity only
   js/auction.js. Cache V=43. Checked by a separate checker (round 1 FAIL: start.js last step, location popover, Ottawa tip; round 2
   PASS) and live at 1280 and 375 px. When auctions launch, every "May 1, 2027" string and the early-access flow need revisiting.
   Not changed: dashboard.html still shows the old demo account screens.
+- 2026-12-23 ~16:10 UTC: Git deploy of `value-pages-indexing` (Dave, by voice: "keep on working on anything that's open that you can continue to push
+  ahead"; separate checker: SHIP). Search Console, 28 days to Dec 21: 45 pages indexed, 206 "Discovered, currently not indexed". The indexed value
+  pages rank at once (Honda Civic 7.8, Hyundai Elantra 7.3, Tesla Model Y 4.7), but only 4 of 31 were indexed and 16 had one internal link. Now every
+  value page has 27+ links (home block "Trade-in values by model" in index.html, ten per city guide, a rotated "Other models"), titles say
+  "<Model> trade-in value in Canada, 2016 to 2025" (rebuild each January), and Tesla Model 3 and Y start at 2018 and 2020.
+- **Sitemap dates are real since then:** build-seo.js keeps a hash of each page's title and main content in data/lastmod.json, and the date moves only
+  when that changes. After editing a hand-written page (index.html, start.html ...), run `node build-seo.js` so its date follows.
