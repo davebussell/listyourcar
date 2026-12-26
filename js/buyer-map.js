@@ -546,6 +546,7 @@ const BuyerMap = (() => {
         if (window.Locator) Locator.fromPostal(v).catch(() => {});
         say("");
         await useOrigin(o);
+        if (matchMedia("(max-width:1024px)").matches) $m("#bm-panel")?.scrollIntoView({ behavior: "smooth", block: "start" });
       } catch (e) { say(e.message || "We couldn't find that postal code.", true); }
     });
 
@@ -559,6 +560,7 @@ const BuyerMap = (() => {
         const o = window.Locator ? await Locator.detect() : await DealerNet.fromDevice();
         say("");
         await useOrigin(o);
+        if (matchMedia("(max-width:1024px)").matches) $m("#bm-panel")?.scrollIntoView({ behavior: "smooth", block: "start" });
         if (o.postal && $m("#bm-code")) $m("#bm-code").value = o.postal;
       } catch (e) { say(e.message || "Couldn't read your location.", true); }
     });

@@ -320,7 +320,7 @@ const StartFlow = (() => {
         `<option value="${k}"${cur === k ? " selected" : ""}>${l}</option>`).join("")}</select>`;
       return frame(`
         <h1>What should they know?</h1>
-        <p class="lead">This is the message your ${S.selected.length} dealers will get. Dealers can only make a real offer with these details, so everything not marked optional is needed. We get a copy too, so we can help if a dealer goes quiet.</p>
+        <p class="lead">This is the message your ${S.selected.length} dealers will get. Dealers can only make a real offer with these details, so everything not marked optional is needed. Next, you send it: we give you the message ready to paste into each dealer's contact page, open in your email app or read out on a call, and we send it for you to any dealer with an email address on file. We get a copy too, so we can help if a dealer goes quiet.</p>
         <div class="flow-split">
           <form class="flow-form" id="flow-details" novalidate>
             <div class="flow-row flow-row-2">
@@ -336,7 +336,7 @@ const StartFlow = (() => {
             </div>
             <div class="flow-row flow-row-2">
               <label class="flow-f"><span>When do you want to sell?</span>${sel("timeline", S.timeline, [["now", "As soon as possible"], ["2w", "Within 2 weeks"], ["month", "Within a month"], ["browsing", "Just seeing what it gets"]])}</label>
-              <label class="flow-f"><span>Lowest you'd take <em>optional</em></span><input name="floor" type="number" inputmode="numeric" min="0" step="100" placeholder="${e ? e.suggestedReserve : ""}" value="${esc(S.floor)}" /></label>
+              <label class="flow-f"><span>Lowest you'd take <em>optional</em></span><input name="floor" type="number" inputmode="numeric" min="0" step="100" placeholder="${e ? e.bidLow : ""}" value="${esc(S.floor)}" /></label>
             </div>
             <label class="flow-f"><span>Photos <em>up to 8, or add the VIN below</em></span><input name="photos" type="file" accept="image/*" multiple />
               <small class="muted small">Outside front, back, both sides, the interior and the odometer. Dealers offer more with photos.</small></label>
@@ -444,7 +444,7 @@ const StartFlow = (() => {
       "",
       e ? `For reference, an independent estimate puts competitive offers at ${money(e.bidLow)}–${money(e.bidHigh)}.` : null,
       link ? `Photos and details: ${link}` : null,
-      `I'm asking a few dealers nearby, and I'd like offers by ${replyBy()}. ${link ? "Happy to arrange a look." : "Photos attached; happy to arrange a look."}`,
+      `I'm asking a few dealers nearby, and I'd like offers by ${replyBy()}. Happy to arrange a look.`,
       "",
       "Thanks,",
       S.seller.name || "",
