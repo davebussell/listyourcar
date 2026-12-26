@@ -22,6 +22,12 @@ Portfolio-wide rules and the registry of every site live in `davebussell/portfol
   ("Nearest to K1A 0A6 · Ottawa · 391 buyers within 150 km", "Buyers for 2019 Toyota RAV4"), the ticked count matches the list,
   an independent's take reads "buys across every make, as an independent", and the intro has no dash. Checked live at 1280 and 500 px;
   nothing sent. Data left for Dave: Myers Automotive Group and Dilawri are labelled independent; Prio Auto Sales has an 815 number.
+- 2026-12-26 ~21:35 UTC: Git deploy of `57b8020` (Dave by voice: "put everything live"): data/dealers.json edited by hand, read from each
+  dealer's own site that day: d4186 is Myers Chevrolet Buick GMC (1200 Baseline Rd, (613) 225-2277, Chevrolet Buick GMC); d4 and d4071
+  (the Dilawri group, K1T 1M8) carry the nine makes dilawricanada.com lists and (613) 739-0288; d1882 Prio Auto Sales is (613) 455-0255.
+  build-seo.js rerun (Ottawa guide: 42 independent, 117 franchised). dealers-raw.json is not in the repo, so a rebuild from it would undo
+  these four records: carry them over. Still labelled independent: group umbrella records with no makes (Myers Automotive Group d1275,
+  Tony Graham Automotive Group, Dilawri Auto, Car-On Automotive Group, Fleury Autogroupe). Checked live on the Ottawa guide.
 - 2026-12-15 ~14:07 UTC: Git deploys of `bf79b11` and `3df0004` (current: `6b214974d022666301c16732`), from Dave's call ask to
   collect what dealers need before a car can be submitted ("Just push stuff live through Claude"). /sell.html and step 4 of
   /start.html now require year, make, model, trim, km, condition, accident history, money owing, timeline, postal code, name,
