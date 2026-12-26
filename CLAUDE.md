@@ -177,3 +177,6 @@ The GA4 tag is in the page source; Netlify's snippet injection adds Clarity only
   "<Model> trade-in value in Canada, 2016 to 2025" (rebuild each January), and Tesla Model 3 and Y start at 2018 and 2020.
 - **Sitemap dates are real since then:** build-seo.js keeps a hash of each page's title and main content in data/lastmod.json, and the date moves only
   when that changes. After editing a hand-written page (index.html, start.html ...), run `node build-seo.js` so its date follows.
+
+## Dec 26 2026 core-review fixes
+- 2026-12-26 core-review fixes: `fde6d61` live as Git deploy `6b30520b7f50ca1838958b30`: dealer message drops "Photos attached", floor placeholder uses the bid estimate, step 4 says how messages get sent, buyer map scrolls to results on phones, how-it-works send wording.
